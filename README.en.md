@@ -1,0 +1,236 @@
+# Agent Project Playbook
+
+[简体中文](README.md) | **English**
+
+**A set of project rules and file templates for agents. Switch tasks, switch tools, or come back after a long break—you can pick up right where you left off, without your project folder getting messier over time.**
+
+[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-blue)](CHANGELOG.md) [![License CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-blue)](LICENSE)
+
+Contents: [What this template does](#what-this-template-does) · [Common problems it helps you avoid](#common-problems-it-helps-you-avoid) · [Main features](#main-features) · [What's included](#whats-included) · [How to use it](#how-to-use-it) · [What it looks like in use](#what-it-looks-like-in-use) · [Workflow and phases](#workflow-and-phases) · [What isn't mature yet](#what-isnt-mature-yet) · [Versions and updates](#versions-and-updates) · [Acknowledgments](#acknowledgments) · [Copyright and privacy](#copyright-and-privacy) · [How to change this template](#how-to-change-this-template)
+
+## What this template does
+
+An agent is an AI assistant that writes code and handles tasks for you.
+
+When you work on a project with an agent, you often run into problems like these: once a conversation gets long, it forgets what you agreed on and decided earlier; after you switch to a new conversation, you have to explain much of the background all over again. As a project goes on, files pile up and folders get messier, until you often can't tell which files are still in use.
+
+This template writes the project's rules and progress into fixed files. Every time the agent starts work, it reads these files first, so it knows the project's goal and where things stand, what must not be touched, and which rules to follow. Then it can carry on from where it last stopped, the way you asked.
+
+The template also sets a clear folder structure, so it's obvious where each kind of file goes. It has regular project checkups built in: every so often, the agent gathers the files and to-dos that have piled up or gone untouched for a long time into a list, with a suggestion for each item (such as delete, merge, archive, or keep). You just go through the list and reply, and your folders are tidied up with little effort.
+
+You can use this template even if you're starting from zero and can't write code. The agent asks you questions from the template and helps you lay the project's foundation. Wherever something needs your call, it stops and waits for you to decide.
+
+If you want to adjust the template's content or rules, you can talk it over with the agent and change them at any time. This is only a template. You can do things entirely your own way.
+
+## Common problems it helps you avoid
+
+| Common problem | How it's handled | Related files |
+|---|---|---|
+| After a long conversation or a switch to a new one, the agent forgets what was agreed on | Rules and progress are written in fixed files, which the agent reads first every time it starts work | `AGENTS.md`, `dev-docs/STATUS.md` |
+| It starts work before things are clear, and breaks something | It first pins down what you want and gives a plan. When done, it tests on its own first, then hands the result to you to confirm | `dev-docs/WORKFLOW.md` |
+| Rules keep growing and contradicting each other, and files keep piling up | Each rule is kept in one place only. A regular project checkup lists what can be cleared, and you decide | `AGENTS.md`, `dev-docs/CHECKUP.md` |
+| Files you publish accidentally include sensitive information such as names, email addresses, or passwords | What must never appear is agreed on at kickoff, and the agent scans everything once before it goes out | `dev-docs/PRIVACY.md` |
+| Hard to pick things up again after switching tools, changing owners, or leaving the project for a long time | Switches are handed off step by step. When picking up after a long break, a recalibration comes first | `dev-docs/SWITCHING.md`, Phase 5 |
+
+## Main features
+
+- **"My understanding:" first, then action**: before acting each time, the agent starts with "My understanding:" and says what it understands you want and what it will do next. If a sentence can be read more than one way, it says which reading it took. If it doesn't understand, it stops and checks with you instead of guessing.
+- **Lasting rules are written only after you reply "remember"**: by default, what you ask for applies only this once. If it sounds like something to follow from now on, the agent asks whether to record it as a lasting rule, suggesting which file and why. Only after you clearly agree (for example, by replying "remember") does it update the file, and it shows you the change.
+- **Shortcut commands with fixed meanings**: for example, "start", "confirm", "all as suggested", "just asking", and "checkup now". What each command means is listed in the quick reference in `owner/`. It's fine not to remember these words: say it clearly in everyday words, and the agent will handle it the same way.
+- **Tested first, then handed to you to confirm**: each time it finishes something, the agent tests it on its own and reports the results, and at a confirmation point it stops and waits. Only once you clearly approve (for example, by replying "confirm") does the work count as done. It never claims a test "passed" if it hasn't actually run it.
+- **Stops at the third try on the same problem**: if a problem is still not fixed on the third try, the agent stops changing things directly and looks for the root cause first. If that still doesn't work, it asks you to choose one of three: "continue", "redo it another way", or "set it aside for now".
+- **Deleting or sending things out needs your OK every time**: deleting or overwriting files, and anything that reaches outside the project, such as pushing, publishing, uploading, or sending messages, happens only with your clear permission that time. Earlier approval doesn't count.
+- **After compaction, it "recalls" and checks first**: once the conversation has been compacted, the agent first tells you, and lists every heading in the keep-list one by one. Then it rereads the relevant files and checks key numbers and your exact earlier words against them.
+- **Each practice's use in your project is on record**: `owner/PRACTICE_RECORD.md` tracks how each practice has been used in your project, item by item. The agent fills it in as things actually get done, and you confirm. It starts out empty. When one that hasn't been done comes up, the agent tells you before acting that this is the first time it's being done for real.
+
+There are examples of some of these in "What it looks like in use" below.
+
+## What's included
+
+| File | Description | When to use |
+|---|---|---|
+| `HANDOFF.md` | The entry point, telling the agent how to use this template | Send it to the agent first |
+| `template/` | The project template: the standard files a project needs once it's set up | Copied into the project by the agent at kickoff, as needed |
+| `phases/` | Phase guides, covering audit, consolidation, final verification, wrap-up, and recalibration | Send one to the agent when you reach that phase |
+| `owner/` | Four files for you to look things up in: quick reference, glossary, your owner profile, and practice record | Any time |
+| `LESSONS.md` | Lessons: the reasons behind each rule | When you want to know why a rule is there |
+| `kit/` | How the template itself is built, and the changes in each version (the same as this repository's `CHANGELOG.md`) | When updating this template |
+
+`HANDOFF.md`, `LESSONS.md`, and every file in `phases/` and `owner/` come with a Word file of the same name alongside the Markdown file for the agent, so you can read them yourself.
+
+<details open>
+<summary><b>What the project folder looks like with the full set</b></summary>
+
+```text
+project-folder/
+├── AGENTS.md                 Main rules for the agent (read first every time)
+├── STANDING_INSTRUCTIONS.md  Copy of the standing instructions the tool loads in every conversation
+├── (tool pointer file)       Only if a tool needs a specific file name; just points to AGENTS.md
+├── dev-docs/                 Development docs and rules
+│   ├── STATUS.md             Where things stand (read first every time)
+│   ├── TODO.md               To-do list
+│   ├── WORKFLOW.md           Day-to-day workflow
+│   ├── TASKS.md              Starting and handing off tasks
+│   ├── PRIVACY.md            Privacy rules and key choices that are hard to change later
+│   ├── DECISIONS.md          Decision log (append only)
+│   ├── ARCHITECTURE.md       Project architecture
+│   ├── MAINTENANCE.md        Maintenance tables
+│   ├── SWITCHING.md          Switching tools or handing over to a new owner
+│   ├── CHECKUP.md            Project checkup list
+│   └── DESIGN_RULES.md       Design rules
+├── notes/                    Process files, such as plans, reports, drafts, and records
+│   ├── keep-lists/           Each task's keep-list
+│   ├── checkups/             Each checkup's list and counts
+│   ├── audits/               Results of each audit and recalibration (Phase 1, Phase 5)
+│   ├── releases/             Check results and release notes for each release (Phase 3)
+│   ├── reminders/            Reminder files for you to import into your calendar
+│   ├── versions/             Process files, kept by version
+│   ├── lessons/              Lessons noted along the way, gathered at wrap-up (Phase 4)
+│   ├── research/             Research on similar projects, done before acting
+│   ├── temp/                 Files from temporary tasks
+│   └── archive/              Archive: old files no longer in use that still need keeping
+│       └── conversations/    Conversation archives, one per task
+├── tools/                    Counting and check scripts
+├── owner/                    Four files for you to look things up in
+└── source-folder/            Only the files to be released; everything above stays outside it
+```
+
+Except for `keep-lists/`, the folders under `notes/` are created only when they're needed.
+
+The diagram shows only the project folder itself. If the agent needs to work directly on your computer, there will also be a few folders alongside it—agreed on at kickoff for things like backups or installers—with their exact names recorded in Section 5 of `AGENTS.md`. No other folders are created; if any extra ones appear, the project checkup lists them, and you decide whether to remove them.
+
+</details>
+
+## How to use it
+
+1. **Choose a template.** This project offers two zip files. Download the one you need.
+
+   | Project status | Template to use |
+   |---|---|
+   | The project is underway and already has code | Template for existing projects (file name contains `existing`) |
+   | The project hasn't started and has no code yet | Template for new projects (file name contains `new`) |
+
+2. **Download and unzip.** Go to the [Releases](../../releases/latest) page and download the matching zip file. After unzipping, keep the files outside your project folder. The agent sets up or adjusts your project based on what's inside.
+3. **Send it to the agent.** Send it the unzipped `HANDOFF.md` and tell it where these files are. It asks you questions from the template, sets up the project files from your answers, and checks the result with you. Once that's confirmed, the real work on the project can begin.
+
+This template comes in Simplified Chinese and English—choose whichever you need. It works with both cloud-based and local agents.
+
+The files used to set up a project are the same in both templates. The template for existing projects also comes with a consolidation guide (Phase 2) to help rework a project that is already underway. An audit (Phase 1) comes before consolidation; the order is shown in "Workflow and phases" below. The agent uses the consolidation guide to help you go through the project's existing files, giving you guidance and suggestions. It starts changing things only after you agree.
+
+This template is only a starting point. Not every project needs the full set of files. At kickoff, the agent asks you about the kind of project and its goals, and picks what it needs from the template. See the examples below.
+
+- **A one-off small script**: for example, renaming a batch of photos by date. No files need to be created, but the agent still keeps a few basic rules, such as not putting passwords in the code, not including personal information without your consent, and asking you before deleting anything or sending anything out.
+- **A small tool for your own use**: for example, an expense tracker used only on your own computer. Only two files are created: `AGENTS.md` for the project's rules, and `dev-docs/STATUS.md` for where things stand. The agent reads these two first every time it starts work. If you later want others to use it, have the agent fill in the full set.
+- **A project that will go to others**: for example, an app you'll put online for people to download. The full set is created, as in the diagram "What the project folder looks like with the full set" above. If it's unclear which kind it is, the agent asks you one question: "Will it ever go to other people?" If yes, it creates the full set.
+
+## What it looks like in use
+
+```text
+You:     Add a total of how much was spent each month to the expense sheet.
+         And whatever we add later, don't touch the original sheet.
+Agent:   My understanding: you want to know how much you spent in total each month,
+         so I'll add a monthly total to the expense sheet.
+         Also, whatever we add later, not one of your existing entries will change.
+         New things all go on a new page.
+         Should I make "existing entries don't change" a lasting rule? I suggest
+         recording it in AGENTS.md, because it applies every time the sheet changes.
+         One more thing for you to choose: should the total be just the overall sum,
+         or split by things like food and transportation?
+         I suggest just the overall sum for now. A split can be added later.
+You:     Remember. All as suggested.
+Agent:   Recorded. AGENTS.md now has the line: "When changing the expense sheet,
+         never change any existing entry."
+         The total is done too, on a new page. I tried it with January's and
+         February's entries, and it matches the totals worked out by hand.
+         Please take a look.
+You:     Confirm
+```
+
+Before starting anything, it first restates what it understood. If something you said sounds like it should apply from now on, it asks whether to make it a lasting rule. Only when you clearly agree (for example, by saying "remember") does it save it, and it tells you where.
+
+Where you need to make a choice, it gives a suggestion. When it's done, it first tests its own work, then tells you how it went. Only after you've looked and replied "confirm" does the work count as done.
+
+Whenever it needs to delete something or send something out, it asks for your permission first, every time.
+
+---
+
+When a conversation gets too long, besides compacting the context by hand, some agents can compact it automatically. Either way, the earlier conversation is condensed into a summary, and details can be lost, causing "amnesia".
+
+This template has the agent "recall" first after compaction: it tells you the conversation was compacted, then rereads the rules, the progress, the keep-list, and the files at hand, and checks numbers and what you said against the files again, instead of going by memory.
+
+Say you've asked it to draw a chart of how much was spent each month for the expense sheet, and the conversation gets compacted halfway through. Its next reply starts like this:
+
+```text
+Agent:   First, a heads-up: the conversation got too long and was just compacted
+         automatically, so I may not remember all the earlier details.
+         The keep-list has these items:
+         · Goal: what to make, what we're waiting on
+         · Rules you set: this year only, as a bar chart
+         · Not to touch: your existing entries
+         · Half-done: the chart goes up to June
+         I suggest carrying on in this conversation. No need to switch to a new one.
+         First I'll reread the rules, the keep-list, and the expense sheet. Then I'll
+         check the numbers and what you said against the files again.
+You:     OK
+Agent:   Done rereading. Your "this year only" rule and the January-to-June part
+         already drawn both match the files.
+         The entries from July on aren't checked yet. I'll check them, then carry on drawing.
+```
+
+The "keep-list" is a file just for keeping track of these things. It records what this piece of work should end up as, which rules you've set, what must not be touched, how far along it is, and so on. So even if the conversation is compacted, none of this is lost. If you later switch to another conversation, the agent can still carry on from the file.
+
+## Workflow and phases
+
+```text
+Kickoff: answer a few questions, the basic files are created, you confirm
+  │
+  ├─ Existing project: audit first, then consolidate (Phase 1, Phase 2)
+  │
+Day to day: one thing at a time (clarify → plan → do → self-test → report → you confirm)
+  │
+  ├─ Before every release …………………… Final verification (Phase 3)
+  ├─ After the first version …………… Wrap-up (Phase 4)
+  └─ Messy, or left a long time …… Recalibration (Phase 5)
+```
+
+The guides for Phases 1 through 5 are all in the `phases/` folder in the zip file. The template for new projects has no Phase 2.
+
+- **Phase 1 · Audit**: go through the whole project from the start, see what state it's in and what problems it has, and list them in order of priority. This step only looks and changes nothing. An existing project does it once before consolidation, and it can also be done regularly later on.
+- **Phase 2 · Consolidation**: based on the audit, gather the rules scattered across conversations and old files into the template's files, then fix the problems you picked out. After that, you no longer have to repeat the rules every time.
+- **Phase 3 · Final verification**: each time a version is done and about to be released, check what's going out. Problems found are sorted into "must fix before release" and "can ship as is", and you decide.
+- **Phase 4 · Wrap-up**: done when the first version is finished and the project moves to day-to-day maintenance. It fills in the documents so that whoever takes over later can carry on, organizes the lessons learned, and cleans up what the process left behind.
+- **Phase 5 · Recalibration**: done when the project has become messy again, or when you pick it up after a long time. It doesn't start over. It only finds what has drifted in the meantime and brings it back.
+
+When reworking an existing project, do Phase 1 and Phase 2 in order: audit first, then consolidate. For a new project started from scratch, just create the files from the template and skip these two steps. But when you later need a regular review, Phase 1 still applies.
+
+Phases 3 through 5 are for once the project is on track. They have no fixed order. Hand one to the agent when its situation comes up: a check before every release, a wrap-up after the first version, or a recalibration when the project has become messy or been left aside for a long time. Use them as needed.
+
+## What isn't mature yet
+
+The lessons in the current version were drawn from real projects and turned into general practices. Still, what worked elsewhere won't necessarily work as well in your project.
+
+Also, some rules still lack clear criteria. For example, on when to move to a new conversation, the template lists only a few signs to go by (such as compaction having happened, the agent starting to miss things, or replies getting slower). The agent still makes a suggestion and you make the call—no clear line has been drawn yet.
+
+## Versions and updates
+
+The current version number is at the top of [CHANGELOG.md](CHANGELOG.md), which also lists the changes in each version. New versions are published on the [Releases](../../releases) page.
+
+This template keeps evolving as it's used in real projects. Whenever a project wraps up, the agent picks out the practices from it that can be reused, and you decide whether to merge them back into this template.
+
+If you have questions or suggestions, you're welcome to leave them on the [Issues](../../issues) page.
+
+<!-- credits:start -->
+## Acknowledgments
+
+[ChatGPT](https://chatgpt.com) (OpenAI) built the basic framework of this template, and [Claude](https://claude.ai) (Anthropic) refined the main content.
+<!-- credits:end -->
+
+## Copyright and privacy
+
+This template is licensed under [CC BY 4.0](LICENSE). You're free to use and change it. If you share or publish the template, as is or changed, please give attribution, for example: "From Agent Project Playbook (with a link to this repository), used under CC BY 4.0". If you changed it, please say so too. If you only build your own project from this template, no attribution is needed.
+
+When you create a project with this template, the agent first agrees on a privacy baseline with you: you decide whether things like names and email addresses may appear, while sensitive information such as passwords and keys is never written into the project. The same applies to the source folder: by the template's design, the source keeps only what's necessary, and things like your conversations with the agent never get mixed in. This template itself contains no personal information either.
+
+## How to change this template
+
+You can change the template's content yourself. Just note that after making changes, you need to regenerate the zip files using the scripts in this repository's `tools/` folder. They assemble the two templates from the list in `MANIFEST.md`, convert them to Word documents, and finally package and self-check them. The scripts require Python 3 and pandoc (pandoc handles the Word conversion). If you want to change the Word document styles, you'll also need python-docx. Usage instructions are at the top of each script.

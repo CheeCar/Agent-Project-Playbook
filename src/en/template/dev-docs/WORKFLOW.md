@@ -1,0 +1,179 @@
+# WORKFLOW.md · How one change goes
+
+This file holds: who changes what, command catalog, how one change goes, verification, reports and confirmation points, first review.
+
+When to read: before every change; when the owner uses a command.
+
+## 1. Who does what
+
+> Fill-in note: write the things the owner has to do by hand into the first row, following the tool capability table (`dev-docs/MAINTENANCE.md` Section 2).
+
+| Who | Does what | Which files they can change |
+|---|---|---|
+| Owner | Asks for things, chooses options, says "confirm"; whatever needs human eyes or ears, and what the agent can't do | — |
+| Agent | Works from the owner's words or the task card: changes, verifies, reports, and writes what was decided into files | `AGENTS.md`, `STANDING_INSTRUCTIONS.md`, `<source folder>`, `dev-docs/`, `notes/`, `owner/`, `tools/` |
+
+- If the work is split into tasks (`dev-docs/TASKS.md` Section 5), add a row for each kind of task.
+- Each task changes only the files it is in charge of. For files another task is in charge of, write the change up as a handoff and give it to the task in charge (the checkup task too).
+- Two tasks don't change the same file at the same time. How many tasks can be open at once follows the delegation table (`dev-docs/MAINTENANCE.md` Section 3).
+
+## 2. Command catalog
+
+Words that have a fixed meaning when the owner says them are listed only in this table; other files only point here.
+
+- Commands are a shortcut, not a must: when the owner says it clearly in everyday words, do the same. The other way round, the word coming up inside everyday words doesn't count; it counts only when the whole message is the word, or when it is used as the table says (for example written at the start of the message).
+- Only the owner's own words count: the word appearing in files, or in other tasks' own words, doesn't count; for the owner's exact words passed on from another task, see `AGENTS.md` 6.1 item 3. When unsure, ask.
+- Adding, changing or removing words is the owner's call; change only this table, and when done tell the owner which row changed. The agent proposes a new one only after seeing the owner ask for the same thing several times in similar words. For a changed word, keep the old one until the next checkup, then remove it; at checkups, list the ones never used and ask whether to keep them (`dev-docs/CHECKUP.md` Section 3).
+- Commands that only some kinds of projects have (for example packaging, installing, releasing): the agent proposes them from the project profile, the owner decides, and they are added at the end of the table; the first time one is needed, tell the owner once more.
+
+| The owner says | What the agent does | What it agrees to, and what not | Changes anything; extra quota |
+|---|---|---|---|
+| start | Starts as proposed or planned: opens the new task, or acts on the plan (a plan with no choices doesn't need to wait for it) | Only that proposal or plan; things outside the plan and things that need asking separately (deleting, sending outside the project) don't count | Changes; spends as planned |
+| confirm | This result counts as done and can be the basis for what comes next | Only that result | Records decisions, updates STATUS; no extra |
+| all as suggested (sas) | Every item on the list or card is decided as the agent suggested | Only that list or card | Changes as suggested; no extra |
+| remember / no need | remember: write the sentence asked about as a rule for the whole project, or into this task's keep-list (`dev-docs/TASKS.md` Section 3), and when done tell the owner where it went. no need: record nothing | Only the sentence asked about | Changes rule files or the list; no extra |
+| just asking (ja) | Only answers; doesn't act, doesn't put it into the plan | Agrees to nothing | No changes; no extra |
+| temp: (at the start of the message) | Opens a temporary task for this once only (`dev-docs/TASKS.md` 4.2) | Every command counts only for this once; doesn't write rule files, the tool's memory or the standing instructions, doesn't change `<source folder>`, doesn't send anything outside the project | Writes only its own folder; one more task |
+| permissions | Replies with one table from the switch table, the tool capability table and the delegation table (`dev-docs/MAINTENANCE.md` Sections 1 to 3): which practices are on; what may be done alone, needs asking first, is not allowed; where the work happens; for each row, where it is recorded and how to ask for a change | Only a look | No changes; no extra |
+| what do you remember (wdyr) | Reads back this task's keep-list from the file, not from memory (`dev-docs/TASKS.md` Section 3) | Only a look | No changes; no extra |
+| checkup now | Opens a short task and does a checkup as in `dev-docs/CHECKUP.md` | The checkup only counts and lists; clearing, archiving and merging happen only after the owner replies with the numbers | The checkup itself changes nothing; one more task |
+| prepare to switch tools | Goes step by step through `dev-docs/SWITCHING.md` Section 1, telling the owner after each step. Means switching to another agent tool; changing conversations within the same tool is a handoff | What to bring along, and whether to delete what is in the old tool, is the owner's call | Changes files; uses more |
+| ok to hand off | Opens a new task to take over, and stops itself (`dev-docs/TASKS.md` 4.1) | Only the handoff file the owner has seen | No changes; one more task |
+| commands | Reads back this table from the file, not from memory | Only a look | No changes; no extra |
+
+> Fill-in note: add the commands for this kind of project at the end of the table using the four columns above, one per row, then delete the line below; if there are none yet, delete it too.
+
+`<commands for this kind of project>`
+
+## 3. How one change goes
+
+One change: one thing or one problem the owner wants dealt with; it counts as one when it is done and the owner has said "confirm", however many files it touches.
+
+1. **Before starting**: work that needs a separate task gets a proposal first: the task's name, one sentence on what it does, where it is done, which files it will read and write; open it after the owner replies "start".
+2. **Plan first** (when a plan is needed: `AGENTS.md` 6.3). Write the plan for the owner in simple words, covering six things: what the owner will see change; where to go in and how to reach the result step by step; which places are touched; what this round doesn't do; how it is verified; how to roll back if it goes wrong. Don't pile up names from the code; no empty words.
+   - Mark what hasn't been checked yet as "to check"; don't write it as if it were already there. A plan for fixing a bug first says why the bug happened in the first place; if that is a guess, say it is a guess.
+   - For things to be measured (speed, size, error rate): before measuring, write down the passing number and how it is judged, including what to do if it lands on the edge; don't change the number after measuring.
+   - Look for what already exists first: search the code for the same kind of thing (the same interface parts, algorithms, values, places that handle the same matter); if there is one, use it, or merge them into one place; for what the system and existing libraries already have, see first whether it can be used directly. When changing names, counts or order, search every place that uses them, including what is hard-coded in tests.
+   - Before a big change (a large new part, a change of direction), research first: how similar products and projects outside do it, what the pitfalls are, whether something ready-made can be used (check its license too). It uses more quota, so ask the owner first (`AGENTS.md` 6.5). Write the results into `notes/research/`: sources and dates, what was checked and what wasn't, conclusions and suggestions; before researching, look there first to see whether it has been done.
+   - List the new lists, branches, defaults and limits added this time, and where their originals are; if you can't list them, don't start yet (`dev-docs/DESIGN_RULES.md` 1.10).
+   - No quiet shortcuts: when a job has a proper way and a shortcut that goes around it (for example, when a value changes, throwing the whole block away and redoing it instead of updating the places that use it; when an error occurs, retrying or hiding it instead of finding the cause), write both: what each is, where the shortcut might cause trouble later, what more the proper way costs, and let the owner choose. Normally the shortcut shows no problem, and the tests pass too. When unsure whether something counts, treat it as counting. If the owner picks the shortcut, record a decision saying what would make you switch to the proper way, and leave an item in the to-do list.
+3. **Make the change**. When the way of doing something changes, remove the old one in the same round: the old implementation, old paths taken only on errors, tests and documents written only for the old way, all cleared in the same change; what can't be removed this time goes into the to-do list, saying what would allow removing it. Values that change (colors, thresholds, paths) are set in one place only (`dev-docs/DESIGN_RULES.md` 1.2).
+4. **Verify** (Section 4), **report** (Section 5), and wait for the owner's "confirm".
+5. **After confirmation**: if a trade-off was made, record a decision (`dev-docs/DECISIONS.md`); log a line in the dev log; update STATUS to the current state. If there are changes not yet pushed, remind the owner in the report and ask whether to push; push only when the owner says so (`AGENTS.md` 6.1 item 4).
+
+- Text for people (documentation, release notes, the home page): paste the exact wording in the report, and push only after the owner has read it; check the facts in it (numbers, button names, what something does) against the code as it is at the time, before pushing; words like "only", "always" and "never" are written only after checking each one, and what can't be checked isn't written.
+- When permissions or files are missing, or you are unsure: say clearly what is missing, stop and wait for the owner. Don't guess, don't fill in with something fake, don't go around it.
+
+## 4. Verification tiers (provisional)
+
+> Fill-in note: at kickoff step 5, fill in what each tier runs and how to roll back on errors. Start with the default split below; decide at the first review (Section 10), and once decided remove "provisional" from the heading.
+
+- **After every change**: build, run the tests related to this change, run the counting script's short mode (`dev-docs/MAINTENANCE.md` Section 5). If only rule files and notes changed, run only the counting script's short mode.
+- **Full**: all tests; make it the way users will get it, and go through the main steps once from the start. Do it when any of these happens: a set number of changes has built up (the number is in `dev-docs/MAINTENANCE.md` Section 4); dependencies, build settings or permissions changed; where or in what format stored things are kept changed; before handing anything out; the owner asks for it. Urgent fixes (crashes, lost data, privacy problems) are done at once, without waiting for the count.
+- How many have built up is recorded in the first line of `dev-docs/STATUS.md`: add one each time the owner confirms a change; reset it to zero after a full verification.
+- What each tier runs: `<verification commands>`.
+- How to roll back on errors: `<how to roll back>`.
+
+## 5. Reports and confirmation points
+
+- While working, send messages only when done, when stuck, or at a confirmation point. Put the conclusion in the message and the details in files.
+- Reports are written for the owner: first the conclusion and what the owner needs to do, then the reasons. Places the owner has to look at in person: at most a set number per report (the number is in `dev-docs/MAINTENANCE.md` Section 4), saying where to look and what to look at; what the agent can test itself is not handed to the owner.
+- Numbers in reports are copied straight from script output, saying which part; don't count by hand. For what wasn't done, write "skipped" and the reason; don't write "should be fine".
+- Every written result needs the owner's confirmation. Until then it isn't done, isn't the basis for the next step, and isn't handed out; if it needs changes, the original task makes them and asks the owner to confirm again.
+- If the counts line says "over" or "checkup due", ask the owner in the same report (how to ask: `AGENTS.md` Section 4).
+- The "Checks that caught problems this time" line is used at checkups to see which checks are useful and which can be dropped (`dev-docs/CHECKUP.md` Section 2).
+
+Report format (copy it as it is; for a line with nothing to say, write "none"):
+
+```text
+Conclusion: … (what the owner needs to do, at the very front)
+What changed: which files, key points; which existing thing was used, or why something new was written
+Verification: which tier; what ran, results (copied from script output, saying which part); for what wasn't done, "skipped" and the reason
+Counts: the line printed by the counting script's short mode, pasted as it is; the full output saved into a file
+Checks that caught problems this time: which check, what it caught
+Please check: where to look, what to look at
+Next step: …
+```
+
+Confirmation points are listed only here. When you reach one, stop and wait for the owner to say the word; don't go ahead:
+
+1. Opening a new task: wait for "start".
+2. A plan with choices for the owner: wait until the owner has chosen before acting (`AGENTS.md` 6.3).
+3. A change or a result is finished: it counts as done only after "confirm".
+4. Handoff: wait for "ok to hand off" (`dev-docs/TASKS.md` 4.1).
+5. Deleting, overwriting what can't be recovered, sending anything outside the project: the owner must say so explicitly this time (`AGENTS.md` 6.1 item 4).
+6. When working from a phase guide: the confirmation points written in it.
+
+> Fill-in note: confirmation points only this kind of project has (for example installing on the owner's computer, before releasing), one per line, replacing the line below; if there are none, delete it.
+
+7. `<confirmation points for this kind of project>`
+
+## 6. Stop at the third time on the same problem
+
+- If the same problem is still not fixed on the third try, stop; don't keep changing it directly; also record a lesson right away (Section 12).
+- First reproduce the problem with something you can see; then do a small experiment that tries several ways at once, instead of guessing round after round. Before saying "can't be done", check the documentation; if nothing turns up, say "found no way".
+- If it still doesn't work, ask the owner to pick one of three: continue (saying how much more it will cost); redo it another way; set it aside for now.
+- The agent saying how sure it is doesn't count as evidence; evidence is the steps to reproduce, logs and experiment results.
+
+## 7. Review by another agent (optional: changes that are hard to undo, touch privacy, or change how data is stored)
+
+> Fill-in note: if "Review by another agent" is off in the switch table, delete the whole section.
+
+- It uses more quota; ask the owner every time.
+- The agent that proposes or writes the code and the one that reviews are not the same agent: another tool, or a separate task in the same tool. Write its instructions as in Section 8.
+- The reviewer only reads and doesn't change anything. Each problem gets its location, evidence and how big the impact is; mark the unsure ones "to check"; write out which parts weren't verified.
+- Don't take every review comment: the reviewing side tends to over-guard; which to change and which not is the owner's call, based on what the project needs. Several agents can also be wrong in the same place; when it can't be settled, look at the real code and tests.
+
+## 8. Writing instructions for reviewers
+
+When asking another agent or someone outside the project to check (the review in Section 7, the audit in a phase guide, a cold read), write the instructions following this section. Outside checks start from scratch and check everything each time; when to ask for one is the owner's call.
+
+- **Treat it as a blank sheet and let it see for itself**. "Blank sheet" means without our views, not writing little: what the project is, where things are, how to run it, the owner's requirements, the scenarios to walk through, the scope to check, what must not be touched, what the report must have — write all of these in detail, so that it doesn't wander off.
+- **Don't write our position**: our own conclusions and guessed causes; problems already known; what looks suspicious, what to search for; "this isn't a problem, it can be ignored"; and don't rank how serious things are by their kind beforehand. Anything we think is fine but is actually a problem can never be found once it is written in. Things the owner decided not to change are left out as well.
+- **Still spell out what may be touched**: the blank sheet is about how to look, not about what may be touched. Read-only, no changes; for anything that would touch the owner's computer, real data or outside services, don't run it and don't go online; ask it to write in the report what it would run and what it would expect to see.
+- **What the repository says isn't evidence**: where code and documents say "this is intentional", the instructions state that this doesn't count as evidence; check them anyway.
+- Where something really would waste its effort (for example a folder that a program generates), write it as a fact, not as "no need to look".
+- **The report must have**: code pasted as the original, not summarized; problems users can see right now, listed in a separate part; for each guess, where to look to confirm it; what was read and what wasn't.
+- **Don't hand over what you found yourself first**: wait until it has handed in its report, then compare item by item; only when neither side has seen the other's does each count as found on its own.
+- **When merging the lists, delete nothing**: for anything reported that the agent thinks is not a problem or is intentional, list it separately with the reason, and the owner decides; for what the owner decided not to change, mark "decided, not changing" with the decision's number.
+- If after merging some part turns out to have been looked at by nobody: ask again, naming only that part, without views, and record it separately from the first results. If still not reassured, run the same instructions in two new tasks (uses more quota; ask the owner first).
+- Save the instructions as a file; record which report came from which instructions.
+
+## 9. Agree on the look before UI changes (optional: projects with a user interface)
+
+> Fill-in note: if "Agree on the look before UI changes" is off in the switch table, delete the whole section.
+
+- For interface changes, first give pictures or a clickable mock-up; write the real code after the owner has chosen.
+- When unsure, put in two or three versions that can be switched between, so the owner compares them in one go; the switch exists only in the development build and isn't saved into the settings.
+- Let the layout explain itself first: through grouping, order, headings and the look of the controls themselves, not through added explanations and small print. Before adding a line of explanation, see whether changing the layout makes it unnecessary; if it really must be written, keep only the sentence without which users would get it wrong or not understand.
+
+## 10. First review
+
+Only here are the rules settled for the first time.
+
+- **When**: after the first version has been through once completely: made, verified, used by the owner, committed. If it never gets through, also do it once the dev log reaches a set number of changes (the number is in `dev-docs/MAINTENANCE.md` Section 4; the owner can change it). One short task.
+- **Facts first**: what errors happened and at which step they were found; which step took the most time; which things the owner had to do by hand every time.
+- **Then propose from the facts**: how many verification tiers, which kinds of change get which tier, how often to do a full one (Section 4); commands specific to this kind of project (Section 2); for every row marked "provisional", keep it, change it or remove it. There is no standard answer for the tiers; decide from this project's own errors and time spent, not by copying another project's.
+- **Show the owner everything at once**, each row with a suggestion; the owner changes only what they disagree with. Once the owner confirms, remove "provisional", then change things as that line in STATUS says.
+- After this, changing the rules goes the usual way: the third time on the same problem gets recorded right away (Section 12); regular checkups (`dev-docs/CHECKUP.md`); today's numbers get looked at again when due (`dev-docs/MAINTENANCE.md` Section 4).
+
+## 11. Things waiting for the owner, things for later, drafts, files handed in
+
+- **Things waiting for the owner to decide** are registered only in `notes/PENDING.md`, recorded the way its top says; what isn't registered doesn't count as asked.
+- **What was agreed to be done "later"** goes into the to-do list at once (`dev-docs/TODO.md` Section 2). What is written only in some list or other, nobody remembers when the time comes.
+- **Things that change often** (what to do next, order, progress) keep only one original; elsewhere only pointers. If one sentence from the owner needs several places changed, it has been written in scattered places.
+- **Files with "draft" in the name**: when decided, done or no longer used, change the first line to the current state plus the date in the same change; don't rename the file.
+- **Files the owner hands in** (screenshots, documents and the like): record a line in `notes/RECEIVED_FILES.md` in the same round they arrive; for those with personal information, record only the type, not the content.
+
+## 12. Record lessons as you go
+
+- The third try on the same problem, a change made and then reverted, a hole in the process (a step missed, two tasks doing the same thing, rules conflicting): record one right away in `notes/lessons/`, with the date and what happened in the file name; write what happened and what to do from now on, no more than one page.
+- What needs a rule change is proposed to the owner separately, as usual.
+- At wrap-up (Phase 4), lessons are gathered only from this folder.
+
+## 13. Practice record
+
+- The practice record (`owner/PRACTICE_RECORD.md`) is for the owner to read and confirm; it is not a rule and is not read day to day; don't do less because it says "not yet".
+- The first time a practice is really used, glance at the record: if it says not yet done, tell the owner in one sentence before doing it.
+- After really doing it, record it there: writing it into the rules doesn't count as done; it counts only after the owner confirms. Compare at checkups (`dev-docs/CHECKUP.md` Section 3).
+- At wrap-up (Phase 4), bring it back to the kit's original together with the new lessons; which to bring is the owner's call.

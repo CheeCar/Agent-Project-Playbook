@@ -1,0 +1,38 @@
+# ARCHITECTURE.md · Architecture
+
+This file holds: the parts, how data flows, outside things, check entry points.
+
+When to read: before changing the structure or adding a new part.
+
+This file follows the real code: when the structure changes, change this in the same change; at checkups, compare it with the code (`dev-docs/CHECKUP.md` Section 3). Which languages and frameworks are used is in `AGENTS.md` Section 5; why they were chosen is recorded as a decision.
+
+## 1. Parts and folders
+
+> Fill-in note: fill in after kickoff step 4, one part per line.
+
+- With a user interface: the part that computes things is written separately from the interface; the computing part doesn't touch the interface and can be tested on its own.
+
+| Part | What it does | Where it is |
+|---|---|---|
+
+## 2. How data flows
+
+> Fill-in note: where the data comes from, where it is stored, how it gets in front of the user, one step per line. For projects that store users' things, say where and in what form.
+
+## 3. Outside things used
+
+> Fill-in note: the libraries, data and services used, one per line; if there are none, write "none".
+
+- Before using someone else's thing, first check whether something ready-made exists, then see what its license requires (read the original license text, `dev-docs/PRIVACY.md` Section 2). Adding, removing and upgrading dependencies follows `AGENTS.md` 6.4.
+
+| Thing | What it is used for | License | Needs a key or account |
+|---|---|---|---|
+| `<outside services>` | | | |
+
+## 4. Check entry points and tests
+
+> Fill-in note: how to run the entry points and where the tests are, written as they really are.
+
+- With a user interface, leave an entry point that can be checked without opening the interface: give it input and see whether what it computes is right.
+- Tests and trials use made-up data and a separate place to store it, and don't touch the owner's real data, accounts and settings (`AGENTS.md` Section 7).
+- What each verification tier runs is in `dev-docs/WORKFLOW.md` Section 4.
