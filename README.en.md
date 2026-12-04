@@ -4,7 +4,7 @@
 
 **A set of project rules and file templates for agents. Switch tasks, switch tools, or come back after a long break—you can pick up right where you left off, without your project folder getting messier over time.**
 
-[![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-blue)](CHANGELOG.md) [![License CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-blue)](LICENSE)
+[![Version 1.1.1](https://img.shields.io/badge/version-1.1.1-blue)](CHANGELOG.md) [![License CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-blue)](LICENSE)
 
 Contents: [What this template does](#what-this-template-does) · [Common problems it helps you avoid](#common-problems-it-helps-you-avoid) · [Main features](#main-features) · [What's included](#whats-included) · [How to use it](#how-to-use-it) · [What it looks like in use](#what-it-looks-like-in-use) · [Workflow and phases](#workflow-and-phases) · [What isn't mature yet](#what-isnt-mature-yet) · [Versions and updates](#versions-and-updates) · [Acknowledgments](#acknowledgments) · [Copyright and privacy](#copyright-and-privacy) · [How to change this template](#how-to-change-this-template)
 
@@ -198,26 +198,23 @@ This template is only a starting point. Not every project needs the full set of 
 
 ## What it looks like in use
 
-```text
-You:     Add a total of how much was spent each month to the expense sheet.
-         And whatever we add later, don't touch the original sheet.
-Agent:   My understanding: I can read "a total for each month" in two ways.
-         The first is how much was spent in total each month, as one number.
-         The second is each month split by things like food and transportation.
-         I'll go with the first, because you said "total". If you meant the
-         second, tell me and I'll change it.
-         The total goes on a new page, and not one of your existing entries
-         will change.
-         Should I make "existing entries don't change" a lasting rule? I suggest
-         recording it in AGENTS.md, because it applies every time the sheet changes.
-You:     Remember. Yes, the first one.
-Agent:   Recorded. AGENTS.md now has the line: "When changing the expense sheet,
-         never change any existing entry."
-         The total is done too, on a new page. I tried it with January's and
-         February's entries, and it matches the totals worked out by hand.
-         Please take a look.
-You:     Confirm
-```
+> **You**: Add a monthly spending total to the expense sheet. And whatever we add later, don't touch the original sheet.
+>
+> **Agent**: My understanding: "a monthly spending total" could mean two things:
+> 1. Total spending for each month (a single number).
+> 2. Each month broken down by categories like food and transportation.
+>
+> I plan to go with the first, since you asked for a total. If you meant the second, let me know and I'll change it. The totals will go on a new tab, and none of your existing entries will be touched.
+>
+> Also, should I make "never change existing entries" a lasting rule? I suggest recording it in `AGENTS.md`, because it applies every time the sheet changes.
+>
+> **You**: Remember. And go with the first one.
+>
+> **Agent**: Saved. `AGENTS.md` now includes: "When updating the expense sheet, never change any existing entry."
+>
+> The totals are done too, on a new tab. I tested them against January's and February's entries, and they match the totals calculated by hand. Please take a look.
+>
+> **You**: Confirm.
 
 Before starting anything, it first restates what it understood. If a sentence can be read more than one way, it lays out each meaning and says which one it's going with, so you can correct it on the spot. If something you said sounds like it should apply from now on, it asks whether to make it a lasting rule. Only when you clearly agree (for example, by saying "remember") does it save it, and it tells you where.
 
@@ -233,27 +230,21 @@ This template has the agent "recall" first after compaction: it tells you the co
 
 Say you've asked it to draw a chart of how much was spent each month for the expense sheet, and the conversation gets compacted halfway through. Its next reply starts like this:
 
-```text
-Agent:   First, a heads-up: the conversation got too long and was just compacted
-         automatically (the first time in this task), so I may not remember all
-         the earlier details.
-         The heading of every item in the keep-list:
-         · Goal: the monthly chart, what we're waiting on
-         · Rules you set: this year only, as a bar chart, a sketch first
-         · Not to touch: your existing entries, the other pages
-         · Half-done: how far the chart goes, July's entries
-         My suggestion: finish July here first, then carry on in a new conversation.
-         The reason is that one compaction already means the conversation is long,
-         and the longer it gets, the easier it is to miss things. Switching in
-         the middle of a step makes it hard to pick up again.
-         Checked against the files: I reread the rules, the progress, the whole
-         keep-list, and the expense sheet. Your three rules match the exact words
-         recorded in the keep-list. The January-to-June part already drawn matches
-         the numbers in the sheet.
-         Not checked yet: the keep-list says two of July's entries don't add up.
-         I haven't checked them against the sheet, and I will before drawing July.
-You:     OK, as suggested.
-```
+> **Agent**: First, a heads-up: the conversation got too long and was just compacted automatically (the first time in this task), so I may not remember all the earlier details.
+>
+> **The heading of every item in the keep-list**:
+> - **Goal**: the monthly chart, pending decisions
+> - **Rules you set**: this year only, bar chart, show a sketch first
+> - **Not to touch**: existing entries, the other tabs
+> - **Half-done**: current progress, July's entries
+>
+> **Checked against the files**: I reread the rules, the progress, the full keep-list, and the expense sheet. Your three rules match the exact wording in the keep-list, and the January-to-June part already drawn matches the numbers in the sheet.
+>
+> **Not checked yet**: The keep-list notes that two of July's entries don't add up. I haven't checked them against the sheet yet—I'll do that before drawing July.
+>
+> **My suggestion**: Finish July here first, then continue in a new conversation. One compaction already means the conversation is long, and the longer it gets, the easier it is to miss things—but switching mid-step makes it harder to pick back up.
+>
+> **You**: OK, as suggested.
 
 It makes clear what has been checked against the files and what hasn't, then suggests what to do next and why. The decision is yours.
 

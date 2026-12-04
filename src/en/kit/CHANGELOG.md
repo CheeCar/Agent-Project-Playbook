@@ -1,8 +1,12 @@
 # CHANGELOG.md · Changelog
 
-This file holds: what changed in each version of the kit. For each new version, add an entry at the top: version number, date, what changed, which lines of the practice record changed. The "what changed" part says separately and clearly what was added, what was changed and what was removed compared with the previous version. Whether a project already built from an older version takes these changes is for that project's owner and agent to decide, reading this record.
+This file tracks what changed in each version of the kit. For every new release, add an entry at the top with the version number, date, summary of changes, and which rows of the practice record were updated. Break the changes down into added, changed, and removed so it's easy to compare with the previous version. If a project was built on an older version, its owner and agent can look through this log and decide what's worth adopting.
 
-When to read: when making a new version; when you want to know which version the kit in hand is.
+When to read: when releasing a new version, or when you want to check which version of the kit you're using.
+
+**1.1.1** · 2026-12-04
+
+Minor wording adjustments.
 
 **1.1.0** · 2026-12-04
 
