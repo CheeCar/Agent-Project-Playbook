@@ -1,12 +1,13 @@
 # Compare the text of a Markdown file with the Word file made from it.
 # Two checks: (1) both turned to plain text by the converter, must be equal;
 # (2) text pulled straight out of the Word file's XML, every run of letters from the md must be there in order.
-# Usage (from the top of the repository; needs pandoc):
+# Usage (from the top of the repository; needs pandoc; first export LC_ALL=C.UTF-8 where the default encoding isn't UTF-8):
 #   python3 -B tools/compare_md_docx.py <file.md> <the Word file made from it>
 import sys, re, subprocess, zipfile, xml.etree.ElementTree as ET
+if len(sys.argv) != 3: sys.exit("usage: see the top of this file")
 md, dx = sys.argv[1], sys.argv[2]
 def plain(path, fmt):
-    out = subprocess.run(["pandoc", path, "-f", fmt, "-t", "plain", "--wrap=none"], capture_output=True, text=True, check=True).stdout
+    out = subprocess.run(["pandoc", path, "-f", fmt, "-t", "plain", "--wrap=none"], capture_output=True, encoding="utf-8", check=True).stdout
     return re.sub(r"[\s\-+|=]+", "", out)   # drop spaces and the lines drawn around tables
 a, b = plain(md, "gfm"), plain(dx, "docx")
 print("check 1 (both to plain text):", "same" if a == b else "DIFFERENT", len(a), len(b))

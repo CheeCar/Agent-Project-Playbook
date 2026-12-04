@@ -1,30 +1,69 @@
 #!/usr/bin/env python3
 # Build the two packages of the kit: copy the md files the manifest lists, make the Word files, add LICENSE,
 # zip each package, then open the zip files again and check them, and scan everything for personal information.
-# It only reads the sources; it writes only into the output folder, which must not exist yet.
-# Usage (after export LC_ALL=C.UTF-8):
-#   python3 -B build_kit.py <src> <MANIFEST.md> <LICENSE> <reference.docx> <out> [--words <file>]
+# It only reads the sources. Everything is made in a temporary folder first and moved into the output folder only
+# when every check passed, so a failed run leaves nothing there; the temporary folder is removed even when the run
+# stops on an error. The output folder must not exist yet.
+# Usage (from the top of the repository, after export LC_ALL=C.UTF-8):
+#   python3 -B tools/build_kit.py <src> <MANIFEST.md> <LICENSE> <reference.docx> <out> [--words <file>]
 #     <src>    the folder with zh/ and en/ (src/ in the repository)
 #     <out>    a new folder for the two unpacked packages, word/ (each Word file once) and the two zip files
 #     --words  optional list of words that must not appear: one per line, "re:" for a regular expression;
-#              lines starting with "#" or "提醒 " (reminders only) are skipped
+#              lines starting with "#" are skipped; lines starting with "提醒 " are reminders only, not scanned for
 # Personal items to scan for come from the environment variable SELF_CHECK_PERSONAL ("category=word|category=word").
-# They are never written into any file; only categories and counts are printed.
+# They are never written into any file. Neither they nor the words of the word list are printed: the scan gives
+# only the category, or the line number in the word list, and counts. In everything else the run prints, error
+# messages and what pandoc says too, each word of the word list (reminders too) and each personal item of 3
+# characters or more becomes [private]. Both are read first: a line of the word list that is not a valid regular
+# expression stops the run before anything is built, naming the line.
 # Needs pandoc. Word files, every part inside them, and zip entries get the date of the version (SOURCE_DATE_EPOCH),
 # so the same content gives the same bytes when built again. The time in the Word properties is noon (UTC) of that
-# day, so most time zones show the same date. Each Word file is marked with its language (zh-CN or en-US).
-import calendar, collections, hashlib, io, os, re, shutil, subprocess, sys, tempfile, zipfile
+# day, so most time zones show the same date. Each Word file is marked with its language: the English ones en-US;
+# in the Chinese ones the East Asian text is marked zh-CN and the rest stays en-US.
+import atexit, calendar, collections, hashlib, io, os, re, shutil, subprocess, sys, tempfile, traceback, zipfile
 
-def die(msg): sys.exit("stopped: " + msg)
+HIDE = []   # patterns of the word list (reminders too) and of the personal items; read below
+def hide(s):   # in what is printed, every match of HIDE becomes [private]
+    s = str(s); cut = []
+    for rx in HIDE: cut += [m.span() for m in rx.finditer(s) if m.end() > m.start()]
+    out, pos = [], 0
+    for a, b in sorted(cut):
+        if b <= pos: continue
+        if a >= pos: out += [s[pos:a], "[private]"]
+        pos = b
+    return "".join(out) + s[pos:]
+_print = print
+def print(*a, **k): _print(*(hide(x) for x in a), **k)
+sys.excepthook = lambda t, v, tb: sys.stderr.write(hide("".join(traceback.format_exception(t, v, tb))))
+def die(msg): sys.exit(hide("stopped: " + msg))
 args = sys.argv[1:]; words_file = None
 if "--words" in args:
     k = args.index("--words"); words_file = args[k + 1]; del args[k:k + 2]
 if len(args) != 5: die("usage: see the top of this file")
 SRC, MANIFEST, LICENSE, REF, OUT = args
+WORDS = []   # (label, pattern, plain word or None) for the privacy scan; read first, so that a bad line stops the run here
+if words_file:
+    for k, l in enumerate(io.open(words_file, encoding="utf-8").read().split("\n"), 1):
+        l = l.strip()
+        if not l or l.startswith("#"): continue
+        warn = l.startswith("提醒 "); w = l[3:] if warn else l
+        try: rx = re.compile(w[3:]) if w.startswith("re:") else re.compile(re.escape(w), re.I)
+        except re.error: die("word list line %d is not a valid regular expression" % k)
+        HIDE.append(rx)
+        if not warn: WORDS.append(("word list line %d" % k, rx, None if w.startswith("re:") else w))
+items = [p for p in os.environ.get("SELF_CHECK_PERSONAL", "").split("|") if "=" in p and p.split("=", 1)[1].strip()]   # "category=word" with a word
+PERSONAL = []
+for part in items:
+    cat, word = part.split("=", 1); word = word.strip(); core = re.sub(r"[\s._-]+", "", word)
+    pats = [re.escape(word)] + ([r"[\s._-]*".join(re.escape(c) for c in core)] if len(core) >= 6 else [])
+    rx = re.compile("|".join(pats), re.I); PERSONAL.append(("personal: %s" % cat, rx, word))
+    if len(word) >= 3: HIDE.append(rx)
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPARE = os.path.join(HERE, "compare_md_docx.py")
 LANGS = ("zh", "en"); FAIL = []
 def fail(msg): FAIL.append(msg); print("  FAIL: " + msg)
 def sha(b): return hashlib.sha256(b).hexdigest()
+def text(p):   # md files and LICENSE go in with LF line ends, also from a copy whose line ends were turned into CRLF
+    return open(p, "rb").read().replace(b"\r\n", b"\n")
 
 # ---------- manifest and version ----------
 man = io.open(MANIFEST, encoding="utf-8").read()
@@ -55,18 +94,25 @@ for lang in LANGS:
     for f in sorted(listed - have): fail("%s/%s is in the manifest, not in the sources" % (lang, f))
 if FAIL: die("the sources and the manifest don't match")
 if os.path.exists(OUT): die("the output folder already exists; move it away first: " + OUT)
-os.makedirs(OUT); tmp = tempfile.mkdtemp(prefix="kit-build-")
+tmp = tempfile.mkdtemp(prefix="kit-build-")
+atexit.register(shutil.rmtree, tmp, True)   # the temporary folder goes even when the run stops on an error midway
+FINAL, OUT = OUT, os.path.join(tmp, "result")   # everything is made here and moved to FINAL only if every check passed
+os.makedirs(OUT)
 ref = os.path.join(tmp, "reference.docx"); shutil.copyfile(REF, ref)
 
 # ---------- Word files: made once per language, the same bytes go into both packages ----------
+COUNTS = re.compile(rb"\s*<(Pages|Words|Characters|CharactersWithSpaces|Lines|Paragraphs|TotalTime)>[^<]*</\1>")
 def same_date(docx):
     # pandoc copies a few parts from the reference file with that file's own date and mode: give every part the
-    # version's date and the mode the zip files use
+    # version's date and the mode the zip files use. docProps/app.xml also comes from the reference file, with that
+    # file's own numbers (83 words, 1 page, ...): take them out; Word counts again when it saves the file
     old = zipfile.ZipFile(io.BytesIO(docx)); new = io.BytesIO()
     with zipfile.ZipFile(new, "w") as z:
         for i in old.infolist():
             n = zipfile.ZipInfo(i.filename, DATE + (0, 0, 0)); n.create_system = 3; n.external_attr = 0o100644 << 16
-            z.writestr(n, old.read(i.filename), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+            b = old.read(i.filename)
+            if i.filename == "docProps/app.xml": b = COUNTS.sub(b"", b)
+            z.writestr(n, b, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     return new.getvalue()
 print("\nWord files (converted with pandoc; text taken out of the Word file and compared with the md)")
 WORD = {}
@@ -74,9 +120,11 @@ for lang in LANGS:
     for src, dest, ex, nw, word in ROWS:
         if not word: continue
         a, b = os.path.join(tmp, "in.md"), os.path.join(tmp, "out.docx")
-        shutil.copyfile(os.path.join(SRC, lang, src), a)
-        subprocess.run(["pandoc", a, "-f", "gfm", "-o", b, "--reference-doc=" + ref,
-                        "-V", "lang=" + {"zh": "zh-CN", "en": "en-US"}[lang]], check=True)
+        open(a, "wb").write(text(os.path.join(SRC, lang, src)))
+        r = subprocess.run(["pandoc", a, "-f", "gfm", "-o", b, "--reference-doc=" + ref,
+                            "-V", "lang=" + {"zh": "zh-CN", "en": "en-US"}[lang]], capture_output=True, text=True)
+        if r.stderr.strip(): print("  pandoc, %s/%s: %s" % (lang, src, r.stderr.strip().replace("\n", "; ")))
+        if r.returncode: die("pandoc failed on %s/%s" % (lang, src))
         d = same_date(open(b, "rb").read()); open(b, "wb").write(d)
         r = subprocess.run([sys.executable, "-B", COMPARE, a, b], capture_output=True, text=True)
         print("  %s/%s: %s" % (lang, src[:-3] + ".docx", "the same as the md (both checks)" if r.returncode == 0 else "DIFFERENT"))
@@ -108,9 +156,9 @@ for kind, col in (("existing", 2), ("new", 3)):
     pname = "%s-%s-v%s" % (NAME, kind, VER); files = collections.OrderedDict(); src_of = {}
     for src, dest, *flags in ROWS:
         if not flags[col - 2]: continue
-        if src == "LICENSE": files[dest] = open(LICENSE, "rb").read(); src_of[dest] = src; continue
+        if src == "LICENSE": files[dest] = text(LICENSE); src_of[dest] = src; continue
         for lang in LANGS:
-            files["%s/%s" % (lang, dest)] = open(os.path.join(SRC, lang, src), "rb").read(); src_of["%s/%s" % (lang, dest)] = src
+            files["%s/%s" % (lang, dest)] = text(os.path.join(SRC, lang, src)); src_of["%s/%s" % (lang, dest)] = src
             if flags[2]:
                 files["%s/%s" % (lang, dest[:-3] + ".docx")] = WORD[(lang, src)]; src_of["%s/%s" % (lang, dest[:-3] + ".docx")] = src
     for rel, b in files.items():
@@ -178,21 +226,15 @@ def count(rx, plain=None):
     return n
 cats = [("fixed word %s" % w, re.compile(re.escape(w), re.I), w) for w in ("/Users/", "/home/", "C:\\Users", "gmail", "c2pa", "ghp_", "github_pat_", "BEGIN PRIVATE")]
 cats.append(("anything shaped like an email address", re.compile(r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}"), None))
-if words_file:
-    for l in io.open(words_file, encoding="utf-8").read().split("\n"):
-        l = l.strip()
-        if not l or l.startswith("#") or l.startswith("提醒 "): continue
-        cats.append(("word list %s" % l, re.compile(l[3:]) if l.startswith("re:") else re.compile(re.escape(l), re.I), None if l.startswith("re:") else l))
-personal = os.environ.get("SELF_CHECK_PERSONAL", "")
-for part in [p for p in personal.split("|") if "=" in p]:
-    cat, word = part.split("=", 1); word = word.strip(); core = re.sub(r"[\s._-]+", "", word)
-    pats = [re.escape(word)] + ([r"[\s._-]*".join(re.escape(c) for c in core)] if len(core) >= 6 else [])
-    cats.append(("personal: %s" % cat, re.compile("|".join(pats), re.I), word))
-if not personal: print("  no personal items given (SELF_CHECK_PERSONAL): that part was not scanned")
+cats += WORDS + PERSONAL   # read at the start
+if not items: print("  no personal items given (SELF_CHECK_PERSONAL): that part was not scanned")
 for cat, rx, plain in cats:
     n = count(rx, plain)
-    if n: fail("%s: %d times (the word itself is not printed for personal items)" % (cat, n))
+    if n: fail("%s: %d times" % (cat, n))
     else: print("  %s: 0" % cat)
-print("\nResult: %s" % ("everything passed" if not FAIL else "%d problems" % len(FAIL)))
+if not FAIL:   # every check passed: only now does the output folder appear
+    os.makedirs(os.path.dirname(os.path.abspath(FINAL)), exist_ok=True); shutil.move(OUT, FINAL)
+print("\nResult: %s%s" % ("everything passed; written to the output folder" if not FAIL else "%d problems; nothing written to the output folder" % len(FAIL),
+                          "" if items else "; personal items were not scanned (none given in SELF_CHECK_PERSONAL)"))
 shutil.rmtree(tmp)
 sys.exit(1 if FAIL else 0)

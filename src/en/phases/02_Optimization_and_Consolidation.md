@@ -23,16 +23,17 @@
 1. The shared rules are in `dev-docs/WORKFLOW.md` Sections 3 and 5; only what is particular to this guide is written here.
 2. Four steps: 2A → 2B → 2C → 2D. Each step stops at its confirmation point, and the next starts only after the owner confirms. 2A and 2B change only documents and settings, not code.
 3. Before changing an existing file, first show the owner what will change: old and new side by side, or the main points of the change. This matters most for the standing instructions and the two must-read files. Change it only after the owner confirms.
-4. Old files are handled per `notes/OLD_TO_NEW.md` (the table in `HANDOFF` Section 5): the column for where the content goes says keep, merge into which template file, or turn into a pointer; the column for what happens to the old file says keep, archive or clear. Clearing has two steps: first move it into the archive, then ask again at the next checkup (`dev-docs/CHECKUP.md` Section 5); before clearing, search for anything that still points to it. Nothing moves until the owner has confirmed its destination in the table.
+4. Old files are handled per `notes/OLD_TO_NEW.md` (the table in `HANDOFF` Section 5): the column for where the content goes says keep, merge into which template file, or turn into a pointer; the column for what happens to the old file says keep, archive or clear. Clearing has two steps: first move it into the archive, then ask again at the next checkup (`dev-docs/CHECKUP.md` Section 5); before clearing, search for anything that still points to it. Nothing moves until the owner has confirmed its destination in the table. Three cases the table doesn't cover: an old file with the same name as a template file (for example an `AGENTS.md` the tool reads by itself) is rewritten in place once its content is merged into the template, with a copy archived first; words for agents inside a file meant for users are taken out and merged into the template, and the file meant for users doesn't name the rule files; old documents about packaging and releasing are merged into `dev-docs/WORKFLOW.md` first, and moved when Phase 3 creates `dev-docs/RELEASE.md`.
 5. Nothing is deleted on the owner's computer: for what is to be cleared (for example old backups), give the owner the commands, written for that computer's system, and the owner runs them.
 6. In this phase only 2D packages and installs. If something to be done conflicts with the project's current process, ask the owner first.
+7. With the minimal set: the checkup, the tables in `dev-docs/MAINTENANCE.md`, and the counting and rule-check scripts are not created, and template files that are needed are read from this package's `template/`; the to-do list and the other things only the full set has go into those two, as in `HANDOFF` Section 4: limits stay where they are in `AGENTS.md` Section 4, backups and verification go into `AGENTS.md` Section 5, and for the standing instructions only items 1, 2 and 6 are pasted. To fill in the full set later: put back, as in `HANDOFF` Section 4, the deleted pointers, STATUS Section 4 and the three places replaced per fill-in notes; move the decisions at the end of `AGENTS.md` Section 5 into `dev-docs/DECISIONS.md` and the to-do items in STATUS Section 1 into `dev-docs/TODO.md`; add the switch and delegation tables from kickoff step 2 and the tables and two scripts from step 7; paste the other items of the standing instructions.
 
 ## 1. Goal: build to the template, or align with it
 
 - What it looks like after consolidation is the template (`template/`): the two must-read files (`AGENTS.md` and `dev-docs/STATUS.md`); the rule files in `dev-docs/`; the index, dev log, each version's process files and the archive in `notes/`; pointer files for tools. What each file holds is in the file index in `AGENTS.md` Section 8.
 - Build by the template, or align what exists with the template; don't start a separate set. What was already created as in `HANDOFF` Section 5 only gets its gaps filled.
 - Three destinations are made clear from the start: finished work goes into the dev log, trade-offs into the decision log, old files into the archive.
-- Rules are written only in `AGENTS.md` and the files listed in its index. For a tool that recognizes another file name, first check it against the tool's documentation, then create a pointer file that only points to `AGENTS.md` (`HANDOFF` Section 4). If the project's original file has a lot of content that belongs to only one tool and can't easily be changed this way, explain it in the 2A proposal and give another way; the owner decides.
+- Rules are written only in `AGENTS.md` and the files listed in its index. For a tool that recognizes another file name, create a pointer file as in `HANDOFF` Section 4 item 6. If the project's original file has a lot of content that belongs to only one tool and can't easily be changed this way, explain it in the 2A proposal and give another way; the owner decides.
 - Existing projects often lack these; don't miss them: the checkup and its tables (`dev-docs/CHECKUP.md`; `dev-docs/MAINTENANCE.md` Section 10); the two questions before adding a rule or a check (`dev-docs/CHECKUP.md` Section 6); the "Checks that caught problems this time" line in reports (`dev-docs/WORKFLOW.md` Section 5); how the top of the decision log is written (`dev-docs/DECISIONS.md` Section 1).
 
 ## 2. 2A · Consolidating rules and documents
@@ -49,7 +50,7 @@ One task does it, changing only documents.
 
 **What counts as done**:
 
-- Each rule is in only one file; the file index (`AGENTS.md` Section 8) lists every rule file and folder.
+- Each rule is in only one file; the file index (`AGENTS.md` Section 8) lists every rule file and top-level folder.
 - Report the size of the two must-read files before and after the change; the before numbers are in Section 6 of `AUDIT_REPORT.md`.
 - The design rules make up no paths or values, and what isn't in the code is marked "to check"; the structure description (`dev-docs/ARCHITECTURE.md`) matches what the code looks like now.
 - Only documents and settings have changed: with version control, paste the list of changes it shows; without it, list the files and their modification times.
@@ -60,20 +61,20 @@ One task does it, changing only documents.
 2. The full text of `AGENTS.md`. It matters most; ask the owner to read it line by line.
 3. `notes/OLD_TO_NEW.md`, and the list of what is to be moved and cleared according to it.
 
-The owner answers "confirm" or what to change, file by file; for changes, the same task makes them and gives them to the owner to confirm again, until everything is confirmed. Once everything is confirmed, the same task moves the files on the list the owner agreed to (what is to be cleared goes into the archive first), and tells the owner the result.
+The owner answers "confirm" or what to change, file by file; for changes, the same task makes them (`dev-docs/WORKFLOW.md` Section 5), until everything is confirmed. Once everything is confirmed, the same task moves the files on the list the owner agreed to (what is to be cleared goes into the archive first), and tells the owner the result.
 
 ## 3. 2B · Consolidating memory and standing instructions
 
 The main task does it itself; the load check opens a short task.
 
-1. **The tool's memory**: list all entries and mark each with one way to handle it: already written into some file, suggest forgetting it; still needed and a coordination habit (for example how many tasks at once, how to report), keep it; out of date, suggest forgetting it. STATUS is what counts for the current state; memory keeps only pointers, as in `AGENTS.md` Section 3; the memory index has a limit too (`dev-docs/MAINTENANCE.md` Section 4).
-2. **Standing instructions**: draft a new version with only coordination rules (how tasks are opened, how many at once, when to report, when to stop and ask the owner); for the project's rules, always write "see `AGENTS.md`", with no repetition, one page at most. Show the owner old and new side by side.
+1. **The tool's memory**: list all entries and mark each with one way to handle it: already written into some file, suggest forgetting it; still needed and a coordination habit (for example how many tasks at once, how to report), keep it; out of date, suggest forgetting it. STATUS is what counts for the current state; memory keeps only pointers, as in `AGENTS.md` Section 3; the memory index has a limit too (`dev-docs/MAINTENANCE.md` Section 4). Entries about other projects or personal matters are not listed and not touched.
+2. **Standing instructions**: write a new version from the full text in the template's `STANDING_INSTRUCTIONS.md` Section 1, adding only what the owner wants, with only coordination rules (how tasks are opened, how many at once, when to report, when to stop and ask the owner); for the project's rules, always write "see `AGENTS.md`", with no repetition, one page at most. Show the owner old and new side by side.
 3. **Load check**: open a new short task that does nothing else: first, as in `dev-docs/TASKS.md` Section 1, read only the two must-read files and answer those five questions; then follow the pointers in the two must-read files and answer the three more written in that section. The answers must match the files; if they don't, the tool didn't read them or the pointers aren't clear: report it to the owner, with a fix.
 
 **Confirmation point B2**: send the owner: the list of how the memory is handled; old and new standing instructions side by side; the load check results. Once the owner confirms:
 
 - The memory is forgotten per the list.
-- Only the owner can change the standing instructions, and the owner pastes them into the tool. How to swap them follows the beginning of `STANDING_INSTRUCTIONS.md`.
+- Who changes the standing instructions and how to swap them: the beginning of `STANDING_INSTRUCTIONS.md`.
 - When done, send the owner the new full text of the standing instructions and the remaining memory entries to confirm once more.
 
 ## 4. 2C · Fix plan
@@ -81,7 +82,7 @@ The main task does it itself; the load check opens a short task.
 The main task does it itself. From the problems the owner chose at confirmation point A, give a plan:
 
 1. How many tasks; which items each task does, which files it changes, and where it works.
-2. Which can run at the same time: only those whose changed files don't overlap.
+2. Which can run at the same time: as in `dev-docs/WORKFLOW.md` Section 1.
 3. Roughly at which item the conditions for full verification will be met (`dev-docs/WORKFLOW.md` Section 4), and how many packages in all. Merge what can be merged; the fewer packages the better.
 4. P1 problems touching privacy or keys: say whether only the current code changes, or the commit history also has to be cleaned. Cleaning history can't be undone, so ask the owner separately for each repository: first ask whether that repository will become public later, then explain how to back it up.
 5. Propose an automatic check that keeps personal information from getting into the code again (for example a check that runs by itself before each commit, or a check on the site that hosts the code): where it goes, what it checks, and how the words it looks for are themselves kept out of the repository (`dev-docs/PRIVACY.md` Section 3). Whether to add it is the owner's call.
@@ -95,9 +96,9 @@ Follow the 2C plan. Each task:
 1. First reads the two must-read files; of the to-do list (`dev-docs/TODO.md`), reads only the items assigned to it.
 2. Does only the problems assigned to it. Before acting, it gives a plan in this task (which files, how, what could break, `dev-docs/WORKFLOW.md` Section 3); if the plan has choices for the owner, it waits until the owner has chosen in this task before acting (`AGENTS.md` 6.3).
 3. After changing, verifies by tier (`dev-docs/WORKFLOW.md` Section 4) and reports in the format of Section 6.
-4. Deletes what is done from STATUS and the to-do list, and logs one line in the dev log; for trade-offs made, records a decision (`dev-docs/DECISIONS.md`).
-5. When it is done, the main task sends it to the owner to confirm: which files changed, what was done in each place, the verification results, and what was newly added to the to-do list and the decisions. Only once the owner confirms does the item count as done, and the first line of STATUS go up by one; for changes, the original task makes them and gives them to the owner to confirm again.
-6. When the conditions for full verification are met, it tells the main task; the main task combines the changes the owner has confirmed into one package and installs or deploys it per the project's process. Once installed, the full verification results are also sent to the owner to confirm. Urgent fixes (crashes, data loss, privacy problems) are done right away, without waiting for enough to build up.
+4. When it is done, the main task sends it to the owner to confirm: which files changed, what was done in each place, the verification results, and what is to be added to the to-do list and the decisions. For changes, the original task makes them (`dev-docs/WORKFLOW.md` Section 5).
+5. Only once the owner confirms does the item count as done: then the main task records it as in `dev-docs/WORKFLOW.md` Section 3 item 5 and Section 4, and adds the new to-do items.
+6. When the conditions for full verification are met, it tells the main task; the main task combines the changes the owner has confirmed, together with the change that met the conditions, into one package and installs or deploys it per the project's process. Once installed, the full verification results are also sent to the owner to confirm. Urgent fixes are done right away (`dev-docs/WORKFLOW.md` Section 4).
 
 **Confirmation point B4**: once all the chosen problems are done and the last full verification has passed, send the owner: the IDs of the problems done; the problems not done or postponed, and why; the final version; how many package-and-install rounds this phase took in all.
 
@@ -106,7 +107,7 @@ Follow the 2C plan. Each task:
 Once consolidation is done, day-to-day development follows `AGENTS.md` and `dev-docs/WORKFLOW.md`, and the owner doesn't have to restate the rules:
 
 - The owner brings new requests or problems; if a new task is needed, propose it first, and open it after the owner answers "start".
-- Each task plans first, then changes, verifies, and updates STATUS, the to-do list and the decisions. Every written result goes to the owner to confirm first; only once confirmed does it count as done and can be packaged.
+- Each task plans first, then changes and verifies. Every written result goes to the owner to confirm first; only once confirmed does it count as done and can be packaged, and only then does the main task update STATUS, the to-do list and the decisions.
 - Full verification and packaging are done only when the conditions in `dev-docs/WORKFLOW.md` Section 4 are met.
 - When the owner corrects the same kind of problem for the second time (the same kind of request coming a second time counts too), ask as in item 2 of the standing instructions whether to make it a lasting rule: first through the two questions (`dev-docs/CHECKUP.md` Section 6), saying when it can be removed; if adding it would put the two must-read files over their limit, ask as in `AGENTS.md` Section 4. Write it only once the owner says "remember".
 - Ask on your own when files have grown long again (`AGENTS.md` Section 4); do a checkup when it is time (`dev-docs/CHECKUP.md` Section 1).

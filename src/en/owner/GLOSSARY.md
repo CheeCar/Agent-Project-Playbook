@@ -15,14 +15,14 @@ Sorted in this order: people and tools; the parts of the kit; files in the proje
 | task | Two meanings: one conversation with the agent; also the same piece of work carried on across several conversations after handoffs (with #2, #3 after the name). |
 | main task, working task | When the work is split into several tasks, the main task looks after the whole and doesn't do the work itself; each working task handles one part and hands in a one-page report when done. |
 | temporary task | A task the owner opens by writing "temp:" at the start of a message: it does this one thing only, writes only its own folder, and changes no rules or code. |
-| standing instructions | A few lines pasted into the tool's settings that come with every conversation automatically; the project keeps a copy, and when the two differ, the one in the tool wins. |
+| standing instructions | A few lines pasted into the tool's settings that come with every conversation automatically; the project keeps a copy, and when the two differ, the one in the tool wins. If the tool has no such place, the one in the project is the original. |
 | the tool's memory | What some tools record on their own. It holds only pointers; rules are written in files. |
 | tool capability table | What this tool can and can't do; the agent fills it in itself at kickoff. |
 | context | What the agent can keep in mind within one conversation. It has a limit; the longer it gets, the more easily the earlier parts are forgotten, and the more quota it uses. |
 | compaction | When a conversation gets too long, the tool shortens the earlier parts; details may be lost. |
 | quota | How much of the tool you can use. Opening more tasks, having another agent review, and deep research all use more. |
 | programming level | Whether the owner can write code, and how much. The agent asks the owner, writes it in the owner's words and updates it later; how detailed replies are follows it. |
-| kit | This whole set of things: the kit handoff file, the template, the phase guides, the owner's four files, the lessons, the generator prompt and the changelog. |
+| kit | This whole set of things: the kit handoff file, the template, the phase guides, the owner's five files, the lessons, the generator prompt and the changelog. |
 | package for existing projects, package for new projects | The two packages the kit is split into, with the same template; the package for existing projects also has Phase 2. |
 | kit handoff file (`HANDOFF`) | The file to read first on getting the kit: what is in the package, how to use the template, how to start. |
 | template | The set of files in the kit that projects build their files from. |
@@ -32,7 +32,7 @@ Sorted in this order: people and tools; the parts of the kit; files in the proje
 | optional | A practice turned on only for certain kinds of projects. If it is off, the whole section is deleted. |
 | switch table | The table listing whether each practice is on or off; the owner chooses. |
 | phase guide | The guides for Phase 1 to 5 in the kit, sent only when needed. Kickoff (Phase 0) is written in `HANDOFF`. |
-| quick reference | Two pages for the owner to look at any time: what each command does, what to look at at confirmation points, how to answer the agent, which guide to send when. |
+| quick reference | At most three pages for the owner to look at any time: what each command does, what to look at at confirmation points, how to answer the agent, which guide to send when. |
 | owner profile | The owner's own habits and requirements, going with the owner. In the kit it is a blank template; the filled-in one is kept in the project. |
 | practice record | A table: whether each practice in the kit has been done in this project. |
 | done, partly, not yet | The three kinds in the practice record: done; partly done or only rehearsed; decided but not done yet. When it can't be found out whether something was done, or the column is empty, it also counts as "not yet". |
@@ -52,17 +52,18 @@ Sorted in this order: people and tools; the parts of the kit; files in the proje
 | delegation table | Which things the agent asks about before doing, does and then tells, or doesn't need to mention. |
 | keep-list | The things a task must keep in mind all along, written as a file; after compaction, the task re-reads by it. |
 | conversation archive | A file written before a task ends: what was done, what was decided, what is still unfinished. |
+| saving | Putting the project into the repository (version control), from kickoff on; not the same as a conversation archive or archiving. |
 | task card | The instructions for a task: what to do, which files it may change, what counts as finished, what to read first, the owner's exact words. |
 | handoff, task handoff file | When a conversation gets too long, the work in hand is passed to a new task to carry on; the file written for whoever takes over is the task handoff file. |
 | tool-switch handoff file, tool-switch table | One page written when moving to another agent tool: what to read first, where things are. Practices only the current tool has are listed in the tool-switch table, saying how to do them after the switch. |
-| change of owner | A different person takes charge of the project. When the person speaking doesn't match, ask first. |
+| change of owner | A different person takes charge of the project. When the person speaking doesn't match, ask first; the owner changes only once the current owner has said who takes over. |
 | lesson record | A page written on the spot when something goes wrong, kept in `notes/lessons/`. |
 | hard rules | A fixed set of rules, copied word for word without changes. |
 | the five that are always on | The five hard rules that no kind of project can turn off. |
 | pointer | Writing only "which file, which section", without copying the content again. |
 | looking for the old wording | Before changing a practice, searching out every place that mentions it, and changing them all in the same round. |
 | limit | How long a file or an entry may be at most. When it is over, ask the owner on the spot: check now, ask again later, or leave it for now. |
-| today's numbers, tool-dependent | Numbers set by today's tools and quota, listed in the table in `MAINTENANCE.md` Section 4 with "yes" in the "Tool-dependent" column; look at them again when the tool or the quota changes. With only the two must-read files there is no such table, and they are marked [today's number] in place. |
+| today's numbers, tool-dependent | Numbers set by today's tools and quota, listed in the table in `MAINTENANCE.md` Section 4 with "yes" in the "Tool-dependent" column; look at them again when the tool or the quota changes. With the minimal set there is no such table, and they are marked [today's number] in place. |
 | hard-coding | Lists, branches, defaults and limits that should come from data but are written straight into code or documents. |
 | rule test that only allows going down | Existing problems are listed, and their count may only go down; add one more and the test fails. |
 | the two questions | Asked before adding a rule or a check: can this mistake be blocked by how the work is done? Is the cost high when it goes wrong? |
@@ -111,8 +112,8 @@ Sorted in this order: people and tools; the parts of the kit; files in the proje
 | count, don't read | Looking only at file names, sizes, dates and numbers, without opening the content. |
 | kickoff (Phase 0) | The 9 steps taken before writing code: settling what is hard to change later and what is needed on day one, creating the files, doing the load check, and stopping to wait for the owner to confirm. |
 | tier | Several ways of doing something, from light to heavy. The tiers in different places are separate: how much a project creates, verification, final verification, recalibration. |
-| three tiers: nothing, only the two must-read files, the full set | How much to create, by project: a one-off small script creates nothing; a small tool for your own use creates only the two must-read files; a project that will go to others creates the full set. |
-| reworking an existing project, the smallest set first | A project that already has code: first read only, say what you understand, list how each old file will be handled, and touch nothing until the owner confirms; you can create only the two must-read files first. |
+| three tiers: nothing, the minimal set, the full set | How much to create, by project: a one-off small script creates nothing; a small tool for your own use gets the minimal set (the two must-read files; `owner/` is copied as usual); a project that will go to others creates the full set. |
+| reworking an existing project, the smallest set first | A project that already has code: first read only, say what you understand, list how each old file will be handled, and touch nothing until the owner confirms; you can start with the minimal set. |
 | starting from scratch | A project with no code yet starts from kickoff step 1. |
 | audit (Phase 1), 1A to 1C, regular review | Checking the project read-only, changing nothing: 1A checks code and product, 1B checks process and documents, 1C combines them into one report. Later ones are called regular reviews, and check only the changes since the last one. |
 | as before, check first and then compare | Two ways of checking when there are earlier audits: as before adds to the earlier ones; check first and then compare finishes its own check first, then compares with the earlier ones. |
@@ -139,6 +140,7 @@ Sorted in this order: people and tools; the parts of the kit; files in the proje
 | arrangements after release | The four things settled after the first release: where feedback comes from, how urgent fixes go, who writes the release notes, which dates to record. |
 | wrap-up (Phase 4), maintenance documents | Moving to maintenance once the first version is out: writing the documents that let whoever takes over carry on just by reading them, gathering lessons to bring back to the kit, and clearing away what the process left behind. |
 | bringing back to the kit, list to bring back to the kit | Writing general new lessons back into the kit and making its next version. If the kit's original can't be reached, what the owner decided is written as a list and handed to whoever changes the kit. |
+| carry-over list | A list the owner asks the current project's agent to write when a new project is about to start: the owner profile, the lines the owner added or changed in the standing instructions, where useful things are. It is used once, as material at the new project's kickoff; it is neither a handoff file nor a rule (`owner/CARRY_OVER.md`). |
 | recalibration (Phase 5), light tier, full tier | After the project has become messy or been left for a long time, going through it all against the guide. The light tier changes only documents and process; the full tier does the audit, the corrections and the fixes. |
 | new features paused | No new features during the recalibration; new requests go onto the to-do list, to be done after the recalibration. |
 | inventory | The first step of a recalibration: only count and list, compare with the last baseline, then ask the owner for the three messiest things right now. |

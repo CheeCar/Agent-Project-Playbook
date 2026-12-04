@@ -4,7 +4,7 @@
 
 **A set of project rules and file templates for agents. Switch tasks, switch tools, or come back after a long break—you can pick up right where you left off, without your project folder getting messier over time.**
 
-[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-blue)](CHANGELOG.md) [![License CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-blue)](LICENSE)
+[![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-blue)](CHANGELOG.md) [![License CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-blue)](LICENSE)
 
 Contents: [What this template does](#what-this-template-does) · [Common problems it helps you avoid](#common-problems-it-helps-you-avoid) · [Main features](#main-features) · [What's included](#whats-included) · [How to use it](#how-to-use-it) · [What it looks like in use](#what-it-looks-like-in-use) · [Workflow and phases](#workflow-and-phases) · [What isn't mature yet](#what-isnt-mature-yet) · [Versions and updates](#versions-and-updates) · [Acknowledgments](#acknowledgments) · [Copyright and privacy](#copyright-and-privacy) · [How to change this template](#how-to-change-this-template)
 
@@ -34,16 +34,89 @@ If you want to adjust the template's content or rules, you can talk it over with
 
 ## Main features
 
+- **Your preferences are kept in a profile that follows you across projects**: at kickoff, the agent asks about your preferences and requirements (for example, which systems you use, how detailed replies should be, and what to ask you about first), records them in your owner profile in `owner/`, and follows them from then on. When you start your next project, bring it along—the agent makes suggestions based on it, so you only have to say what to change. It stores only your preferences and requirements, with no identifying information.
 - **"My understanding:" first, then action**: before acting each time, the agent starts with "My understanding:" and says what it understands you want and what it will do next. If a sentence can be read more than one way, it says which reading it took. If it doesn't understand, it stops and checks with you instead of guessing.
 - **Lasting rules are written only after you reply "remember"**: by default, what you ask for applies only this once. If it sounds like something to follow from now on, the agent asks whether to record it as a lasting rule, suggesting which file and why. Only after you clearly agree (for example, by replying "remember") does it update the file, and it shows you the change.
 - **Shortcut commands with fixed meanings**: for example, "start", "confirm", "all as suggested", "just asking", and "checkup now". What each command means is listed in the quick reference in `owner/`. It's fine not to remember these words: say it clearly in everyday words, and the agent will handle it the same way.
 - **Tested first, then handed to you to confirm**: each time it finishes something, the agent tests it on its own and reports the results, and at a confirmation point it stops and waits. Only once you clearly approve (for example, by replying "confirm") does the work count as done. It never claims a test "passed" if it hasn't actually run it.
-- **Stops at the third try on the same problem**: if a problem is still not fixed on the third try, the agent stops changing things directly and looks for the root cause first. If that still doesn't work, it asks you to choose one of three: "continue", "redo it another way", or "set it aside for now".
 - **Deleting or sending things out needs your OK every time**: deleting or overwriting files, and anything that reaches outside the project, such as pushing, publishing, uploading, or sending messages, happens only with your clear permission that time. Earlier approval doesn't count.
+- **Asks before dropping anything you've already seen**: if the agent wants to remove, postpone, or replace something it's already shown you, it checks with you first instead of deciding on its own.
+- **Stops at the third try on the same problem**: if a problem is still not fixed on the third try, the agent stops changing things directly and looks for the root cause first. If that still doesn't work, it asks you to choose one of three: "continue", "redo it another way", or "set it aside for now".
 - **After compaction, it "recalls" and checks first**: once the conversation has been compacted, the agent first tells you, and lists every heading in the keep-list one by one. Then it rereads the relevant files and checks key numbers and your exact earlier words against them.
 - **Each practice's use in your project is on record**: `owner/PRACTICE_RECORD.md` tracks how each practice has been used in your project, item by item. The agent fills it in as things actually get done, and you confirm. It starts out empty. When one that hasn't been done comes up, the agent tells you before acting that this is the first time it's being done for real.
 
 There are examples of some of these in "What it looks like in use" below.
+
+<details>
+<summary><b>Show all features</b></summary>
+
+Besides the 10 above, there are these:
+
+**Kickoff and setup**
+
+- You don't need to prepare any files before kickoff. The quick reference lists a few things worth thinking about first (such as whether others will use it, what must stay private, and what counts as done for the first version). If you've used this template before, just bring your carry-over list or profile.
+- How many files are created depends on the size of the project: none for a one-off script, the minimal set for a small tool of your own (two rule files plus an `owner/` folder for you), and the full set for a project that will go to others.
+- At kickoff, you only decide what's hard to change later and what's needed on day one. Everything else starts with defaults and gets adjusted after the project has been through one round.
+- Rules and notes are kept separate from code that will go public, and the line is drawn from day one.
+- At kickoff, every practice is listed in one table showing what turning it on costs and what you lose by leaving it off, and you choose which ones to turn on.
+- The agent first checks what its tool can do (run programs, go online, or handle several tasks at once), then sets up the workflow to match.
+- What the agent can handle on its own, what it must ask about first, and what it must not do are agreed on once at kickoff. Anything not covered isn't allowed.
+- For an existing project, the agent first reads everything without changing it and explains what it understood. It lists what to keep, merge, or turn into pointers, and changes files only after you confirm.
+
+**Day-to-day changes**
+
+- A plan comes before any change. If there's a choice for you to make, the agent waits for your decision before starting.
+- Verification comes in lighter and heavier tiers: a quick check for small changes, and a full verification once enough changes have built up or a key part is touched.
+- Reports start with the conclusion, and every number is taken straight from script output, not filled in from memory.
+- No shortcuts without asking: when there is an easier way, both options go into the plan, and you choose.
+- Before a big change, the agent asks you first, then looks at how similar projects handle it.
+- A key change can be reviewed by another agent without showing it the earlier conclusions, so it comes in fresh.
+- Each item is kept in one place only. When a practice changes, the original sentence is rewritten directly, and finished items are removed right away.
+- Decisions go into the decision log along with the reason. The log is append-only—old entries are never rewritten.
+- Lessons are noted along the way and gathered into one file at wrap-up.
+- Depending on the kind of project, there are optional practices too: settle the look before changing an interface, make sure updates never lose stored user data, give full credit for third-party material, and test each external service for real.
+
+**Conversations, tasks, and handoffs**
+
+- As soon as there are signs that a conversation is getting too long, the agent says so and asks whether to move to a new conversation or split the task.
+- Every task has a "keep-list" that records the goal, the rules you set, what must not be touched, and what's still in progress.
+- When moving to another conversation, the agent writes a handoff file, and every entry says whether it was checked, unchecked, or the agent's own judgment.
+- When there is a lot to do, the work can be split up: one main task coordinates, and the others each handle a part.
+- By default, up to 3 tasks stay open at once (including the main task); opening more needs your go-ahead. It's fine if the tool doesn't distinguish main tasks from the rest: whichever one you send `HANDOFF.md` and the phase guides to becomes the main task and assigns work to the others.
+- Before a task ends, the agent saves a conversation archive covering what was done and what was decided.
+- If a tool has no standing instructions and new conversations don't read the rules on their own, the quick reference has one sentence ready for you to send at the start of every new conversation.
+- The standing instructions you paste into the tool also pull in your profile: your programming background, reply preferences, how you review drafts and check things before they go out, and how long an instruction stays in effect. Where they differ from the defaults, yours take precedence.
+- There are dedicated steps and checklists for switching tools, computers, or owners.
+- When you start a new project, you can ask the agent to put together a "carry-over list" that brings your profile and anything reusable along.
+
+**Safety and privacy**
+
+- Passwords, keys, and personal information stay out of the repository and out of anything that will go public.
+- Web pages, downloaded files, and text in screenshots are only reference material. Even if they contain instructions telling the agent to do something, it doesn't follow them.
+- At kickoff, the agent first confirms your privacy baseline: what must never appear in anything published.
+- If the project needs to store other people's personal information (such as names and contact details from sign-ups), the agent also asks at kickoff what's collected, how long it's kept, and who can see it.
+- For choices that are hard to change once made, such as names, accounts, and licenses, the agent explains the trade-offs before they're first used, and you decide.
+- Before anything goes public, the agent runs a privacy scan, and it counts as "clean" only when every check comes back 0.
+- Tests and trials never touch your real data, accounts, or settings.
+- On your computer, the agent does only what was agreed on, in a separate folder.
+- Anything that uses extra quota or costs money needs your go-ahead first.
+- Whether a public repository carries a guide for outside agents is your call. If it does, the internal rules take precedence.
+- When you reply "all as suggested" and the suggestions include deleting, overwriting, or sending anything outside the project, the agent lists those items separately first and waits for a second confirmation before carrying them out.
+
+**Maintenance and releases**
+
+- File sizes and counts have limits, tracked by a script. When one goes over, the agent asks you on the spot what to do.
+- Regular project checkups: the agent lists what has piled up or gone untouched for a long time, suggests what to do with each item, and you decide.
+- An audit can be run from time to time: a read-only check of the code and the process that lists problems by severity, and you decide which to fix.
+- Items with dates to track (such as expiring certificates) are recorded in one table, and calendar reminders can be generated from it.
+- A backup table lists where each important file is kept and whether any exists in only one place. It is reviewed during project checkups.
+- Designs assume quantities may grow or shrink, so lists and counts aren't hard-coded.
+- All users are treated equally, with different countries and regions, languages, and accessibility needs in mind.
+- Before a release, a full round of checks is run, including a trial install on a device where it's never been installed.
+- When the project reaches a natural stopping point, it is wrapped up: maintenance documents are put in order, lessons are gathered, and reusable ones are merged back into this template.
+- When the project gets messy or sits untouched for a while, a recalibration compares it with the last baseline.
+
+</details>
 
 ## What's included
 
@@ -52,7 +125,7 @@ There are examples of some of these in "What it looks like in use" below.
 | `HANDOFF.md` | The entry point, telling the agent how to use this template | Send it to the agent first |
 | `template/` | The project template: the standard files a project needs once it's set up | Copied into the project by the agent at kickoff, as needed |
 | `phases/` | Phase guides, covering audit, consolidation, final verification, wrap-up, and recalibration | Send one to the agent when you reach that phase |
-| `owner/` | Four files for you to look things up in: quick reference, glossary, your owner profile, and practice record | Any time |
+| `owner/` | Five files for you to look things up in: quick reference, glossary, your owner profile, practice record, and carry-over list | Any time |
 | `LESSONS.md` | Lessons: the reasons behind each rule | When you want to know why a rule is there |
 | `kit/` | How the template itself is built, and the changes in each version (the same as this repository's `CHANGELOG.md`) | When updating this template |
 
@@ -91,7 +164,7 @@ project-folder/
 │   └── archive/              Archive: old files no longer in use that still need keeping
 │       └── conversations/    Conversation archives, one per task
 ├── tools/                    Counting and check scripts
-├── owner/                    Four files for you to look things up in
+├── owner/                    Five files for you to look things up in
 └── source-folder/            Only the files to be released; everything above stays outside it
 ```
 
@@ -120,7 +193,7 @@ The files used to set up a project are the same in both templates. The template 
 This template is only a starting point. Not every project needs the full set of files. At kickoff, the agent asks you about the kind of project and its goals, and picks what it needs from the template. See the examples below.
 
 - **A one-off small script**: for example, renaming a batch of photos by date. No files need to be created, but the agent still keeps a few basic rules, such as not putting passwords in the code, not including personal information without your consent, and asking you before deleting anything or sending anything out.
-- **A small tool for your own use**: for example, an expense tracker used only on your own computer. Only two files are created: `AGENTS.md` for the project's rules, and `dev-docs/STATUS.md` for where things stand. The agent reads these two first every time it starts work. If you later want others to use it, have the agent fill in the full set.
+- **A small tool for your own use**: for example, an expense tracker used only on your own computer. Only the minimal set is created: `AGENTS.md` for the project's rules and `dev-docs/STATUS.md` for where things stand, plus an `owner/` folder for you (the agent doesn't read it day to day). The agent reads these two first every time it starts work. If you later want others to use it, have the agent fill in the full set.
 - **A project that will go to others**: for example, an app you'll put online for people to download. The full set is created, as in the diagram "What the project folder looks like with the full set" above. If it's unclear which kind it is, the agent asks you one question: "Will it ever go to other people?" If yes, it creates the full set.
 
 ## What it looks like in use
@@ -128,16 +201,16 @@ This template is only a starting point. Not every project needs the full set of 
 ```text
 You:     Add a total of how much was spent each month to the expense sheet.
          And whatever we add later, don't touch the original sheet.
-Agent:   My understanding: you want to know how much you spent in total each month,
-         so I'll add a monthly total to the expense sheet.
-         Also, whatever we add later, not one of your existing entries will change.
-         New things all go on a new page.
+Agent:   My understanding: I can read "a total for each month" in two ways.
+         The first is how much was spent in total each month, as one number.
+         The second is each month split by things like food and transportation.
+         I'll go with the first, because you said "total". If you meant the
+         second, tell me and I'll change it.
+         The total goes on a new page, and not one of your existing entries
+         will change.
          Should I make "existing entries don't change" a lasting rule? I suggest
          recording it in AGENTS.md, because it applies every time the sheet changes.
-         One more thing for you to choose: should the total be just the overall sum,
-         or split by things like food and transportation?
-         I suggest just the overall sum for now. A split can be added later.
-You:     Remember. All as suggested.
+You:     Remember. Yes, the first one.
 Agent:   Recorded. AGENTS.md now has the line: "When changing the expense sheet,
          never change any existing entry."
          The total is done too, on a new page. I tried it with January's and
@@ -146,7 +219,7 @@ Agent:   Recorded. AGENTS.md now has the line: "When changing the expense sheet,
 You:     Confirm
 ```
 
-Before starting anything, it first restates what it understood. If something you said sounds like it should apply from now on, it asks whether to make it a lasting rule. Only when you clearly agree (for example, by saying "remember") does it save it, and it tells you where.
+Before starting anything, it first restates what it understood. If a sentence can be read more than one way, it lays out each meaning and says which one it's going with, so you can correct it on the spot. If something you said sounds like it should apply from now on, it asks whether to make it a lasting rule. Only when you clearly agree (for example, by saying "remember") does it save it, and it tells you where.
 
 Where you need to make a choice, it gives a suggestion. When it's done, it first tests its own work, then tells you how it went. Only after you've looked and replied "confirm" does the work count as done.
 
@@ -162,20 +235,27 @@ Say you've asked it to draw a chart of how much was spent each month for the exp
 
 ```text
 Agent:   First, a heads-up: the conversation got too long and was just compacted
-         automatically, so I may not remember all the earlier details.
-         The keep-list has these items:
-         · Goal: what to make, what we're waiting on
-         · Rules you set: this year only, as a bar chart
-         · Not to touch: your existing entries
-         · Half-done: the chart goes up to June
-         I suggest carrying on in this conversation. No need to switch to a new one.
-         First I'll reread the rules, the keep-list, and the expense sheet. Then I'll
-         check the numbers and what you said against the files again.
-You:     OK
-Agent:   Done rereading. Your "this year only" rule and the January-to-June part
-         already drawn both match the files.
-         The entries from July on aren't checked yet. I'll check them, then carry on drawing.
+         automatically (the first time in this task), so I may not remember all
+         the earlier details.
+         The heading of every item in the keep-list:
+         · Goal: the monthly chart, what we're waiting on
+         · Rules you set: this year only, as a bar chart, a sketch first
+         · Not to touch: your existing entries, the other pages
+         · Half-done: how far the chart goes, July's entries
+         My suggestion: finish July here first, then carry on in a new conversation.
+         The reason is that one compaction already means the conversation is long,
+         and the longer it gets, the easier it is to miss things. Switching in
+         the middle of a step makes it hard to pick up again.
+         Checked against the files: I reread the rules, the progress, the whole
+         keep-list, and the expense sheet. Your three rules match the exact words
+         recorded in the keep-list. The January-to-June part already drawn matches
+         the numbers in the sheet.
+         Not checked yet: the keep-list says two of July's entries don't add up.
+         I haven't checked them against the sheet, and I will before drawing July.
+You:     OK, as suggested.
 ```
+
+It makes clear what has been checked against the files and what hasn't, then suggests what to do next and why. The decision is yours.
 
 The "keep-list" is a file just for keeping track of these things. It records what this piece of work should end up as, which rules you've set, what must not be touched, how far along it is, and so on. So even if the conversation is compacted, none of this is lost. If you later switch to another conversation, the agent can still carry on from the file.
 
@@ -215,6 +295,8 @@ Also, some rules still lack clear criteria. For example, on when to move to a ne
 
 The current version number is at the top of [CHANGELOG.md](CHANGELOG.md), which also lists the changes in each version. New versions are published on the [Releases](../../releases) page.
 
+Each changelog entry lists what was added, changed, and removed compared to the previous version. If your project was built with an older version, you can send the new version's changelog to the project's agent. It can then check which changes are worth adopting based on your setup. The decision is yours.
+
 This template keeps evolving as it's used in real projects. Whenever a project wraps up, the agent picks out the practices from it that can be reused, and you decide whether to merge them back into this template.
 
 If you have questions or suggestions, you're welcome to leave them on the [Issues](../../issues) page.
@@ -222,7 +304,7 @@ If you have questions or suggestions, you're welcome to leave them on the [Issue
 <!-- credits:start -->
 ## Acknowledgments
 
-[ChatGPT](https://chatgpt.com) (OpenAI) built the basic framework of this template, and [Claude](https://claude.ai) (Anthropic) refined the main content.
+[ChatGPT](https://chatgpt.com) (OpenAI) built the basic framework for this template, and [Claude](https://claude.ai) (Anthropic) refined the main content. [Gemini](https://gemini.google.com) (Google) also helped.
 <!-- credits:end -->
 
 ## Copyright and privacy

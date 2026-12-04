@@ -14,7 +14,7 @@
 
 1. The shared rules are in `dev-docs/WORKFLOW.md` Sections 3 and 5; only what is particular to this guide is written here.
 2. Audits use a lot of quota, so ask the owner before each one starts (`AGENTS.md` 6.5), together with the "as before, or check first and then compare" question in Section 2.
-3. What is written goes only into this audit's folder: create a new one under `notes/audits/`, named with the start date. No other file is changed, with only three exceptions, changed by the main task after the owner has decided: the "The project's own audit" row in the switch table (Section 2); the line in STATUS pointing to the report (Section 7); the research results (Section 2 item 7). Write this sentence, as it is, on every task card:
+3. What is written goes only into this audit's folder: create a new one under `notes/audits/`, named with the start date; the keep-lists and conversation archives of this audit's tasks go here too. No other file is changed, with only three exceptions, changed by the main task after the owner has decided: the "The project's own audit" row in the switch table (Section 2); the line in STATUS pointing to the report (Section 7); the research results (Section 2 item 7). Write this sentence, as it is, on every task card:
 
    ```text
    Only create new files in this audit's folder; don't change any other file, not even a quick fix along the way.
@@ -22,7 +22,7 @@
 
 4. Don't copy personal information or keys into the report: for names, emails, user names and keys that are found, write only which file and line, which kind, and how many places, not the thing itself (`AGENTS.md` 6.1 items 1 and 2).
 5. Ask the owner first before any check that has to run on the owner's computer, or that needs real data or keys.
-6. For template files the project hasn't created yet (for example the switch table, `dev-docs/WORKFLOW.md`), read the one in this package's `template/`.
+6. For template files the project hasn't created yet (for example the switch table, `dev-docs/WORKFLOW.md`), read the one in this package's `template/`. With the minimal set, the to-do list and the other things only the full set has go into those two, as in `HANDOFF` Section 4.
 
 ## 1. Two ways to use it
 
@@ -41,7 +41,7 @@ The main task does this itself, without opening a new task. First send the owner
 5. **Development history**: by version or stage, one or two sentences each: what was done, how it was verified, whether there were rollbacks or rework. The checking tasks can't see the conversation history; this history is their only source on what happened before, so write it in full.
 6. **As before, or check first and then compare**: if there are earlier audits or a list of known problems, ask the owner which one to choose, explaining the benefits and costs, with a suggestion.
    - **As before**: first show the checking tasks the earlier audits and known problems, and add to them. Less work; but what was missed before will most likely be missed again.
-   - **Check first, then compare** (the default suggestion): first give only the facts (where the project is, what changes were made, what range to check); write down the results once the check is done, then compare them against the earlier audits and known problems, marking which are new, which were known long ago, and which were said to be fixed but were found again. What was missed before has a chance of being found; the cost is reporting more known problems, which have to be crossed off one by one.
+   - **Check first, then compare** (the default suggestion): first give only the facts (where the project is, what changes were made, what range to check); write down the results once the check is done, then compare them against the earlier audits and known problems, marking which are new, which were known long ago, and which were said to be fixed but were found again. What was missed before has a chance of being found; the cost is reporting more known problems, which have to be compared and marked one by one.
    - The choice is recorded in the switch table (`dev-docs/MAINTENANCE.md` 1.2); the next audit follows it, and the owner can change it at any time.
 7. **Similar ones outside** (asked only for the first full check): whether to also research similar products and projects outside, as in `dev-docs/WORKFLOW.md` Section 3 item 2. It uses more quota, so it is done only if the owner agrees; the results go into `notes/research/`, with a few sentences of conclusions at the end of Section 2 of the report (Section 6).
 
@@ -60,7 +60,7 @@ Every problem found comes with evidence: the file path and line number, or the c
 ## 4. Splitting the audit into tasks
 
 - **1A · Code and product**: done where the latest code is (where, and why, goes in the proposal). Input: all the code, the commit history, the list of dependencies, the tests. Checks the code and product part of Section 3, and the parts of layer two that concern code. Hands in `1A_code_audit.md`.
-- **1B · Process and documents**: input: the development history from Section 2; the commit history; the rule files; the full text of the standing instructions and the tool's memory (pasted to it by the main task); documentation; the list of backups and installers. Checks the process and documents part of Section 3. Hands in `1B_process_audit.md`.
+- **1B · Process and documents**: input: the development history from Section 2; the commit history; the rule files; the full text of the standing instructions and the tool's memory (pasted to it by the main task; if the memory also holds other projects or personal matters, only the entries about this project); documentation; the list of backups and installers. Checks the process and documents part of Section 3. Hands in `1B_process_audit.md`.
 - 1A and 1B write different files and can run at the same time; how many tasks at once follows the delegation table (`dev-docs/MAINTENANCE.md` Section 3).
 - When 1A and 1B are each done, send the owner these things: the file path; the number of problems by priority; the facts most in need of the owner's check (for example the order of events in the development history, whether a problem holds up). The owner confirms them one by one; where something is wrong, the original task fixes it and gives it to the owner to confirm again. 1C starts only when both are confirmed.
 - **1C · Summary**: combine the two into `AUDIT_REPORT.md`, laid out as in Section 6; 1A and 1B are kept as evidence.
@@ -89,13 +89,13 @@ Every problem found comes with evidence: the file path and line number, or the c
    - Size of change: roughly how many files it touches. Risk: what the change could break.
 6. **What the rules and notes look like now**: for each place, one sentence on what it holds; what repeats, conflicts or is out of date; a size table (bytes for each file, the total size of what must be read), to compare against after consolidation.
 7. **Candidate rules**, numbered `R1`, `R2`…, in three groups: hard rules; how to change, how to verify, when to package; things not to do (from the reasons for what was dropped and reworked). Each says which problem or which rework it comes from. Each first goes through two questions (`dev-docs/CHECKUP.md` Section 6): can this mistake be blocked by how the work is done; is the cost high when it goes wrong. What can be blocked is written as "add a test or a check", not as a rule; each one that stays says when it can be removed.
-8. **Unfinished work and known problems**.
+8. **Unfinished work** (known problems are in Section 5).
 9. **Scope of the next step**: which P1 and P2 problems are suggested for fixing; how to split them into batches; roughly how many full packaging and install rounds it will take (the fewer the better).
-10. **Appendix**: problems known long ago and problems really fixed don't go into Section 5; record one line for each here (for fixed ones, say which version fixed it). This applies with both "as before" and "check first, then compare".
+10. **Appendix**: problems really fixed don't go into Section 5; record one line for each here, saying which version fixed it. Problems known long ago that are still there go into Section 5 all the same, with a priority like the others, and their "Problem" cell starts with "Known long ago". This applies with both "as before" and "check first, then compare".
 
 **What counts as done**:
 
-- This audit's folder has `1A_code_audit.md`, `1B_process_audit.md` and `AUDIT_REPORT.md`, and nothing elsewhere has changed. Each task says in its report how it proved this: with version control, paste the list of changes it shows; without it, list the files and their modification times.
+- This audit's folder has `1A_code_audit.md`, `1B_process_audit.md` and `AUDIT_REPORT.md`, and nothing elsewhere has changed apart from the three exceptions in Section 0 item 3. Each task says in its report how it proved this: with version control, paste the list of changes it shows; without it, list the files and their modification times.
 - Every entry in the problem list has evidence.
 - The beginning of the report says which version it is based on.
 
@@ -106,7 +106,7 @@ When the audit is done, send the owner (without pasting the whole report):
 1. The exact text of Section 1 "Summary" of the report.
 2. The P1 and P2 problems, one line each: ID, category, one sentence, size of change.
 3. The candidate rules, one line each: ID, one sentence.
-4. The path of `AUDIT_REPORT.md`, asking the owner to read it through and check whether the facts are right and the priorities reasonable. If something needs changing, 1C changes it and gives it to the owner to confirm again.
+4. The path of `AUDIT_REPORT.md`, asking the owner to read it through and check whether the facts are right and the priorities reasonable. If something needs changing, 1C changes it (`dev-docs/WORKFLOW.md` Section 5).
 5. Ask the owner to answer like this:
 
    ```text
@@ -115,11 +115,13 @@ When the audit is done, send the owner (without pasting the whole report):
    Problems: this time fix all P1, P2-2, P2-5; put the rest on the to-do list
    ```
 
+If the owner answers only about the report: log the rules and problems lines in `notes/PENDING.md`, and this audit counts as done; once they are answered later, do as below.
+
 Once the report is confirmed and the owner has answered about the rules and problems:
 
 - The owner's answer is recorded as it is at the end of `AUDIT_REPORT.md`, under the heading "Phase 1 decisions"; STATUS records one line pointing to it, and it doesn't go into the tool's memory.
 - For the first audit of an existing project: tell the owner "ready for Phase 2", and don't start Phase 2 yourself.
-- For a regular review: what is to be fixed goes onto the to-do list (`dev-docs/TODO.md`) per the owner's answer, and each item is changed as in `dev-docs/WORKFLOW.md` Section 3; the rules that were accepted are written into the right files as in `AGENTS.md` Sections 2 and 4.
+- For a regular review: the audit ends here, and what follows goes as everyday changes: what is to be fixed goes onto the to-do list (`dev-docs/TODO.md`) per the owner's answer, and each item is changed as in `dev-docs/WORKFLOW.md` Section 3; the rules that were accepted are written into the right files as in `AGENTS.md` Sections 2 and 4.
 
 The first line of every progress message in this phase:
 

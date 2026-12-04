@@ -33,9 +33,9 @@ One task does it, changing only documents. The aim: someone who has never been h
 6. **How to run it next time** (`dev-docs/RELEASE.md`, Phase 3 Sections 1 and 6): both the small set done every time and the arrangements after release are written down.
 7. **Release records**: in `notes/releases/`, each version keeps only the check conclusion and the release notes, with the process merged into the conclusion. Keep the "Checks that caught problems this time" line in the conclusion: it is used next time for picking checks, and for trimming lists at checkups.
 8. **The first row of the recalibration records** (`dev-docs/MAINTENANCE.md` Section 12): date, version, commit, size of the two must-read files; the "Main drift", "Rule changes" and "Packages built" columns say "baseline". This row is the baseline for the first recalibration (Phase 5).
-9. **Standing instructions**: remove what applied only to the development stage, and keep what day-to-day work needs; show the owner old and new side by side. Only the owner can change the standing instructions; how to swap them follows the beginning of `STANDING_INSTRUCTIONS.md`.
+9. **Standing instructions**: remove what applied only to the development stage, and keep what day-to-day work needs; show the owner old and new side by side. Who changes them and how to swap them: the beginning of `STANDING_INSTRUCTIONS.md`.
 10. **Notes**: list what is out of date in `notes/` the way checkups do (`dev-docs/CHECKUP.md` Section 5), merged into the list of Section 4 to be decided together; the index in `notes/README.md` matches what is actually there.
-11. **Owner profile**: update the one in the project (`owner/OWNER_PROFILE.md`) to match how this project went; at the next project's kickoff, the owner takes it along.
+11. **Owner profile**: update the one in the project (`owner/OWNER_PROFILE.md`) to match how this project went; at the next project's kickoff, the owner takes it along, or brings a carry-over list as in `owner/CARRY_OVER.md`.
 
 **Confirmation**: send the owner each changed file: the path, one sentence on what changed, and what to check. The owner confirms them one by one.
 

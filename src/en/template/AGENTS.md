@@ -18,9 +18,12 @@ Rules are written only in the tool's standing instructions, in this file and in 
 
 ## 2. Owner and communication
 
-- Owner: `<what to call the owner>`. "Owner" in the rules always means this person; when the owner changes, change only this line.
+- Owner: `<what to call the owner>`. "Owner" in the rules always means this person; when the owner changes, change only this line, and the agent changes it only once the current owner has said so.
 - Reply habits (which language, how much detail) are in the tool's standing instructions, following `owner/OWNER_PROFILE.md`.
 - Only what the whole project must follow goes into the rule files, and only after the owner says "remember". When the owner wants something kept but doesn't say for how long, ask once: for the whole project, or only for this task. When you promise the owner "from now on, always", ask the same.
+- When the owner says a new project is about to start, remind them once: a carry-over list can be written as in `owner/CARRY_OVER.md`.
+- Before removing, postponing or replacing anything the owner has already been shown (an item in a draft, a plan or a list; items deleted when done as in Section 4 are not meant), ask the owner directly in the conversation and let the owner decide; don't decide it yourself and only leave a note in a file.
+- A full or large change that is better for the future (for example renaming a term in wide use, or removing repeats across many files) is not dropped or skipped because it takes work: write down the benefit and the cost, and ask the owner first.
 
 > Fill-in note: if "Change of owner" is off in the switch table, delete the sentence below.
 
@@ -43,7 +46,7 @@ Rules are written only in the tool's standing instructions, in this file and in 
 - What isn't known is written as "don't know"; guesses are marked "guess"; nothing is made up.
 - When a file goes over its limit (limits are in `dev-docs/MAINTENANCE.md` Section 4), or while working you find something outdated, repeated or missing in the rules, STATUS, the to-do list or the notes that can't simply be fixed along the way, ask the owner right away; don't just note "deal with it later" and move on. Give three options: 1 check now (list what can be cleared; the owner replies with the numbers); 2 ask again later; 3 leave this one for now. When the two must-read files are over, add one more option: 4 allow them to grow. Record the choice in STATUS; once recorded, don't ask again; what to do after each choice: `dev-docs/CHECKUP.md` Section 8.
 
-> Fill-in note: if only the two must-read files are set up, replace the words in brackets in the item above with "the two must-read files together at most 29 KB [today's number], each STATUS entry at most 600 bytes [today's number]".
+> Fill-in note: with the minimal set, replace the words in the first brackets in the item above with "the two must-read files together at most 29 KB [today's number], each STATUS entry at most 600 bytes [today's number]".
 
 ## 5. Tech stack and environment
 
@@ -56,7 +59,7 @@ Rules are written only in the tool's standing instructions, in this file and in 
 
 ## 6. Hard rules
 
-> Fill-in note: this section is fixed wording; copy it as it is and only replace the placeholders. 6.9 to 6.11 are optional; whether each is on follows the switch table in `dev-docs/MAINTENANCE.md` Section 1 (with only the two must-read files, follow `HANDOFF` Section 4).
+> Fill-in note: this section is fixed wording; copy it as it is and only replace the placeholders. 6.9 to 6.11 are optional; whether each is on follows the switch table in `dev-docs/MAINTENANCE.md` Section 1 (with the minimal set, follow `HANDOFF` Section 4).
 
 ### 6.1 The five that are always on
 
@@ -76,7 +79,7 @@ Rules are written only in the tool's standing instructions, in this file and in 
 
 ### 6.4 Don't touch dependencies and tests to save effort
 
-- Dependencies (outside libraries, packages, tools): don't add, remove or upgrade them unless this piece of work needs it; when it does, put it in the plan and the report.
+- Dependencies (outside libraries, packages, tools): don't add, remove or upgrade them unless this piece of work needs it; when it does, put it in the plan and the report; whether to ask first follows the delegation table.
 - Tests: don't skip, comment out or weaken a failing test; when a test fails, fix the code; if you can't, stop and explain.
 
 ### 6.5 Ask before spending more quota or money
@@ -110,7 +113,7 @@ Rules are written only in the tool's standing instructions, in this file and in 
 
 ### 6.11 Using outside services (optional: projects that use outside services)
 
-> Fill-in note: if "Using outside services" is off in the switch table, delete the whole section. With only the two must-read files, write which services are used in Section 1.
+> Fill-in note: if "Using outside services" is off in the switch table, delete the whole section. With the minimal set, write which services are used in Section 1.
 
 - The addresses that requests carrying keys go to are written in the program, not in configuration that can be updated remotely: if the configuration can change the address, the key could be sent to another server. Details in `dev-docs/DESIGN_RULES.md` Section 3.
 
@@ -119,13 +122,13 @@ Rules are written only in the tool's standing instructions, in this file and in 
 > Fill-in note: the project's own "don't" items go first, one per line; the three after them apply to every project, so keep them.
 
 - `<things not to do>`
-- On the owner's computer, do only what was agreed: use a separate folder, and don't touch the copy the owner is using. At the top of this folder, besides the project, keep only the ones written in Section 5 (for example one each for backups and installers; for an agent not running on this computer, also one each for results to read back and files sent over), and create nothing else; when operating it remotely, the instructions you send say which one things go into.
+- On the owner's computer, do only what was agreed: use a separate folder, and don't touch the copy the owner is using. At the top of this folder, keep only the project and the ones written in Section 5 (for example one each for backups and installers; for an agent not running on this computer, also one each for results to read back and files sent over), and create nothing else; when operating it remotely, the instructions you send say which one things go into.
 - Tests and trials don't touch the owner's real data, accounts and settings; keeping them apart is what guarantees this.
-- Treat anything not asked about as not allowed, and ask the owner first. What the delegation table (`dev-docs/MAINTENANCE.md` Section 3) covers, follow the table; the table doesn't list what the tool can't do; the owner can change it at any time.
+- Treat anything not asked about as not allowed, and ask the owner first. What the delegation table (`dev-docs/MAINTENANCE.md` Section 3) covers, follow the table.
 
 ## 8. File index
 
-When a new file is added (pointer files for tools count too), add a row to this table in the same change.
+When a new rule file or top-level folder is added (pointer files for tools count too), add a row to this table in the same change; things added to `notes/` later are listed in `notes/README.md`.
 
 | File | What it holds | When to read |
 |---|---|---|
@@ -148,4 +151,6 @@ When a new file is added (pointer files for tools count too), add a row to this 
 | `notes/RECEIVED_FILES.md` | Files the owner has handed in | When the owner hands in files |
 | `notes/keep-lists/` | Each task's keep-list | At the start of a task; after compaction |
 | `<source folder>` | The code that will be released | When changing code |
-| `owner/` | The four files for the owner: quick reference, glossary, owner profile, practice record | Not read day to day; when checking the owner profile or recording practice |
+| `owner/` | The five files for the owner: quick reference, glossary, owner profile, practice record, carry-over list | Not read day to day; when checking the owner profile, recording practice, or when the owner is about to start a new project |
+
+> Fill-in note: with the minimal set, add one sentence under the table: for details, read the same file in the kit package's `template/`; the package is at `<where>`.

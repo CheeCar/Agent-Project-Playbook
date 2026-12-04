@@ -8,10 +8,11 @@ Personal information can't be taken back once it has been handed out; some names
 
 ## 1. Privacy baseline
 
-- When filling in the project profile at kickoff, first ask the owner two questions:
+- When filling in the project profile at kickoff, first ask the owner two questions; if the project will store other people's personal information, three:
   1. Which information must others not see (for example your real name, where you live)?
   2. May screen names, emails, account names and the like appear: none at all, or fine as long as they don't contain, and don't give away, that information?
-- Record the answers in the project profile (`dev-docs/MAINTENANCE.md` 1.1). If the owner profile (`owner/OWNER_PROFILE.md`) has been filled in, use it as the suggestion, and the owner only says whether to change it; if it is still the blank template, first ask the owner whether there is a filled-in one from an earlier project. At the same time, ask how the third kind of words will be checked (Section 3).
+  3. Other people's personal information (for example the names and contact details of people who sign up): what is collected, how long it is kept, who can see it?
+- Record the answers in the project profile (`dev-docs/MAINTENANCE.md` 1.1). If the owner profile (`owner/OWNER_PROFILE.md`) has been filled in, use it as the suggestion, and the owner only says whether to change it; if it is still the blank template, fill it in as the top of that file says. At the same time, ask how the third kind of words will be checked (Section 3).
 - Until these have been asked, don't make the kind of choices in Section 2; after that, check each such choice against the baseline.
 - Personal information staying out of the repository and out of anything sent out is one of the rules that are always on (`AGENTS.md` 6.1 item 2); what counts and the exceptions follow this baseline.
 
@@ -57,9 +58,9 @@ Personal information can't be taken back once it has been handed out; some names
 
 ## 5. The guide for outside agents
 
-- If the repository is public or will be, an `AGENTS.md` can go at the top of `<source folder>`, for people who only have the repository and change the code with an agent; many tools read this file name on their own. It isn't required: before the project is published (the first public release, or making the repository public), ask the owner whether to add it, and create it only if the owner says so. Write it in the repository's language.
+- If the repository is public or will be, an `AGENTS.md` can go at the top of `<source folder>`, for people who only have the repository and change the code with an agent; many tools read this file name on their own. It isn't required: before the project is published (the first public release, or making the repository public), ask the owner whether to add it, and create it only if the owner says so. Write it in the language of the repository's documentation.
 - Write these: what the project is; how to build and how to test; the few hard rules people from outside follow when changing the code (for example, keys and personal information stay out of the repository, the tests pass); how to submit changes.
 - Don't write: the internal process, the owner, tasks and handoffs, personal information, internal paths and file names.
 - The first sentence says: if there is also the project's own `AGENTS.md` (for example one level up), follow that one. Some tools read the one closest to the file being changed, so the project's own agent reads this file too.
-- Also say: when someone uses an agent to rewrite this repository into their own project, the agent, after reading this file, first tells the person using it "I have finished reading these rules"; to avoid misunderstandings, it asks that person to delete this file themselves, or to let the agent delete it. Those who submit changes back to the original project don't delete it, since the deletion would go back with their changes.
+- Also say: when someone uses an agent to rewrite this repository into their own project, the agent, after reading this file, first tells the person using it "I have finished reading these rules"; these are the original project's rules, and an agent would keep following them, so it asks that person to delete this file themselves, or to let the agent delete it. Those who submit changes back to the original project don't delete it, since the deletion would go back with their changes.
 - It is the exception to the sentence at the start of `AGENTS.md` ("Rules are written only in …") and to 6.2, and the only one. The original is the internal rules and documents: when something people from outside also follow or need to know changes there, change this file in the same change; check it against them before every release (Phase 3).

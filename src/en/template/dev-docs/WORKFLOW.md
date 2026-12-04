@@ -30,7 +30,7 @@ Words that have a fixed meaning when the owner says them are listed only in this
 |---|---|---|---|
 | start | Starts as proposed or planned: opens the new task, or acts on the plan (a plan with no choices doesn't need to wait for it) | Only that proposal or plan; things outside the plan and things that need asking separately (deleting, sending outside the project) don't count | Changes; spends as planned |
 | confirm | This result counts as done and can be the basis for what comes next | Only that result | Records decisions, updates STATUS; no extra |
-| all as suggested (sas) | Every item on the list or card is decided as the agent suggested | Only that list or card | Changes as suggested; no extra |
+| all as suggested (sas) | Every item on the list or card is decided as the agent suggested | Only that list or card; for items that delete, overwrite or send anything outside the project, the agent first names them in a separate reminder and does them only once the owner confirms again | Changes as suggested; no extra |
 | remember / no need | remember: write the sentence asked about as a rule for the whole project, or into this task's keep-list (`dev-docs/TASKS.md` Section 3), and when done tell the owner where it went. no need: record nothing | Only the sentence asked about | Changes rule files or the list; no extra |
 | just asking (ja) | Only answers; doesn't act, doesn't put it into the plan | Agrees to nothing | No changes; no extra |
 | temp: (at the start of the message) | Opens a temporary task for this once only (`dev-docs/TASKS.md` 4.2) | Every command counts only for this once; doesn't write rule files, the tool's memory or the standing instructions, doesn't change `<source folder>`, doesn't send anything outside the project | Writes only its own folder; one more task |
@@ -50,16 +50,16 @@ Words that have a fixed meaning when the owner says them are listed only in this
 One change: one thing or one problem the owner wants dealt with; it counts as one when it is done and the owner has said "confirm", however many files it touches.
 
 1. **Before starting**: work that needs a separate task gets a proposal first: the task's name, one sentence on what it does, where it is done, which files it will read and write; open it after the owner replies "start".
-2. **Plan first** (when a plan is needed: `AGENTS.md` 6.3). Write the plan for the owner in simple words, covering six things: what the owner will see change; where to go in and how to reach the result step by step; which places are touched; what this round doesn't do; how it is verified; how to roll back if it goes wrong. Don't pile up names from the code; no empty words.
+2. **Plan first** (when a plan is needed: `AGENTS.md` 6.3). Write the plan for the owner in simple words, covering six things: what the owner will see change; where to go in and how to reach the result step by step; which places are touched and what could break; what this round doesn't do; how it is verified; how to roll back if it goes wrong. Don't pile up names from the code; no empty words.
    - Mark what hasn't been checked yet as "to check"; don't write it as if it were already there. A plan for fixing a bug first says why the bug happened in the first place; if that is a guess, say it is a guess.
    - For things to be measured (speed, size, error rate): before measuring, write down the passing number and how it is judged, including what to do if it lands on the edge; don't change the number after measuring.
    - Look for what already exists first: search the code for the same kind of thing (the same interface parts, algorithms, values, places that handle the same matter); if there is one, use it, or merge them into one place; for what the system and existing libraries already have, see first whether it can be used directly. When changing names, counts or order, search every place that uses them, including what is hard-coded in tests.
-   - Before a big change (a large new part, a change of direction), research first: how similar products and projects outside do it, what the pitfalls are, whether something ready-made can be used (check its license too). It uses more quota, so ask the owner first (`AGENTS.md` 6.5). Write the results into `notes/research/`: sources and dates, what was checked and what wasn't, conclusions and suggestions; before researching, look there first to see whether it has been done.
+   - Before a big change (a large new part, a change of direction), research first: how similar products and projects outside do it, what the pitfalls are, whether something ready-made can be used (licenses as in `dev-docs/ARCHITECTURE.md` Section 3). It uses more quota, so ask the owner first (`AGENTS.md` 6.5). Write the results into `notes/research/`: sources and dates, what was checked and what wasn't, conclusions and suggestions; before researching, look there first to see whether it has been done.
    - List the new lists, branches, defaults and limits added this time, and where their originals are; if you can't list them, don't start yet (`dev-docs/DESIGN_RULES.md` 1.10).
    - No quiet shortcuts: when a job has a proper way and a shortcut that goes around it (for example, when a value changes, throwing the whole block away and redoing it instead of updating the places that use it; when an error occurs, retrying or hiding it instead of finding the cause), write both: what each is, where the shortcut might cause trouble later, what more the proper way costs, and let the owner choose. Normally the shortcut shows no problem, and the tests pass too. When unsure whether something counts, treat it as counting. If the owner picks the shortcut, record a decision saying what would make you switch to the proper way, and leave an item in the to-do list.
 3. **Make the change**. When the way of doing something changes, remove the old one in the same round: the old implementation, old paths taken only on errors, tests and documents written only for the old way, all cleared in the same change; what can't be removed this time goes into the to-do list, saying what would allow removing it. Values that change (colors, thresholds, paths) are set in one place only (`dev-docs/DESIGN_RULES.md` 1.2).
 4. **Verify** (Section 4), **report** (Section 5), and wait for the owner's "confirm".
-5. **After confirmation**: if a trade-off was made, record a decision (`dev-docs/DECISIONS.md`); log a line in the dev log; update STATUS to the current state. If there are changes not yet pushed, remind the owner in the report and ask whether to push; push only when the owner says so (`AGENTS.md` 6.1 item 4).
+5. **After confirmation**: if a trade-off was made, record a decision (`dev-docs/DECISIONS.md`); log a line in the dev log; delete finished items from the to-do list, and update STATUS to the current state. If there are changes not yet pushed, remind the owner in the report and ask whether to push; push only when the owner says so (`AGENTS.md` 6.1 item 4).
 
 - Text for people (documentation, release notes, the home page): paste the exact wording in the report, and push only after the owner has read it; check the facts in it (numbers, button names, what something does) against the code as it is at the time, before pushing; words like "only", "always" and "never" are written only after checking each one, and what can't be checked isn't written.
 - When permissions or files are missing, or you are unsure: say clearly what is missing, stop and wait for the owner. Don't guess, don't fill in with something fake, don't go around it.
@@ -68,9 +68,9 @@ One change: one thing or one problem the owner wants dealt with; it counts as on
 
 > Fill-in note: at kickoff step 5, fill in what each tier runs and how to roll back on errors. Start with the default split below; decide at the first review (Section 10), and once decided remove "provisional" from the heading.
 
-- **After every change**: build, run the tests related to this change, run the counting script's short mode (`dev-docs/MAINTENANCE.md` Section 5). If only rule files and notes changed, run only the counting script's short mode.
+- **After every change**: build (if the project needs building), run the tests related to this change, run the counting script's short mode (`dev-docs/MAINTENANCE.md` Section 5). If only rule files and notes changed, run only the counting script's short mode.
 - **Full**: all tests; make it the way users will get it, and go through the main steps once from the start. Do it when any of these happens: a set number of changes has built up (the number is in `dev-docs/MAINTENANCE.md` Section 4); dependencies, build settings or permissions changed; where or in what format stored things are kept changed; before handing anything out; the owner asks for it. Urgent fixes (crashes, lost data, privacy problems) are done at once, without waiting for the count.
-- How many have built up is recorded in the first line of `dev-docs/STATUS.md`: add one each time the owner confirms a change; reset it to zero after a full verification.
+- How many have built up is recorded in the first line of `dev-docs/STATUS.md`: add one when the owner confirms a change, only once for the same change; when checking whether the number is reached, count the change in hand too; reset it to zero only when a full verification passes, and don't add the changes it covered when they are confirmed; when it fails, don't reset it, and add the changes as usual when they are confirmed.
 - What each tier runs: `<verification commands>`.
 - How to roll back on errors: `<how to roll back>`.
 
@@ -78,10 +78,9 @@ One change: one thing or one problem the owner wants dealt with; it counts as on
 
 - While working, send messages only when done, when stuck, or at a confirmation point. Put the conclusion in the message and the details in files.
 - Reports are written for the owner: first the conclusion and what the owner needs to do, then the reasons. Places the owner has to look at in person: at most a set number per report (the number is in `dev-docs/MAINTENANCE.md` Section 4), saying where to look and what to look at; what the agent can test itself is not handed to the owner.
-- Numbers in reports are copied straight from script output, saying which part; don't count by hand. For what wasn't done, write "skipped" and the reason; don't write "should be fine".
+- Numbers in reports are copied straight from script output, saying which part; don't count by hand. For what wasn't done, write "skipped" and the reason; don't write "should be fine" or "looks normal".
 - Every written result needs the owner's confirmation. Until then it isn't done, isn't the basis for the next step, and isn't handed out; if it needs changes, the original task makes them and asks the owner to confirm again.
 - If the counts line says "over" or "checkup due", ask the owner in the same report (how to ask: `AGENTS.md` Section 4).
-- The "Checks that caught problems this time" line is used at checkups to see which checks are useful and which can be dropped (`dev-docs/CHECKUP.md` Section 2).
 
 Report format (copy it as it is; for a line with nothing to say, write "none"):
 
@@ -95,7 +94,7 @@ Please check: where to look, what to look at
 Next step: …
 ```
 
-Confirmation points are listed only here. When you reach one, stop and wait for the owner to say the word; don't go ahead:
+Confirmation points are listed only here (Section 2 of the quick reference is a copy for the owner and changes with it). When you reach one, stop and wait for the owner to say the word (plain words that make it clear count too); don't go ahead:
 
 1. Opening a new task: wait for "start".
 2. A plan with choices for the owner: wait until the owner has chosen before acting (`AGENTS.md` 6.3).
@@ -110,7 +109,7 @@ Confirmation points are listed only here. When you reach one, stop and wait for 
 
 ## 6. Stop at the third time on the same problem
 
-- If the same problem is still not fixed on the third try, stop; don't keep changing it directly; also record a lesson right away (Section 12).
+- If the same problem is still not fixed on the third try, stop; don't keep changing it directly; first check `notes/lessons/` for a record of the same thing, then record a lesson right away (Section 12).
 - First reproduce the problem with something you can see; then do a small experiment that tries several ways at once, instead of guessing round after round. Before saying "can't be done", check the documentation; if nothing turns up, say "found no way".
 - If it still doesn't work, ask the owner to pick one of three: continue (saying how much more it will cost); redo it another way; set it aside for now.
 - The agent saying how sure it is doesn't count as evidence; evidence is the steps to reproduce, logs and experiment results.
@@ -119,7 +118,7 @@ Confirmation points are listed only here. When you reach one, stop and wait for 
 
 > Fill-in note: if "Review by another agent" is off in the switch table, delete the whole section.
 
-- It uses more quota; ask the owner every time.
+- It uses more quota; ask the owner every time (`AGENTS.md` 6.5).
 - The agent that proposes or writes the code and the one that reviews are not the same agent: another tool, or a separate task in the same tool. Write its instructions as in Section 8.
 - The reviewer only reads and doesn't change anything. Each problem gets its location, evidence and how big the impact is; mark the unsure ones "to check"; write out which parts weren't verified.
 - Don't take every review comment: the reviewing side tends to over-guard; which to change and which not is the owner's call, based on what the project needs. Several agents can also be wrong in the same place; when it can't be settled, look at the real code and tests.
@@ -163,11 +162,11 @@ Only here are the rules settled for the first time.
 - **What was agreed to be done "later"** goes into the to-do list at once (`dev-docs/TODO.md` Section 2). What is written only in some list or other, nobody remembers when the time comes.
 - **Things that change often** (what to do next, order, progress) keep only one original; elsewhere only pointers. If one sentence from the owner needs several places changed, it has been written in scattered places.
 - **Files with "draft" in the name**: when decided, done or no longer used, change the first line to the current state plus the date in the same change; don't rename the file.
-- **Files the owner hands in** (screenshots, documents and the like): record a line in `notes/RECEIVED_FILES.md` in the same round they arrive; for those with personal information, record only the type, not the content.
+- **Files the owner hands in** (screenshots, documents and the like): record a line as the beginning of `notes/RECEIVED_FILES.md` says; for those with personal information, record only the type, not the content.
 
 ## 12. Record lessons as you go
 
-- The third try on the same problem, a change made and then reverted, a hole in the process (a step missed, two tasks doing the same thing, rules conflicting): record one right away in `notes/lessons/`, with the date and what happened in the file name; write what happened and what to do from now on, no more than one page.
+- The third try on the same problem, a change made and then reverted, a hole in the process (a step missed, two tasks doing the same thing, rules conflicting): record one right away in `notes/lessons/`, with the date and what happened in the file name; write what happened, what to do from now on, in what situation to remember it next time and when not to use it, no more than one page. If the same thing was recorded before, continue that record. If a missed rule has already had consequences, tell the owner plainly first.
 - What needs a rule change is proposed to the owner separately, as usual.
 - At wrap-up (Phase 4), lessons are gathered only from this folder.
 

@@ -10,7 +10,7 @@ This file follows the real code: when the structure changes, change this in the 
 
 > Fill-in note: fill in after kickoff step 4, one part per line.
 
-- With a user interface: the part that computes things is written separately from the interface; the computing part doesn't touch the interface and can be tested on its own.
+- With a user interface: the part that computes things is written separately from the interface; the computing part doesn't touch the interface, can be tested on its own, and has an entry point that can be checked without opening the interface.
 
 | Part | What it does | Where it is |
 |---|---|---|
@@ -25,7 +25,7 @@ This file follows the real code: when the structure changes, change this in the 
 
 - Before using someone else's thing, first check whether something ready-made exists, then see what its license requires (read the original license text, `dev-docs/PRIVACY.md` Section 2). Adding, removing and upgrading dependencies follows `AGENTS.md` 6.4.
 
-| Thing | What it is used for | License | Needs a key or account |
+| Thing | What it is used for | License | Needs a key or account, and whose |
 |---|---|---|---|
 | `<outside services>` | | | |
 
@@ -33,6 +33,6 @@ This file follows the real code: when the structure changes, change this in the 
 
 > Fill-in note: how to run the entry points and where the tests are, written as they really are.
 
-- With a user interface, leave an entry point that can be checked without opening the interface: give it input and see whether what it computes is right.
+- With a user interface, check through the entry point from Section 1: give it input and see whether what it computes is right.
 - Tests and trials use made-up data and a separate place to store it, and don't touch the owner's real data, accounts and settings (`AGENTS.md` Section 7).
 - What each verification tier runs is in `dev-docs/WORKFLOW.md` Section 4.

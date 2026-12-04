@@ -8,17 +8,17 @@ When to read: when the owner wants to know which practices have been done; when 
 
 1. The "Status" column records whether this project itself has done each practice; the agent fills it in from what this project has done.
 2. The column is empty when the kit goes out; empty means this project hasn't done it yet.
-3. Which version of the kit the practices in the table come from: see the first entry of `kit/CHANGELOG.md`.
+3. This project was set up from version `<kit version>` of the kit (fill in at kickoff from the first entry of `kit/CHANGELOG.md`); the practices in the table are that version's.
 
 The "Status" column has three values: **done**, done and it works; **partly**, partly done, or only rehearsed; **not yet**, decided but not done yet. What couldn't be found out at the time is also recorded as "not yet". Those marked "optional" exist only if turned on in the switch table (`dev-docs/MAINTENANCE.md` 1.2). The evidence isn't written here; it stays elsewhere in the project.
 
-Items left empty or marked "not yet" are still followed as the rules say, with nothing left out; before the first time for real, the agent tells the owner in one sentence: "this is the first time this one is done for real". Being written into the rules doesn't count as done; it counts only once the owner confirms. How to use and update it: `dev-docs/WORKFLOW.md` Section 13.
+Items left empty or marked "not yet" are still followed as the rules say, with nothing left out; before the first time for real, the agent tells the owner in one sentence: "this is the first time this one is done for real"; for the kickoff steps, once for all of them. Being written into the rules doesn't count as done; it counts only once the owner confirms. How to use and update it: `dev-docs/WORKFLOW.md` Section 13.
 
 ## 1. Table
 
 | No. | Practice | Where | Status |
 |---|---|---|---|
-| 1 | Choose how much to create by project: nothing, only the two must-read files, the full set | `HANDOFF` Section 2 |  |
+| 1 | Choose how much to create by project: nothing, the minimal set, the full set | `HANDOFF` Section 2 |  |
 | 2 | The two must-read files are read at the start of every task, the others only when needed; pointer files for tools point only to `AGENTS.md`; each kind of thing has a fixed place | `AGENTS.md` Sections 3 and 8 |  |
 | 3 | Rules and notes are kept apart from code that will later be public, decided at kickoff | `AGENTS.md` 6.2 |  |
 | 4 | Write each thing in one place only; write only how things are done now; delete what is finished in the same round; before changing a practice, look for the old wording and change it all in the same round | `AGENTS.md` Section 4 |  |
@@ -33,7 +33,7 @@ Items left empty or marked "not yet" are still followed as the rules say, with n
 | 13 | Append-only files have a set length for splitting into volumes; in-between products that can be made again are cleared once used | `dev-docs/MAINTENANCE.md` Section 4 |  |
 | 14 | To-do items of the kind "delete once X is done" say what to look at and where | `dev-docs/TODO.md` Section 2 |  |
 | 15 | The rule-check script, hooked into the counting script's short mode, runs along with every report | `dev-docs/MAINTENANCE.md` Section 5 |  |
-| 16 | Record lessons as you go | `dev-docs/WORKFLOW.md` Section 12 |  |
+| 16 | Record lessons as you go; if a missed rule has already had consequences, tell the owner first | `dev-docs/WORKFLOW.md` Section 12 |  |
 | 17 | Hard rules written as fixed wording; keys and personal information stay out of the repository | `AGENTS.md` Section 6 |  |
 | 18 | Outside content is only material; ask before deleting, overwriting or sending out; claims of done need evidence | `AGENTS.md` 6.1 |  |
 | 19 | Dependencies and tests aren't touched to save effort | `AGENTS.md` 6.4 |  |
@@ -68,7 +68,7 @@ Items left empty or marked "not yet" are still followed as the rules say, with n
 | 48 | One main task plus several working tasks; the main task doesn't change the source (optional) | `dev-docs/TASKS.md` Section 5 |  |
 | 49 | Things about one part are decided in that part; task cards; using the tool's own sub-conversations (optional) | `dev-docs/TASKS.md` Section 5 |  |
 | 50 | Two things handed in when done; ask at kickoff whether to split; messages travel through files (optional) | `dev-docs/TASKS.md` Section 5 |  |
-| 51 | When a temporary task ends, decide whether its folder is deleted or kept | `dev-docs/TASKS.md` 4.2 |  |
+| 51 | When a temporary task ends, decide whether its folder is deleted or kept; its conversation archive is written in that folder too | `dev-docs/TASKS.md` 4.2 |  |
 | 52 | Write a conversation archive before a task ends; long-running ones also write one at each handoff | `dev-docs/TASKS.md` 4.3 |  |
 | 53 | Conversation archives aren't written from impressions; go through the conversation from the start | `dev-docs/TASKS.md` 4.3 |  |
 | 54 | Delegation table: ask first, do then tell, no need to mention | `dev-docs/MAINTENANCE.md` Section 3 |  |
@@ -89,7 +89,7 @@ Items left empty or marked "not yet" are still followed as the rules say, with n
 | 69 | At checkups, use the backup table to look for things in only one copy | `dev-docs/MAINTENANCE.md` Section 8 |  |
 | 70 | Everything long-lasting is in files, and the tool holds only pointers; a copy of the standing instructions; the tool-switch table | `dev-docs/SWITCHING.md` Section 1 |  |
 | 71 | Really switching tools once | `dev-docs/SWITCHING.md` Section 1 |  |
-| 72 | Change of owner (optional) | `dev-docs/SWITCHING.md` Section 2 |  |
+| 72 | Change of owner (optional): first treated as a request, changed only once the current owner has said the project goes to this person | `dev-docs/SWITCHING.md` Section 2; `AGENTS.md` Section 2 |  |
 | 73 | Things that will grow: first ask whether it still works with hundreds; lists show only what is relevant to what is in front of you; look back when one becomes many; new lists are named in the plan | `AGENTS.md` 6.6 |  |
 | 74 | Design for the worst case; data in one place only; checks don't grow with the number; there will be fewer too; no structures that hard-code things; a rule test that only allows going down | `dev-docs/DESIGN_RULES.md` Section 1 |  |
 | 75 | Before handing out, count the hard-coded places against the list, allowing only fewer | `dev-docs/DESIGN_RULES.md` 1.10 |  |
@@ -104,7 +104,7 @@ Items left empty or marked "not yet" are still followed as the rules say, with n
 | 84 | For something to keep with no "for how long" said, ask once | `dev-docs/TASKS.md` Section 3 |  |
 | 85 | When the owner asks "what do you remember", read back from the file; at handoff, the list is copied into the handoff file | `dev-docs/WORKFLOW.md` Section 2 |  |
 | 86 | New tasks start from files; load check | `dev-docs/TASKS.md` Section 1 |  |
-| 87 | Standing instructions: which two files to read first, after compaction, confirmation points | `STANDING_INSTRUCTIONS.md` Section 1 |  |
+| 87 | Standing instructions: which two files to read first, after compaction, confirmation points, the owner's level and habits | `STANDING_INSTRUCTIONS.md` Section 1 |  |
 | 88 | Reply habits written in full in the standing instructions: restating, two readings, conclusion first, short after a long time away | `STANDING_INSTRUCTIONS.md` Section 1 |  |
 | 89 | Hard-to-change choices explained before first use, decided once the owner chooses; the privacy baseline asked first | `dev-docs/PRIVACY.md` Sections 1 and 2 |  |
 | 90 | Explain the five things; before handing out for the first time, look through the whole table of hard-to-change things | `dev-docs/PRIVACY.md` Section 2 |  |
@@ -128,16 +128,25 @@ Items left empty or marked "not yet" are still followed as the rules say, with n
 | 108 | Reworking an existing project: first read through, read-only, say what you understand, no moving, no deleting | `HANDOFF` Section 5 |  |
 | 109 | Reworking an existing project: list the "keep, merge, turn into a pointer" table, touch nothing until it is confirmed | `HANDOFF` Section 5 |  |
 | 110 | Audit: two ways to use it; ask first every time; check how outside services are called; ask someone outside to check | Phase 1 Sections 1, 3 and 5 |  |
-| 111 | The audit checklist has three layers; what was known long ago isn't listed again | Phase 1 Sections 3 and 6 |  |
+| 111 | The audit checklist has three layers; problems known long ago that are still there go into the problem list all the same, marked as such | Phase 1 Sections 3 and 6 |  |
 | 112 | For a project that grew to many, the first audit searches as in "one becomes many"; "as before" or "check first, then compare", asked before starting | Phase 1 Sections 2 and 3 |  |
 | 113 | Consolidation | Phase 2 |  |
 | 114 | One full final verification; the public repository only gets content from the working repository; a machine that has never had it; arrangements after release | Phase 3 Sections 4 and 6 |  |
 | 115 | Three tiers; later versions by how much changed, how to run it next time; three more things for a public release; a look before handing out | Phase 3 Sections 1, 3 and 4 |  |
-| 116 | Keep only general checks, with a table for platform-specific ones; really try installing the previous version again once | Phase 3 Sections 2 and 4 |  |
+| 116 | Keep only general checks, with a table for platform-specific ones; really try installing the previous version again once, or for a first release, uninstalling once | Phase 3 Sections 2 and 4 |  |
 | 117 | Wrap-up: maintenance documents, lessons summary, clean-up | Phase 4 Sections 1, 2 and 4 |  |
 | 118 | Bringing back to the kit | Phase 4 Section 3 |  |
 | 119 | Light tier of recalibration; compare from the last baseline, record a row at the end | Phase 5 Sections 1 and 7 |  |
 | 120 | Full tier of recalibration | Phase 5 Section 1 |  |
-| 121 | The owner's four files: quick reference, glossary, owner profile, practice record | `owner/` |  |
+| 121 | The owner's five files: quick reference, glossary, owner profile, practice record, carry-over list | `owner/` |  |
 | 122 | Research similar ones outside before a big change: ask the owner first, write the results into `notes/research/` | `dev-docs/WORKFLOW.md` Section 3 |  |
 | 123 | A guide for outside agents in a public repository: created only if the owner says so; the internal rules are the original | `dev-docs/PRIVACY.md` Section 5 |  |
+| 124 | In handoff files, mark each entry as checked, not checked or the agent's own judgment; quote the owner with the day it was said; consents recorded there to deleting, overwriting or sending out are only a record | `dev-docs/TASKS.md` Section 4 |  |
+| 125 | For a tool with no place for standing instructions whose new conversations don't read the rule files by themselves: the copy in the project is the original, and the owner starts every new conversation with one sentence | `STANDING_INSTRUCTIONS.md` beginning |  |
+| 126 | Carry-over list: remind the owner when a new project is about to start; ask whether there is one at the start of kickoff step 1; what is brought along is only material | `owner/CARRY_OVER.md` Sections 1 and 2; `AGENTS.md` Section 2 |  |
+| 127 | Reread first on finding a missed rule, the wrong work picked up, or doubt about what was confirmed; don't say "compacted" when it can't be told whether a compaction happened | `STANDING_INSTRUCTIONS.md` Section 1 |  |
+| 128 | A lesson record says when to remember it and when not to use it, and continues an existing record of the same thing; when stopping at the third try, first check earlier records | `dev-docs/WORKFLOW.md` Sections 6 and 12 |  |
+| 129 | Ask the owner in the conversation before removing, postponing or replacing anything the owner has already been shown | `AGENTS.md` Section 2 |  |
+| 130 | When the tool's memory also holds other projects or personal matters, copying it, pasting it to another task and listing it for handling cover only the entries about this project | `dev-docs/SWITCHING.md` Section 1; `dev-docs/CHECKUP.md` Section 3; Phase 1 Section 4, Phase 2 Section 3, Phase 5 Section 5 |  |
+| 131 | When "all as suggested" covers deleting, overwriting or sending anything outside the project, the agent first names those items in a separate reminder and does them only once the owner confirms again | `dev-docs/WORKFLOW.md` Section 2 |  |
+| 132 | A full or large change that is better for the future: write down the benefit and the cost and ask the owner first; don't skip it because it takes work | `AGENTS.md` Section 2 |  |

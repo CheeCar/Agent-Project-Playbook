@@ -82,7 +82,7 @@ The overall sentence is in `AGENTS.md` 6.7; these are the details.
 - **Languages**: use each language's own name; don't use flags for languages (a flag stands for a country, and a language is spoken in many places). Different written forms of the same language are told apart by script. A list of languages is not a ranking.
 - **Addressing people**: say "you" directly; no gendered words, and when translating into languages with grammatical gender, use neutral forms too; no slang, jokes or expressions that only one culture gets; no sweeping conclusions about any country, region, culture or group of people, not even positive ones.
 - **Examples**: places and names used in examples aren't disputed ones; when several places are listed together, they are of the same level.
-- **Maps**: maps you draw yourself don't draw borders; borders and disputed places are left to the system's maps.
+- **Maps**: maps you draw yourself don't draw borders; borders and disputed places are left to the platform's own maps, or a widely used map service where there is none.
 - **Wording**: no biased technical terms (master/slave, whitelist/blacklist, sanity check and the like); use primary/replica, allowlist/blocklist, check; in other languages, pick words with the same meaning.
 - **Accessibility and languages**: accessibility (colorblind-friendly, screen readers, text size, right-to-left text) is part of equality too. How far to go, and whether to do multiple languages, follow the switch table (`dev-docs/MAINTENANCE.md` 1.2).
 - **Public descriptions**: for projects that will be public, add a short section to the README or design notes on how this rule is met.
@@ -91,7 +91,7 @@ The overall sentence is in `AGENTS.md` 6.7; these are the details.
 
 > Fill-in note: if "Using outside services" is off in the switch table, delete the whole section.
 
-- The project profile says whether outside services are used, and which ones need the user's own key or account (`dev-docs/MAINTENANCE.md` 1.1). This project uses: `<outside services>`.
+- Which services are used, and which ones need the user's own key or account, is written in the table in `dev-docs/ARCHITECTURE.md` Section 3.
 - **Real tests**: test every service that needs a key or account with a real key, not only by reading the code and recorded answers. Ask the owner before real tests; use real ones only where nothing else will do. The program uses the key itself; the people and scripts doing the test don't read or print the key, and don't touch the place where keys are stored. In addition, ask once with no key and once with a made-up fake key, to see how the service answers "no key" and "wrong key"; for services where users have no key, test only this second half.
 - **Real tests use up quota too**: the instructions say how much of each service's quota this round will use (requests, logins and the like), no more than the program's normal pace. The half with real keys is sent by the program itself, still governed by the program's own limits on counts; the half probing with a fake key stays away from addresses that use up quota or can lock the account (for example the login address).
 - **How calls are designed**: in reviews and audits, check them as one kind, looking at five things:
@@ -127,7 +127,7 @@ The overall sentence is in `AGENTS.md` 6.7; these are the details.
 - Those that can't keep up (for example screenshots in the documentation) are recorded on a list and cleared before release.
 - When a separate copy has to be made (for example a printed manual), first explain to the owner that it will have to be changed along with the rest every time, then decide.
 
-## 5. Layout check (optional: projects with a user interface and several languages)
+## 5. Layout check (optional: projects with a user interface)
 
 > Fill-in note: if "Layout check" is off in the switch table, delete the whole section.
 

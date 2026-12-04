@@ -4,7 +4,7 @@ This file holds: the index of the notes; also where process files and archives g
 
 When to read: when looking for notes; before creating a notes folder.
 
-Rules aren't here; they are in `AGENTS.md` and `dev-docs/`. This folder holds things from the process: plans, reports, drafts, records. When creating a new file or folder, add a row to this table in the same change; files at the top level of `notes/` have a limit (`dev-docs/MAINTENANCE.md` Section 4).
+Rules aren't here; they are in `AGENTS.md` and `dev-docs/`. This folder holds things from the process: plans, reports, drafts, records. When creating a new file or folder, add a row to this table in the same change, except for anything added inside a folder that already has a row; files at the top level of `notes/` have a limit (`dev-docs/MAINTENANCE.md` Section 4).
 
 ## 1. Index
 

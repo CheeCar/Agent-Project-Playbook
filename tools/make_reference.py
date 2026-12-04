@@ -4,6 +4,7 @@
 #   pandoc -o default.docx --print-default-data-file reference.docx
 #   python3 -B tools/make_reference.py default.docx tools/reference.docx
 import sys, copy
+if len(sys.argv) != 3: sys.exit("usage: see the top of this file")
 from docx import Document
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement

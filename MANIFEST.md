@@ -39,6 +39,7 @@ Each package has `zh/` and `en/`, laid out the same, and `LICENSE` beside them. 
 | `owner/GLOSSARY.md` | the same path | yes | yes | yes |
 | `owner/OWNER_PROFILE.md` | the same path | yes | yes | yes |
 | `owner/PRACTICE_RECORD.md` | the same path | yes | yes | yes |
+| `owner/CARRY_OVER.md` | the same path | yes | yes | yes |
 | `LESSONS.md` | the same path | yes | yes | yes |
 | `kit/GENERATOR_PROMPT.md` | the same path | yes | yes | no |
 | `kit/CHANGELOG.md` | the same path | yes | yes | no |

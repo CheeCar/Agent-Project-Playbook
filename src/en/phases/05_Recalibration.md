@@ -107,7 +107,7 @@ One task does it, changing only documents, per the owner's answer at E1:
 2. `AGENTS.md`: add, change and delete as confirmed; the two must-read files within their limit, the shorter the better; each rule in only one place, and pointer files for tools hold only words pointing to `AGENTS.md`.
 3. The structure description, process, design rules and documentation: change them to match the code as it is now; where when to do full verification has proved unreasonable, change it per the owner's decision.
 4. Decision log: fill in what has been missing since the baseline; new entries are written as in `dev-docs/DECISIONS.md` Section 1.
-5. STATUS and the to-do list: delete what is done but still there, and reorder; write in what is to be fixed this round and what is postponed. The "Changes built up" line follows `dev-docs/WORKFLOW.md` Section 4, and goes back to zero only after a full verification.
+5. STATUS and the to-do list: delete what is done but still there, and reorder; write in what is to be fixed this round and what is postponed. The "Changes built up" line follows `dev-docs/WORKFLOW.md` Section 4, and goes back to zero only when a full verification passes.
 6. Changelog: fill in the missing versions.
 7. The maintenance tables (`dev-docs/MAINTENANCE.md`): where the process changed, change them along with it.
 8. Notes: list them as checkups do, and ask the owner (`dev-docs/CHECKUP.md` Section 5).
@@ -118,23 +118,23 @@ One task does it, changing only documents, per the owner's answer at E1:
 
 The main task does it itself; the load check opens a short task.
 
-1. **The tool's memory**: list every entry added since the baseline, and mark each with one way to handle it: already written into files, suggest forgetting it; a pointer, or useless outside this tool, keep it; out of date, suggest forgetting it.
+1. **The tool's memory**: list every entry added since the baseline, and mark each with one way to handle it: already written into files, suggest forgetting it; a pointer, or useless outside this tool, keep it; out of date, suggest forgetting it. Entries about other projects or personal matters are not listed and not touched.
 2. **Standing instructions**: take out the project rules that were added to them, change them to "see `AGENTS.md`", and bring them back within one page; show the owner old and new side by side.
 3. **Load check**: open a new short task that does nothing else: first read only the two must-read files and answer the five questions (`dev-docs/TASKS.md` Section 1); then follow the pointers in the two must-read files and answer the three more written in that section. If it can't answer, or the answers don't match the files, report it to the owner, with a fix.
 
 **Confirmation point E3**: send the owner: the list of how the memory is handled; old and new standing instructions side by side; the load check results. Once the owner confirms:
 
 - The memory is forgotten per the list.
-- Only the owner can change the standing instructions, and the owner pastes them into the tool. How to swap them follows the beginning of `STANDING_INSTRUCTIONS.md`.
+- Who changes the standing instructions and how to swap them: the beginning of `STANDING_INSTRUCTIONS.md`.
 - What the load check found needing changes is changed as the owner decides. When done, send the results to the owner to confirm once more.
 
 ## 6. Fixes (confirmation point E4)
 
 Fix only what the owner chose at E1. The light tier skips this section.
 
-1. **Plan first**: how many tasks; which files each task changes; which can run at the same time (only those whose changed files don't overlap); where the conditions for full verification will be met, and how many packages in all (the fewer the better, `dev-docs/WORKFLOW.md` Section 4). If commit history needs cleaning, ask the owner separately. Wait for "start".
-2. **Each task**: first reads the two must-read files, and of the to-do list only the items assigned to it; does only what is assigned to it. Item by item as in `dev-docs/WORKFLOW.md` Section 3: give a plan before acting, verify and report after changing, and wait for the owner's "confirm". What is done is deleted from STATUS and the to-do list and gets one line in the dev log; trade-offs made get a decision.
-3. **Packaging**: combine only the changes the owner has confirmed into one package, and install or deploy it per the usual process; the full verification results go to the owner to confirm.
+1. **Plan first**: how many tasks; which files each task changes; which can run at the same time (`dev-docs/WORKFLOW.md` Section 1); where the conditions for full verification will be met, and how many packages in all (the fewer the better, `dev-docs/WORKFLOW.md` Section 4). If commit history needs cleaning, ask the owner separately. Wait for "start".
+2. **Each task**: first reads the two must-read files, and of the to-do list only the items assigned to it; does only what is assigned to it. Item by item as in `dev-docs/WORKFLOW.md` Section 3: give a plan before acting, verify and report after changing, and wait for the owner's "confirm". Once the owner has confirmed an item, the main task records it as in `dev-docs/WORKFLOW.md` Section 3 item 5.
+3. **Packaging**: combine only the changes the owner has confirmed, together with the change that met the conditions, into one package, and install or deploy it per the usual process; the full verification results go to the owner to confirm.
 4. **Preventing recurrence**: for the recurring problems the owner agreed to deal with, check that the matching rules, tests or automatic checks are really in place.
 
 **Confirmation point E4**: send the owner: the IDs of the drifts done; those postponed, and why; the current version; how many packages this round took; how the prevention of recurrence was put in place.

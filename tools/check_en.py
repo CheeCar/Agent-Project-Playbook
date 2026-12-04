@@ -6,18 +6,55 @@
 #   python3 -B tools/check_en.py src/zh src/en [--words <file>]
 #     --words  the same optional word list as for self_check.py; keep it outside the repository.
 # Personal items (item 4): give them at run time in the environment variable SELF_CHECK_PERSONAL,
-# written "category=word|category=word". They are never written into any file; only categories and counts are printed.
+# written "category=word|category=word". They are never written into any file. What the privacy check finds is
+# not printed as it is: personal items by category, words of the word list by line number.
+# In everything else it prints, error messages too, each word of the word list (reminders too) and each personal
+# item of 3 characters or more becomes [private]. Both are read first: a line of the word list that is not a
+# valid regular expression stops the run at the start, naming the line.
 # Size limits apply to the Chinese set only (self_check.py); English sizes are printed as they are.
 # Output: every "FIX" must be gone before exporting; each "LOOK" is for people to read once.
 # What it can't check: whether an English sentence says the same as the Chinese one. That is for people to read.
-import collections, io, os, re, sys
+import collections, io, os, re, sys, traceback
 
 def read(p): return io.open(p, encoding="utf-8").read()
+HIDE = []   # patterns of the word list (reminders too) and of the personal items; read below
+def hide(s):   # in what is printed, every match of HIDE becomes [private]
+    s = str(s); cut = []
+    for rx in HIDE: cut += [m.span() for m in rx.finditer(s) if m.end() > m.start()]
+    out, pos = [], 0
+    for a, b in sorted(cut):
+        if b <= pos: continue
+        if a >= pos: out += [s[pos:a], "[private]"]
+        pos = b
+    return "".join(out) + s[pos:]
+_print = print
+def print(*a, **k): _print(*(hide(x) for x in a), **k)
+sys.excepthook = lambda t, v, tb: sys.stderr.write(hide("".join(traceback.format_exception(t, v, tb))))
 ARGS = sys.argv[1:]; words_file = None
 if "--words" in ARGS:
     k = ARGS.index("--words"); words_file = ARGS[k + 1]; del ARGS[k:k + 2]
 if len(ARGS) != 2: sys.exit("usage: see the top of this file")
 ZH, EN = ARGS[0].rstrip("/") + "/", ARGS[1].rstrip("/") + "/"
+def die(msg): sys.exit(hide("stopped: " + msg))
+WORDS = []   # (label, pattern, reminder or not); read first, so that a bad line stops the run here
+if words_file:
+    for k, l in enumerate(read(words_file).split("\n"), 1):
+        l = l.strip()
+        if not l or l.startswith("#"): continue
+        warn = l.startswith("提醒 "); w = l[3:] if warn else l
+        try: rx = re.compile(w[3:]) if w.startswith("re:") else re.compile(re.escape(w), re.I)
+        except re.error: die("word list line %d is not a valid regular expression" % k)
+        WORDS.append(("word list line %d" % k, rx, warn)); HIDE.append(rx)
+personal = os.environ.get("SELF_CHECK_PERSONAL", "")
+PERSONAL = []   # (category, pattern, loose or not); no pattern: shorter than 3 characters, not checked
+for part in personal.split("|"):
+    if "=" not in part: continue
+    cat, word = part.split("=", 1); word = word.strip()
+    if len(word) < 3: PERSONAL.append((cat, None, False)); continue
+    core = re.sub(r"[\s._-]+", "", word)
+    loose = len(core) >= 6   # short words only exactly: the loose form of a short word matches ordinary text
+    pats = [re.escape(word)] + ([r"[\s._-]*".join(re.escape(c) for c in core)] if loose else [])
+    rx = re.compile("|".join(pats), re.I); PERSONAL.append((cat, rx, loose)); HIDE.append(rx)
 
 def tree(base):
     out = {}
@@ -253,35 +290,23 @@ item("4", "privacy scan: words that must not be there, personal items (the lesso
 errw, warnw = [], []
 for w in ("/Users/", "/home/", "C:\\Users"): errw.append((w, re.compile(re.escape(w), re.I)))
 errw.append(("anything shaped like an email address", re.compile(r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}")))
-if words_file:
-    for l in read(words_file).split("\n"):
-        l = l.strip()
-        if not l or l.startswith("#"): continue
-        box = warnw if l.startswith("提醒 ") else errw
-        l = l[3:] if l.startswith("提醒 ") else l
-        box.append((l, re.compile(l[3:]) if l.startswith("re:") else re.compile(re.escape(l), re.I)))
-else: look("no word list given (--words): only the fixed words and email addresses were checked")
+for w, rx, warn in WORDS: (warnw if warn else errw).append((w, rx))   # read at the start
+if not words_file: look("no word list given (--words): only the fixed words and email addresses were checked")
 hits = collections.Counter(); lesson_hits = collections.Counter(); warn_hits = collections.Counter()
 for rel, t in TE.items():
     for i, line in enumerate(t.split("\n"), 1):
         for w, rx in errw:
             for m in rx.finditer(line):
                 hits[w] += 1
-                bad("%s line %d: %s" % (rel, i, m.group(0)))
+                bad("%s line %d: %s" % (rel, i, w))
         for w, rx in warnw:
-            for m in rx.finditer(line): warn_hits[w] += 1; look("%s line %d: reminder word %s: %s" % (rel, i, m.group(0), line.strip()[:70]))
+            for m in rx.finditer(line): warn_hits[w] += 1; look("%s line %d: reminder, %s" % (rel, i, w))
 say("%d words and patterns: %d hits (the lessons count too); reminder words: %d hits" % (len(errw), sum(hits.values()), sum(warn_hits.values())))
-personal = os.environ.get("SELF_CHECK_PERSONAL", "")
 if not personal: look("no personal items given (SELF_CHECK_PERSONAL): this half was not checked")
 else:
-    for part in personal.split("|"):
-        if "=" not in part: continue
-        cat, word = part.split("=", 1); word = word.strip()
-        if len(word) < 3: look("%s shorter than 3 characters, not checked" % cat); continue
-        core = re.sub(r"[\s._-]+", "", word)
-        loose = len(core) >= 6   # short words only exactly: the loose form of a short word matches ordinary text
-        pats = [re.escape(word)] + ([r"[\s._-]*".join(re.escape(c) for c in core)] if loose else [])
-        n = sum(len(re.findall("|".join(pats), t, re.I)) for t in TE.values())
+    for cat, rx, loose in PERSONAL:   # read at the start
+        if rx is None: look("%s shorter than 3 characters, not checked" % cat); continue
+        n = sum(len(rx.findall(t)) for t in TE.values())
         if n: bad("%s: %d times (the word is not printed)" % (cat, n))
         else: say("%s: 0 (%s)" % (cat, "also without spaces, dots, underscores and hyphens, any case" if loose else "exactly, any case"))
 
