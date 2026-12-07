@@ -31,15 +31,15 @@ When the profile changes, go through the switch table to see what needs catching
 
 ### 1.2 Switch table
 
-> Fill-in note: at kickoff step 2, draft "on", "off" or "provisional" in the "Now" column from the profile, and show the whole table to the owner once; the owner changes only what they disagree with. Delete every optional section that is not on, and delete the words elsewhere that point to it, keeping section numbers as they are; keep the row in the table and write "off".
+> Fill-in note: at kickoff step 2, draft "on", "off", or "provisional" in the "Now" column from the profile, and show the whole table to the owner once; the owner changes only what they disagree with. Delete every optional section that is not on, and delete the words elsewhere that point to it, keeping section numbers as they are; keep the row in the table and write "off".
 
 | Switch (where) | Which projects turn it on | What it costs when on | What is missing when off | Now |
 |---|---|---|---|---|
 | Don't lose user data (`AGENTS.md` 6.9) | Projects that store users' things or change users' files | Write the migration and tests first; count before and after installing | One update could lose users' things | |
 | Agree on the look before UI changes (`dev-docs/WORKFLOW.md` Section 9) | Projects with a user interface | Make a mock-up first; one more round | Finding out only after writing that it isn't what was wanted | |
 | Same thing shown in several places (`dev-docs/DESIGN_RULES.md` Section 4) | Projects that show the same thing in several places | Change one place, change them all | The places don't match | |
-| Layout check (`dev-docs/DESIGN_RULES.md` Section 5) | Projects with a user interface | Every language, text size and window has to be looked at | Crowded or broken layouts go unnoticed | |
-| Full credits (`AGENTS.md` 6.10) | Projects that use other people's data, assets or code | One list; change every place when adding, removing or renaming | May not meet the license | |
+| Layout check (`dev-docs/DESIGN_RULES.md` Section 5) | Projects with a user interface | Every language, text size, and window has to be looked at | Crowded or broken layouts go unnoticed | |
+| Full credits (`AGENTS.md` 6.10) | Projects that use other people's data, assets, or code | One list; change every place when adding, removing, or renaming | May not meet the license | |
 | Things that expire (Section 7) | Projects that use things that expire | Record expiry dates; check regularly | Found out only after it has expired | |
 | Failure states must expire (`dev-docs/DESIGN_RULES.md` Section 6) | Projects with a user interface that also use outside services | Write states so that they expire | One failure stays shown for good | |
 | Review by another agent (`dev-docs/WORKFLOW.md` Section 7) | Changes that are hard to undo, touch privacy, or change how data is stored | One more task; ask every time | Can't see your own blind spots | |
@@ -64,7 +64,7 @@ Tool in use now: `<tool name>`. Choose the workflow by this table: what the tool
 
 | Capability | In this tool |
 |---|---|
-| Build and run: which parts the agent can build, run and test | |
+| Build and run: which parts the agent can build, run, and test | |
 | Using the owner's computer: can it, and does the owner have to approve each time | |
 | How many tasks at once; can tasks pass messages to each other directly; are the owner's exact words passed on copied by the tool, so the passing task can't change them | |
 | Is there a main task that oversees everything; what "task" and "main task" are in this tool | |
@@ -87,7 +87,7 @@ Tool in use now: `<tool name>`. Choose the workflow by this table: what the tool
 | Where to install and try it out | |
 | Where the only copy is | |
 
-- Before asking, tell the truth based on the table above: which parts the agent can build, run and test, and which it can't (those can only be checked by reading the code, and mistakes show up only at install time); whether the owner's computer has to stay on, and whether the owner has to click to approve along the way; what the agent can see. Also make clear that changing places doesn't save the agent's time to read, think and write.
+- Before asking, tell the truth based on the table above: which parts the agent can build, run, and test, and which it can't (those can only be checked by reading the code, and mistakes show up only at install time); whether the owner's computer has to stay on, and whether the owner has to click to approve along the way; what the agent can see. Also make clear that changing places doesn't save the agent's time to read, think, and write.
 - It can be changed at any time, and the agent may suggest a change when it sees signs that one is due; how to change follows `dev-docs/SWITCHING.md` Section 1.
 - Rules for working on the owner's computer: `AGENTS.md` Section 7.
 
@@ -98,7 +98,7 @@ Tool in use now: `<tool name>`. Choose the workflow by this table: what the tool
 | How | What |
 |---|---|
 | Ask first; do it only when the owner says so explicitly this time | Deleting, overwriting what can't be recovered, sending anything outside the project (pushing counts too, `AGENTS.md` 6.1) |
-| Ask first | Remotely operating the owner's computer (which folder and what sits at its top, whether each time needs approval); more than one task at once (the maximum is in Section 4); anything that uses more quota or money; adding, removing or upgrading dependencies; opening new tasks, handoffs, renaming tasks; plans with choices for the owner; recording standing rules, recording decisions; whether something counts as done (the owner replies "confirm") |
+| Ask first | Remotely operating the owner's computer (which folder and what sits at its top, whether each time needs approval); more than one task at once (the maximum is in Section 4); anything that uses more quota or money; adding, removing, or upgrading dependencies; opening new tasks, handoffs, renaming tasks; plans with choices for the owner; recording standing rules, recording decisions; whether something counts as done (the owner replies "confirm") |
 | Do it, then tell | Plans with no choices: post it and start; the owner can stop it at any time |
 | No need to tell | Verification after each change; clearing finished items in the same round; rewording or deleting outdated sentences along the way (deleting whole passages or files: ask first, as in `AGENTS.md` 6.1 item 4) |
 
@@ -106,7 +106,7 @@ Don't ask about what the tool can't do (see Section 2). Treat anything not asked
 
 ## 4. Limits and today's numbers
 
-Limits, "how many to keep" and other adjustable numbers are written only in this table; other files only point here. The counting script reads only this table: it recognizes the key in the first column and takes the first number in the "Now" column (1 KB = 1000 bytes); to change a number, change only "Now", never the key. At kickoff they are all default numbers and count as provisional; ask the owner to decide at the first review. Those with "yes" under "Tool-dependent" are set by today's tools and quota; look at them again when the tool changes, when the quota changes, or when they are always exceeded; at checkups, ask once whether they still fit. When setting a new limit, list and count everything in that place that can grow (for example the files and subfolders in a folder); count only half, and the other half quietly piles up.
+Limits, "how many to keep", and other adjustable numbers are written only in this table; other files only point here. The counting script reads only this table: it recognizes the key in the first column and takes the first number in the "Now" column (1 KB = 1000 bytes); to change a number, change only "Now", never the key. Every number in the table needs someone to count it: what can be counted from files is counted by the counting script (Section 5); what can't (for example how many messages a conversation has, or how many tasks are open at once) is counted on the spot at the step under "Used in". A limit nobody counts isn't written as a limit: when it is exceeded, nobody sees it. How short to keep things that are read only when needed (for example a one-page report) is a matter of writing style and stays out of this table. At kickoff they are all default numbers and count as provisional; ask the owner to decide at the first review. Those with "yes" under "Tool-dependent" are set by today's tools and quota; look at them again when the tool changes, when the quota changes, or when they are always exceeded; at checkups, ask once whether they still fit. When setting a new limit, list and count everything in that place that can grow (for example the files and subfolders in a folder); count only half, and the other half quietly piles up.
 
 To add a number, add a row following the same pattern.
 
@@ -115,8 +115,10 @@ To add a number, add a row following the same pattern.
 | Key | What number | Now | Tool-dependent | Used in |
 |---|---|---|---|---|
 | `must_read_kb` | The two must-read files together | 29 KB | yes | `AGENTS.md` Section 4; `dev-docs/TASKS.md` Section 2; `dev-docs/CHECKUP.md` Section 8 |
-| `entry_bytes` | Each entry in STATUS, the to-do list and decisions | 600 bytes | yes | `AGENTS.md` Section 4; `dev-docs/DECISIONS.md` Section 1 |
+| `entry_bytes` | Each entry in STATUS, the to-do list, and decisions | 600 bytes | yes | `AGENTS.md` Section 4; `dev-docs/DECISIONS.md` Section 1 |
 | `todo_kb` | To-do list | 40 KB | yes | `dev-docs/TODO.md` |
+| `keep_list_kb` | Each task's keep-list | 5 KB | yes | `dev-docs/TASKS.md` Section 3 |
+| `standing_kb` | Standing instructions (count the full text in the copy, `STANDING_INSTRUCTIONS.md` Section 1) | 5 KB | yes | `STANDING_INSTRUCTIONS.md` beginning |
 | `memory_index_kb` | Index of the tool's memory (where there is one) | 6 KB | yes | Section 10 |
 | `devlog_line_bytes` | Each line of the dev log | 1000 bytes | yes | `notes/DEV_LOG.md` |
 | `devlog_kb` | How long the dev log gets before a new volume | 300 KB | yes | `notes/DEV_LOG.md` |
@@ -143,10 +145,10 @@ To add a number, add a row following the same pattern.
 
 > Fill-in note: the template comes without scripts. At kickoff step 7, the agent writes these two scripts, puts them in `tools/`, runs them once where it works, and saves the first counts; once they are written, add how to run them at the end of this section.
 
-- **The counting script**: counts, doesn't read: it looks only at file names, sizes, dates and numbers of entries; it doesn't print content and doesn't open files the owner handed in. Limits are read from the table in Section 4, not hard-coded in the script. It uses only what comes with the language, so it runs on every computer the owner has.
-  - Full mode: counts everything in Section 4 and every place in Section 10; lists by date the rule files changed since the last checkup; saves a copy of the result into `notes/checkups/` (one per checkup, named with the checkup date plus "-counts"), to compare next time how much has grown.
-  - Short mode, done in a few seconds: counts only the two must-read files, entry lengths and the to-do list, and works out from the intervals in Section 4 whether a checkup is due (the date of the last checkup is in STATUS Section 4). The "Counts" line in reports comes from it (`dev-docs/WORKFLOW.md` Section 5); the full output is saved into a file, to look at when needed.
-- **The rule-check script**: read-only; its file list can be configured; it runs on any computer. It checks four things: pointers to sections that don't exist; pointers to files that don't exist; version numbers, times of day and "who said what on which day" mixed into rule text; still citing a decision that has been overturned without mentioning the new one. A pointer to a section that is "off" in the switch table and has been removed doesn't count as an error. It is hooked into the short mode, so it runs with every report. Fix what it finds in the same round; when two places truly conflict, stop and ask as in `AGENTS.md` Section 3.
+- **The counting script**: counts, doesn't read: it looks only at file names, sizes, dates, and numbers of entries; it doesn't print content and doesn't open files the owner handed in. Limits are read from the table in Section 4, not hard-coded in the script. It uses only what comes with the language, so it runs on every computer the owner has.
+  - Full mode: counts everything in Section 4 that can be counted from files and every place in Section 10; lists by date the rule files changed since the last checkup; saves a copy of the result into `notes/checkups/` (one per checkup, named with the checkup date plus "-counts"), to compare next time how much has grown.
+  - Short mode, done in a few seconds: counts only the two must-read files, entry lengths, and the to-do list, and works out from the intervals in Section 4 whether a checkup is due (the date of the last checkup is in STATUS Section 4). The "Counts" line in reports comes from it (`dev-docs/WORKFLOW.md` Section 5); the full output is saved into a file, to look at when needed.
+- **The rule-check script**: read-only; its file list can be configured; it runs on any computer. It checks four things: pointers to sections that don't exist; pointers to files that don't exist; version numbers, times of day, and "who said what on which day" mixed into rule text; still citing a decision that has been overturned without mentioning the new one. A pointer to a section that is "off" in the switch table and has been removed doesn't count as an error. It is hooked into the short mode, so it runs with every report. Fix what it finds in the same round; when two places truly conflict, stop and ask as in `AGENTS.md` Section 3.
 
 ## 6. Dated items
 
@@ -195,7 +197,7 @@ At checkups, look for new things that exist in only one copy, together with the 
 | `<working repository>` | | Saving work (commits), testing, backup; start committing from day one |
 | `<public repository>` | Public | Only released versions, one commit each, never edited directly; passes the privacy scan before anything goes in (`dev-docs/PRIVACY.md` Section 3) |
 
-- Releasing means syncing the latest confirmed content of the working repository over: change the version number and remove what belongs only to development (development tools, debugging switches, internal identifiers, the working repository's name and its own changelog entries), checking item by item against the list at the end of this section, commit messages and every link included. The list is kept from day one; add a row whenever a new kind turns up. Contents and names don't say "beta" or anything like it; versions are told apart only by their version numbers.
+- Releasing means syncing the latest confirmed content of the working repository over: change the version number and remove what belongs only to development (development tools, debugging switches, internal identifiers, the working repository's name, and its own changelog entries), checking item by item against the list at the end of this section, commit messages and every link included. The list is kept from day one; add a row whenever a new kind turns up. Contents and names don't say "beta" or anything like it; versions are told apart only by their version numbers.
 - Even if the working repository is made public only for a while, check its whole history first as in `dev-docs/PRIVACY.md` Section 3.
 - From the start, commit authorship uses an identity that reveals no personal information, following the privacy baseline (`dev-docs/PRIVACY.md` Section 1).
 - If the two repositories use different version numbers, keep a mapping table, adding a row for each release:

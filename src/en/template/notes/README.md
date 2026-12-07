@@ -17,7 +17,7 @@ Rules aren't here; they are in `AGENTS.md` and `dev-docs/`. This folder holds th
 | `RECEIVED_FILES.md` | Files the owner has handed in, one line when received | When the owner hands in files |
 | `keep-lists/` | Each task's keep-list, one per task, shaped like `keep-lists/EXAMPLE.md` | At the start of a task; after compaction |
 | `checkups/` | Each checkup's list and counts, named with the checkup date plus "-list" and "-counts" | At checkups |
-| `audits/` | Results of each audit and recalibration, one folder each, named with the start date, with `-recal` added for recalibrations (Phase 1, Phase 5) | At audits, consolidation and recalibration |
+| `audits/` | Results of each audit and recalibration, one folder each, named with the start date, with `-recal` added for recalibrations (Phase 1, Phase 5) | At audits, consolidation, and recalibration |
 | `releases/` | For each release: the check results, the list the owner checks by hand, and the release notes; one folder per release, named with the released version number (Phase 3) | At final verification and wrap-up |
 | `reminders/` | Files for the owner to import into a calendar (`dev-docs/MAINTENANCE.md` Section 6) | When adding a dated item |
 | `versions/` | Process files for each version: plans, reports, drafts, mock-ups, task cards; one folder per version, named with the version number | When working on or looking into that version |

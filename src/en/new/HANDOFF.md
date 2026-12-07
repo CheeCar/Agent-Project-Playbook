@@ -1,6 +1,6 @@
 # HANDOFF · The kit handoff file (package for new projects)
 
-> **What this package is**: a set of project rules and file layouts for agents. Set up the project's rules, notes and process from it, so that later, when switching tasks or tools, or coming back after a long break, the work carries on from the files. This file is the entry point; read it first.
+> **What this package is**: a set of project rules and file layouts for agents. Set up the project's rules, notes, and process from it, so that later, when switching tasks or tools, or coming back after a long break, the work carries on from the files. This file is the entry point; read it first.
 >
 > **Send to**: an agent making a new project with no code written yet. If the work is split into several tasks, send it to the main task.
 >
@@ -31,7 +31,7 @@ There is no separate overall description of the rules; they are all written in t
 | `LESSONS.md` | Lessons | When you want to know why a rule is the way it is |
 | `kit/` | Generator prompt and changelog | When updating the kit |
 
-- Phase 3, 4 and 5 don't go in order; send them to the agent only when they are needed.
+- Phase 3, 4, and 5 don't go in order; send them to the agent only when they are needed.
 - Keep the whole package outside the project folder, out of the repository; keep it after setup too: later phase guides, and filling in the full set, both come from it.
 - Every `.md` meant for people has a `.docx` of the same name beside it, for the owner to read; the content is the same, and the `.md` is the one that counts. `template/` and `kit/` have only `.md`.
 - License: the `LICENSE` at the top level of the zip file, CC BY 4.0. Projects built from this package need no attribution in their files; if you share this package itself, as is or changed, give attribution.
@@ -97,14 +97,14 @@ The two marked [must-read] are read at the start of every task, and together the
 
 **With the minimal set**:
 
-- Copy only `AGENTS.md`, `dev-docs/STATUS.md` and `owner/`.
+- Copy only `AGENTS.md`, `dev-docs/STATUS.md`, and `owner/`.
 - In the two files, delete each sentence or half-sentence that points to files only the full set has; the rule itself stays (there are 6 such places in `AGENTS.md` Section 6).
 - The few things only the full set has go here: decisions one line each, at the end of `AGENTS.md` Section 5, with one sentence on why; things waiting for the owner to decide in `dev-docs/STATUS.md` Section 3; keep-lists under that item in STATUS Section 2; the to-do list in STATUS Section 1, and when there are many items, only one line pointing to the problem list in the audit report; no dev log.
-- For the standing instructions, paste only items 1, 2 and 6 of `template/STANDING_INSTRUCTIONS.md` Section 1, and create no copy. If the tool has no such place, write these items at the very top of `AGENTS.md`; if new conversations don't read `AGENTS.md` by themselves, tell the owner to start every new conversation with "read AGENTS.md first".
+- For the standing instructions, paste only items 1, 2, and 6 of `template/STANDING_INSTRUCTIONS.md` Section 1, and create no copy. If the tool has no such place, write these items at the very top of `AGENTS.md`; if new conversations don't read `AGENTS.md` by themselves, tell the owner to start every new conversation with "read AGENTS.md first".
 - The "change of owner" sentence in `AGENTS.md` Section 2: keep it if more than one person may touch the project, and delete its pointer.
 - In the table in `AGENTS.md` Section 8, keep only the first two rows and the rows for the source folder and `owner/`; delete `dev-docs/STATUS.md` Section 4 whole.
 - Numbers are written in place, following the fill-in notes in the two files.
-- The three optional items `AGENTS.md` 6.9 to 6.11: keep 6.9 for projects that store users' things or change users' files, 6.10 for those that use other people's data, assets or code, 6.11 for those that use outside services, and delete the others; if unsure, ask the owner.
+- The three optional items `AGENTS.md` 6.9 to 6.11: keep 6.9 for projects that store users' things or change users' files, 6.10 for those that use other people's data, assets, or code, 6.11 for those that use outside services, and delete the others; if unsure, ask the owner.
 
 ## 5. Starting from scratch
 
@@ -114,8 +114,8 @@ For a new project with no code written yet, start from Section 6 step 1, and set
 
 Kickoff settles only two kinds of things:
 
-- Things that can't be changed later, or are costly to change: personal information and keys stay out of the repository, commit authorship, how the repository is set up, whether it will become public later, the privacy baseline, the project's public name, identifiers and accounts (`dev-docs/PRIVACY.md` Section 2).
-- Things needed before the first line of code: which tier, where the work happens, which things the agent may do on its own, what the first version does, the most basic verification and rolling back.
+- Things that can't be changed later, or are costly to change: personal information and keys stay out of the repository, commit authorship, how the repository is set up, whether it will become public later, the privacy baseline, the project's public name, identifiers, and accounts (`dev-docs/PRIVACY.md` Section 2).
+- Things needed before the first line of code: which tier, where the work happens, which things the agent may do on its own, what the first version does, the most basic verification, and rolling back.
 
 Everything else uses the defaults for now, marked "provisional" in the tables; it isn't asked at kickoff, and is settled at the first review (6.9). Keep the questions the owner must answer on the spot as few as possible: where a suggestion can be made from the project profile, make it, and the owner changes only what they disagree with.
 
@@ -138,27 +138,27 @@ Everything else uses the defaults for now, marked "provisional" in the tables; i
 
 - Before settling it, ask the owner whether to research similar products and projects outside first (`dev-docs/WORKFLOW.md` Section 3 item 2). When converting an existing project, this goes into the first audit (Phase 1 Section 2).
 - Settle with the owner: what the first version does and nothing more, what counts as done, and what it doesn't do. Then list a rough route: start from the simplest, and what may be added step by step later; it doesn't need detail and can change later. Write it into `dev-docs/TODO.md` Section 1.
-- Things in the route that will become many (languages, platforms, kinds of users, file formats and the like) are built as "one of many" from the first version (`dev-docs/DESIGN_RULES.md` 1.8).
+- Things in the route that will become many (languages, platforms, kinds of users, file formats, and the like) are built as "one of many" from the first version (`dev-docs/DESIGN_RULES.md` 1.8).
 - With the minimal set: write it into `dev-docs/STATUS.md` Section 1.
 
 ### 6.4 Step 4 · Choosing the technology
 
-- Give options and a suggestion; the owner chooses. Before choosing, first check whether something ready-made can be used directly or learned from (licenses as in `template/dev-docs/ARCHITECTURE.md` Section 3). Compare one more thing: whether the agent can build, run and test it on its own.
+- Give options and a suggestion; the owner chooses. Before choosing, first check whether something ready-made can be used directly or learned from (licenses as in `template/dev-docs/ARCHITECTURE.md` Section 3). Compare one more thing: whether the agent can build, run, and test it on its own.
 - With a user interface, the chosen technology must be able to keep the part that computes things separate from the interface (`AGENTS.md` Section 5); only what needs human eyes or ears is left to the owner.
-- Names, identifiers and accounts that are hard to change once set: explain them first as in `dev-docs/PRIVACY.md` Section 2, then choose; don't just use what the tool fills in automatically. Those that can't be decided now are explained too, with a note of by when they must be decided.
+- Names, identifiers, and accounts that are hard to change once set: explain them first as in `dev-docs/PRIVACY.md` Section 2, then choose; don't just use what the tool fills in automatically. Those that can't be decided now are explained too, with a note of by when they must be decided.
 - Write the choices into `AGENTS.md` Section 5, the hard-to-change names and accounts into `dev-docs/MAINTENANCE.md` Section 11, and why they were chosen as a decision (`dev-docs/DECISIONS.md`).
 - With the minimal set: all three go into `AGENTS.md` Section 5 (decisions as in Section 4).
 
 ### 6.5 Step 5 · Verification and rolling back
 
 - Settle the most basic verification (how to make sure nothing broke after each change) and how to roll back when something goes wrong, and write them into `dev-docs/WORKFLOW.md` Section 4. How many tiers, which kind of change gets which tier, and how often to do a full one: use the defaults for now, marked "provisional".
-- Tests and trials don't touch the owner's real data, accounts and settings (`AGENTS.md` Section 7): use made-up data and a separate place to store it, not just a sentence saying "don't touch it". Where only the real thing will do, ask the owner first; for outside services, do the real tests as in `dev-docs/DESIGN_RULES.md` Section 3.
+- Tests and trials don't touch the owner's real data, accounts, and settings (`AGENTS.md` Section 7): use made-up data and a separate place to store it, not just a sentence saying "don't touch it". Where only the real thing will do, ask the owner first; for outside services, do the real tests as in `dev-docs/DESIGN_RULES.md` Section 3.
 - With the minimal set: write it into `AGENTS.md` Section 5, one line for verification and one for rolling back.
 
 ### 6.6 Step 6 · Commits and repositories
 
-- Start committing on the first day; from the start, commit authorship uses an identity that reveals no personal information (following the privacy baseline), and the repository holds only the source folder: rules, notes, `owner/` and `tools/` are outside it and don't go into the repository (`AGENTS.md` 6.2), and their backups follow `dev-docs/MAINTENANCE.md` Section 8. What the owner has to do on their own computer (installing version control, setting the authorship) is written as step-by-step commands for that computer's system.
-- Ask the owner "will this project's code ever be public?", and set up the repositories by the answer: not public, one private repository; possibly public, two: the private working repository for commits, testing and backups, and the public one getting content only at release; public from the start, one public repository, held to the public standard from the first commit. A project that won't be public can also have two, one for testing and one official; whether to split is the owner's choice.
+- Start committing on the first day; from the start, commit authorship uses an identity that reveals no personal information (following the privacy baseline), and the repository holds only the source folder: rules, notes, `owner/`, and `tools/` are outside it and don't go into the repository (`AGENTS.md` 6.2), and their backups follow `dev-docs/MAINTENANCE.md` Section 8. What the owner has to do on their own computer (installing version control, setting the authorship) is written as step-by-step commands for that computer's system.
+- Ask the owner "will this project's code ever be public?", and set up the repositories by the answer: not public, one private repository; possibly public, two: the private working repository for commits, testing, and backups, and the public one getting content only at release; public from the start, one public repository, held to the public standard from the first commit. A project that won't be public can also have two, one for testing and one official; whether to split is the owner's choice.
 - With two, how to release and how versions correspond follow `dev-docs/MAINTENANCE.md` Section 9; the working task can write a handoff file, and the release task syncs according to it.
 - Even if the working repository is only made public for a while, check its whole history as in `dev-docs/PRIVACY.md` Section 3 before making it public.
 - With the minimal set: write it into `AGENTS.md` Section 5.

@@ -137,7 +137,7 @@ for f in sorted(FE):
     if not f.endswith(".md"): bad("not an md file: %s" % f)
     for part in f.split("/"):
         stem = part[:-3] if part.endswith(".md") else part
-        if not re.fullmatch(r"[A-Za-z0-9_-]+", stem): bad("file name not allowed (only letters, digits, _ and -): %s" % f); break
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", stem): bad("file name not allowed (only letters, digits, _, and -): %s" % f); break
     low[f.lower()].append(f)
 for k, v in low.items():
     if len(v) > 1: bad("names differ only in case: %s" % ", ".join(v))
@@ -223,8 +223,8 @@ for r in BOTH:
             if nz != ne: bad("%s line %d: %s %d times in zh, %s %d times in en" % (r, i, z, nz, e, ne))
 say("fixed marks: " + "; ".join("%s = %s (%d)" % (z if isinstance(z, str) else " ".join(z), e, mark_n[z]) for z, e in MARKS))
 
-# ---------- item 2c: numbers, code, bold and links, line by line ----------
-item("2c", "code spans (those without Chinese unchanged), numbers, bold parts and links: the same on every line")
+# ---------- item 2c: numbers, code, bold, and links, line by line ----------
+item("2c", "code spans (those without Chinese unchanged), numbers, bold parts, and links: the same on every line")
 HAN = re.compile(r"[\u3400-\u9fff]")
 def parts(line, in_code):
     if in_code: return [], collections.Counter(), 0, 0
@@ -308,7 +308,7 @@ else:
         if rx is None: look("%s shorter than 3 characters, not checked" % cat); continue
         n = sum(len(rx.findall(t)) for t in TE.values())
         if n: bad("%s: %d times (the word is not printed)" % (cat, n))
-        else: say("%s: 0 (%s)" % (cat, "also without spaces, dots, underscores and hyphens, any case" if loose else "exactly, any case"))
+        else: say("%s: 0 (%s)" % (cat, "also without spaces, dots, underscores, and hyphens, any case" if loose else "exactly, any case"))
 
 # ---------- item 7: pointers, the same as in the Chinese line, and they exist ----------
 item("7", "pointers: each English line points where the Chinese line does, and the place exists")
@@ -378,7 +378,7 @@ for key, what, now, tool, where in rows:
         if s: h, lines = HEADS[tg[0]]; a, b = h[s]; body = "\n".join(lines[a:b])
         n = re.match(r"([\d,]+)", now.strip()); n = n.group(1) if n else "@@"
         if key not in body and "MAINTENANCE.md` Section 4" not in body and "Section 4" not in body and n not in body:
-            look("table row %s (%s) says it is used in %s%s; no key, number or pointer to Section 4 there" % (key, what.strip(), f, " Section %s" % s if s else ""))
+            look("table row %s (%s) says it is used in %s%s; no key, number, or pointer to Section 4 there" % (key, what.strip(), f, " Section %s" % s if s else ""))
 say("table rows: %d" % len(rows))
 
 # ---------- item 12: optional sections and the switch table ----------

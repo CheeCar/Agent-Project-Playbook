@@ -151,7 +151,7 @@ else:
         if rx is None: look("%s shorter than 3 characters, not checked" % cat); continue
         n = sum(len(rx.findall(t)) for t in TEXT.values())
         if n: bad("%s: %d times (the word is not printed)" % (cat, n))
-        else: say("%s: 0 (%s)" % (cat, "also without spaces, dots, underscores and hyphens, any case" if loose else "exactly, any case"))
+        else: say("%s: 0 (%s)" % (cat, "also without spaces, dots, underscores, and hyphens, any case" if loose else "exactly, any case"))
 
 # ---------- item 5 ----------
 item("5", "terms: bold words used in at least two files that the glossary doesn't have (listed, for people to look at)")
@@ -166,7 +166,7 @@ for w, fs in sorted(bold.items(), key=lambda x: (-len(x[1]), x[0])):
     if len(fs) >= 2: look("not in the glossary: %s (%d files: %s)" % (w, len(fs), ", ".join(sorted(fs))[:120]))
 
 # ---------- item 6 ----------
-item("6", "file names: only English letters, digits, underscores and hyphens; no names that differ only in case")
+item("6", "file names: only English letters, digits, underscores, and hyphens; no names that differ only in case")
 low = collections.defaultdict(list)
 for f in FILES:
     for part in f.split("/"):
@@ -178,7 +178,7 @@ for k, v in low.items():
 say("%d files, %d folders" % (len(FILES), len({os.path.dirname(f) for f in FILES if "/" in f})))
 
 # ---------- item 7 ----------
-item("7", "pointers: every file, section, item and step pointed to exists")
+item("7", "pointers: every file, section, item, and step pointed to exists")
 R_FILE = re.compile(r"`([A-Za-z0-9_./-]+\.md|HANDOFF)`(?:（[^）]*）)?\s*(?:的)?\s*(?:第 (\d+)((?:、\d+)*)(?: 到 (\d+))? 节(?:第 (\d+) 条)?|(\d+\.\d+)(?: 到 (\d+\.\d+))?(?: ?第 (\d+) 条)?)")
 R_PHASE = re.compile(r"Phase (\d) 第 (\d+) 节(?:第 (\d+) 条)?")
 R_STEP = re.compile(r"(?:开工|Phase 0 ?)第 (\d+) 步")
@@ -266,7 +266,7 @@ for key, what, now, tool, where in rows4:
         if s: h, lines = HEADS[tg[0]]; a, b = h[s]; body = "\n".join(lines[a:b])
         n = re.match(r"([\d,]+)", now.strip()); n = n.group(1) if n else "@@"
         if key not in body and "第 4 节" not in body and n not in body:
-            look("table row %s (%s) says it is used in %s%s; no key, number or pointer to Section 4 there" % (key, what.strip(), f, " Section %s" % s if s else ""))
+            look("table row %s (%s) says it is used in %s%s; no key, number, or pointer to Section 4 there" % (key, what.strip(), f, " Section %s" % s if s else ""))
 say("table rows: %d" % len(rows4))
 
 # ---------- item 10 ----------

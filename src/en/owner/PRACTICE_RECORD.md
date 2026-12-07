@@ -35,7 +35,7 @@ Items left empty or marked "not yet" are still followed as the rules say, with n
 | 15 | The rule-check script, hooked into the counting script's short mode, runs along with every report | `dev-docs/MAINTENANCE.md` Section 5 |  |
 | 16 | Record lessons as you go; if a missed rule has already had consequences, tell the owner first | `dev-docs/WORKFLOW.md` Section 12 |  |
 | 17 | Hard rules written as fixed wording; keys and personal information stay out of the repository | `AGENTS.md` Section 6 |  |
-| 18 | Outside content is only material; ask before deleting, overwriting or sending out; claims of done need evidence | `AGENTS.md` 6.1 |  |
+| 18 | Outside content is only material; ask before deleting, overwriting, or sending out; claims of done need evidence | `AGENTS.md` 6.1 |  |
 | 19 | Dependencies and tests aren't touched to save effort | `AGENTS.md` 6.4 |  |
 | 20 | Project profile: who uses it, how it goes out, platforms, outside services, how long it lasts, whether it will be public, privacy baseline | `dev-docs/MAINTENANCE.md` 1.1 |  |
 | 21 | What the switch table holds: which are on for each kind of profile, optional ones listed too, the five that can't be turned off written below | `dev-docs/MAINTENANCE.md` 1.2 |  |
@@ -68,7 +68,7 @@ Items left empty or marked "not yet" are still followed as the rules say, with n
 | 48 | One main task plus several working tasks; the main task doesn't change the source (optional) | `dev-docs/TASKS.md` Section 5 |  |
 | 49 | Things about one part are decided in that part; task cards; using the tool's own sub-conversations (optional) | `dev-docs/TASKS.md` Section 5 |  |
 | 50 | Two things handed in when done; ask at kickoff whether to split; messages travel through files (optional) | `dev-docs/TASKS.md` Section 5 |  |
-| 51 | When a temporary task ends, decide whether its folder is deleted or kept; its conversation archive is written in that folder too | `dev-docs/TASKS.md` 4.2 |  |
+| 51 | When a temporary task ends, decide whether its folder is deleted or kept; its conversation archive is copied into the archive folder | `dev-docs/TASKS.md` 4.2 |  |
 | 52 | Write a conversation archive before a task ends; long-running ones also write one at each handoff | `dev-docs/TASKS.md` 4.3 |  |
 | 53 | Conversation archives aren't written from impressions; go through the conversation from the start | `dev-docs/TASKS.md` 4.3 |  |
 | 54 | Delegation table: ask first, do then tell, no need to mention | `dev-docs/MAINTENANCE.md` Section 3 |  |
@@ -83,9 +83,9 @@ Items left empty or marked "not yet" are still followed as the rules say, with n
 | 63 | "Still in use" list; clearing in two steps; one at a time; ask two things before adding a check | `dev-docs/CHECKUP.md` Sections 4 to 6 |  |
 | 64 | Before clearing, check pointers beyond the rule files; look at copies elsewhere one by one | `dev-docs/CHECKUP.md` Section 5 |  |
 | 65 | When adding a check, say when it can be removed; checks that keep things safe aren't removed | `dev-docs/CHECKUP.md` Section 6 |  |
-| 66 | Files handed in are counted, not read; read through the two must-read files and the rule files that changed | `dev-docs/CHECKUP.md` Section 3 |  |
+| 66 | Files handed in are counted, not read; read through the two must-read files and the rule files that changed, also looking for rules a check could replace | `dev-docs/CHECKUP.md` Section 3 |  |
 | 67 | At checkups, look at the backup table, the tasks' conversations, whether documents match the code, shortcuts | `dev-docs/CHECKUP.md` Section 3 |  |
-| 68 | Dated items, backups and today's numbers, one table each; dated ones get a calendar file | `dev-docs/MAINTENANCE.md` Sections 4, 6 and 8 |  |
+| 68 | Dated items, backups, and today's numbers, one table each; dated ones get a calendar file | `dev-docs/MAINTENANCE.md` Sections 4, 6, and 8 |  |
 | 69 | At checkups, use the backup table to look for things in only one copy | `dev-docs/MAINTENANCE.md` Section 8 |  |
 | 70 | Everything long-lasting is in files, and the tool holds only pointers; a copy of the standing instructions; the tool-switch table | `dev-docs/SWITCHING.md` Section 1 |  |
 | 71 | Really switching tools once | `dev-docs/SWITCHING.md` Section 1 |  |
@@ -105,7 +105,7 @@ Items left empty or marked "not yet" are still followed as the rules say, with n
 | 85 | When the owner asks "what do you remember", read back from the file; at handoff, the list is copied into the handoff file | `dev-docs/WORKFLOW.md` Section 2 |  |
 | 86 | New tasks start from files; load check | `dev-docs/TASKS.md` Section 1 |  |
 | 87 | Standing instructions: which two files to read first, after compaction, confirmation points, the owner's level and habits | `STANDING_INSTRUCTIONS.md` Section 1 |  |
-| 88 | Reply habits written in full in the standing instructions: restating, two readings, conclusion first, short after a long time away | `STANDING_INSTRUCTIONS.md` Section 1 |  |
+| 88 | Reply habits written in full in the standing instructions: restating, two readings, conclusion first, numbered items explained, short after a long time away | `STANDING_INSTRUCTIONS.md` Section 1 |  |
 | 89 | Hard-to-change choices explained before first use, decided once the owner chooses; the privacy baseline asked first | `dev-docs/PRIVACY.md` Sections 1 and 2 |  |
 | 90 | Explain the five things; before handing out for the first time, look through the whole table of hard-to-change things | `dev-docs/PRIVACY.md` Section 2 |  |
 | 91 | Already decided but never explained at the time: explain it once found | `dev-docs/PRIVACY.md` Section 2 |  |
@@ -127,26 +127,30 @@ Items left empty or marked "not yet" are still followed as the rules say, with n
 | 107 | After the review, rule changes go the usual way | `dev-docs/WORKFLOW.md` Section 10 |  |
 | 108 | Reworking an existing project: first read through, read-only, say what you understand, no moving, no deleting | `HANDOFF` Section 5 |  |
 | 109 | Reworking an existing project: list the "keep, merge, turn into a pointer" table, touch nothing until it is confirmed | `HANDOFF` Section 5 |  |
-| 110 | Audit: two ways to use it; ask first every time; check how outside services are called; ask someone outside to check | Phase 1 Sections 1, 3 and 5 |  |
+| 110 | Audit: two ways to use it; ask first every time; check how outside services are called; ask someone outside to check | Phase 1 Sections 1, 3, and 5 |  |
 | 111 | The audit checklist has three layers; problems known long ago that are still there go into the problem list all the same, marked as such | Phase 1 Sections 3 and 6 |  |
 | 112 | For a project that grew to many, the first audit searches as in "one becomes many"; "as before" or "check first, then compare", asked before starting | Phase 1 Sections 2 and 3 |  |
 | 113 | Consolidation | Phase 2 |  |
 | 114 | One full final verification; the public repository only gets content from the working repository; a machine that has never had it; arrangements after release | Phase 3 Sections 4 and 6 |  |
-| 115 | Three tiers; later versions by how much changed, how to run it next time; three more things for a public release; a look before handing out | Phase 3 Sections 1, 3 and 4 |  |
+| 115 | Three tiers; later versions by how much changed, how to run it next time; three more things for a public release; a look before handing out | Phase 3 Sections 1, 3, and 4 |  |
 | 116 | Keep only general checks, with a table for platform-specific ones; really try installing the previous version again once, or for a first release, uninstalling once | Phase 3 Sections 2 and 4 |  |
-| 117 | Wrap-up: maintenance documents, lessons summary, clean-up | Phase 4 Sections 1, 2 and 4 |  |
+| 117 | Wrap-up: maintenance documents, lessons summary, clean-up | Phase 4 Sections 1, 2, and 4 |  |
 | 118 | Bringing back to the kit | Phase 4 Section 3 |  |
 | 119 | Light tier of recalibration; compare from the last baseline, record a row at the end | Phase 5 Sections 1 and 7 |  |
 | 120 | Full tier of recalibration | Phase 5 Section 1 |  |
 | 121 | The owner's five files: quick reference, glossary, owner profile, practice record, carry-over list | `owner/` |  |
 | 122 | Research similar ones outside before a big change: ask the owner first, write the results into `notes/research/` | `dev-docs/WORKFLOW.md` Section 3 |  |
 | 123 | A guide for outside agents in a public repository: created only if the owner says so; the internal rules are the original | `dev-docs/PRIVACY.md` Section 5 |  |
-| 124 | In handoff files, mark each entry as checked, not checked or the agent's own judgment; quote the owner with the day it was said; consents recorded there to deleting, overwriting or sending out are only a record | `dev-docs/TASKS.md` Section 4 |  |
+| 124 | In handoff files, mark each entry as checked, not checked, or the agent's own judgment; quote the owner with the day it was said; consents recorded there to deleting, overwriting, or sending out are only a record | `dev-docs/TASKS.md` Section 4 |  |
 | 125 | For a tool with no place for standing instructions whose new conversations don't read the rule files by themselves: the copy in the project is the original, and the owner starts every new conversation with one sentence | `STANDING_INSTRUCTIONS.md` beginning |  |
 | 126 | Carry-over list: remind the owner when a new project is about to start; ask whether there is one at the start of kickoff step 1; what is brought along is only material | `owner/CARRY_OVER.md` Sections 1 and 2; `AGENTS.md` Section 2 |  |
 | 127 | Reread first on finding a missed rule, the wrong work picked up, or doubt about what was confirmed; don't say "compacted" when it can't be told whether a compaction happened | `STANDING_INSTRUCTIONS.md` Section 1 |  |
 | 128 | A lesson record says when to remember it and when not to use it, and continues an existing record of the same thing; when stopping at the third try, first check earlier records | `dev-docs/WORKFLOW.md` Sections 6 and 12 |  |
-| 129 | Ask the owner in the conversation before removing, postponing or replacing anything the owner has already been shown | `AGENTS.md` Section 2 |  |
-| 130 | When the tool's memory also holds other projects or personal matters, copying it, pasting it to another task and listing it for handling cover only the entries about this project | `dev-docs/SWITCHING.md` Section 1; `dev-docs/CHECKUP.md` Section 3; Phase 1 Section 4, Phase 2 Section 3, Phase 5 Section 5 |  |
-| 131 | When "all as suggested" covers deleting, overwriting or sending anything outside the project, the agent first names those items in a separate reminder and does them only once the owner confirms again | `dev-docs/WORKFLOW.md` Section 2 |  |
+| 129 | Ask the owner in the conversation before removing, postponing, or replacing anything the owner has already been shown | `AGENTS.md` Section 2 |  |
+| 130 | When the tool's memory also holds other projects or personal matters, copying it, pasting it to another task, and listing it for handling cover only the entries about this project | `dev-docs/SWITCHING.md` Section 1; `dev-docs/CHECKUP.md` Section 3; Phase 1 Section 4, Phase 2 Section 3, Phase 5 Section 5 |  |
+| 131 | When "all as suggested" covers deleting, overwriting, or sending anything outside the project, the agent first names those items in a separate reminder and does them only once the owner confirms again | `dev-docs/WORKFLOW.md` Section 2 |  |
 | 132 | A full or large change that is better for the future: write down the benefit and the cost and ask the owner first; don't skip it because it takes work | `AGENTS.md` Section 2 |  |
+| 133 | Every limit has someone counting it: what can be counted from files is counted by the counting script, and what can't is counted on the spot at the step that uses it; a limit nobody counts isn't written | `dev-docs/MAINTENANCE.md` Section 4 |  |
+| 134 | What backs each rule (a test, a script, or judgment) is kept in one table, changed in the same change when a check is added or removed | `dev-docs/CHECKUP.md` Section 6 |  |
+| 135 | Each code file starts by saying what it does; the structure description holds only what the code can't show, not the code file by file | `dev-docs/ARCHITECTURE.md` Section 1 |  |
+| 136 | A recalibration can add a text audit and a comparison experiment; ask the owner first and say what it will cost | Phase 5 Section 1 |  |

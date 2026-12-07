@@ -7,7 +7,7 @@
 # Usage (from the top of the repository, after export LC_ALL=C.UTF-8):
 #   python3 -B tools/build_kit.py <src> <MANIFEST.md> <LICENSE> <reference.docx> <out> [--words <file>]
 #     <src>    the folder with zh/ and en/ (src/ in the repository)
-#     <out>    a new folder for the two unpacked packages, word/ (each Word file once) and the two zip files
+#     <out>    a new folder for the two unpacked packages, word/ (each Word file once), and the two zip files
 #     --words  optional list of words that must not appear: one per line, "re:" for a regular expression;
 #              lines starting with "#" are skipped; lines starting with "提醒 " are reminders only, not scanned for
 # Personal items to scan for come from the environment variable SELF_CHECK_PERSONAL ("category=word|category=word").
@@ -78,7 +78,7 @@ for l in man.split("\n"):
 if not ROWS: die("no rows in the manifest")
 def top_entry(lang):
     t = io.open(os.path.join(SRC, lang, "kit", "CHANGELOG.md"), encoding="utf-8").read()
-    m = re.search(r"^\*\*(\d+\.\d+\.\d+)\*\* · (\d{4})-(\d\d)-(\d\d)$", t, re.M)
+    m = re.search(r"^## (\d+\.\d+\.\d+) · (\d{4})-(\d\d)-(\d\d)$", t, re.M)
     if not m: die("no version entry in %s/kit/CHANGELOG.md" % lang)
     return m.group(1), tuple(int(x) for x in m.group(2, 3, 4))
 VER, DATE = top_entry("zh")
@@ -208,7 +208,7 @@ print("  only in %s: %s" % (pa, ", ".join(sorted(set(fa) - set(fb))) or "none"))
 print("  only in %s: %s" % (pb, ", ".join(sorted(set(fb) - set(fa))) or "none"))
 
 # ---------- privacy scan ----------
-print("\nPrivacy scan: every file in both packages, the XML inside each Word file, zip entry names, comments and extra fields")
+print("\nPrivacy scan: every file in both packages, the XML inside each Word file, zip entry names, comments, and extra fields")
 blobs = []
 for pname, files in PKGS.items():
     for r, b in files.items():

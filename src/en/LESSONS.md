@@ -13,13 +13,13 @@ When to read: when you want to know why a rule is the way it is; when bringing a
 
 ## 1. Where these lessons come from
 
-These lessons come from real projects and are written so that they apply to any kind of project. What those projects are, how long they took and what happened in them is not written here; the evidence stays in those projects. Some of the examples are things that really happened and some are simulated situations; which is which is not marked.
+These lessons come from real projects and are written so that they apply to any kind of project. What those projects are, how long they took, and what happened in them is not written here; the evidence stays in those projects. Some of the examples are things that really happened and some are simulated situations; which is which is not marked.
 
 ## 2. Practices that worked
 
 ### 2.1 Rules written only in the entry file and the few files it lists
 
-When rules are scattered across the standing instructions, the tool's memory and the notes, the same rule is written several times in different words, and the agent can go wrong whichever one it follows. Set up one entry file, and write rules only in it and the few files it lists; the tool's memory keeps only pointers. [`AGENTS.md` Sections 3, 4 and 8]
+When rules are scattered across the standing instructions, the tool's memory, and the notes, the same rule is written several times in different words, and the agent can go wrong whichever one it follows. Set up one entry file, and write rules only in it and the few files it lists; the tool's memory keeps only pointers. [`AGENTS.md` Sections 3, 4, and 8]
 
 ### 2.2 Only two files must be read at the start, with a limit
 
@@ -31,7 +31,7 @@ A short instruction often has two readings; following its own, the agent finds o
 
 ### 2.4 Look at a mock-up before UI changes (projects with a user interface)
 
-The effect of an interface change shows only after installing, so working from words alone, the same place often takes several rounds. First give screenshots, simulated images or a small mock-up that can be clicked, and write the code after the owner chooses. For example, an online shop changing its checkout page first draws two or three layouts for the owner to pick from. [`dev-docs/WORKFLOW.md` Section 9, optional]
+The effect of an interface change shows only after installing, so working from words alone, the same place often takes several rounds. First give screenshots, simulated images, or a small mock-up that can be clicked, and write the code after the owner chooses. For example, an online shop changing its checkout page first draws two or three layouts for the owner to pick from. [`dev-docs/WORKFLOW.md` Section 9, optional]
 
 ### 2.5 Rules that tests can block are written as tests
 
@@ -55,11 +55,11 @@ A problem that comes and goes is easily called "fixed" when it doesn't show in a
 
 ### 2.10 When fix packages pile up, settle on "the last package"
 
-Before release, fix packages come one after another, each bringing in new small changes, and it doesn't stop. Then ask the owner to settle on a "last package": after that, record without fixing, with exceptions only for crashes, freezes, clearly wrong data and failing to install. [Phase 3 Section 3]
+Before release, fix packages come one after another, each bringing in new small changes, and it doesn't stop. Then ask the owner to settle on a "last package": after that, record without fixing, with exceptions only for crashes, freezes, clearly wrong data, and failing to install. [Phase 3 Section 3]
 
 ### 2.11 Decisions only appended and numbered, with only the number written elsewhere
 
-When the content of a decision is copied into several places, one is always missed when it changes. Decisions are only appended, with numbers; rules, the to-do list and handoffs point there by number, without copying the content; changing an old one means a new entry, saying "which places were also changed". For the cost of append-only, see 3.8. [`dev-docs/DECISIONS.md` Sections 1 and 2]
+When the content of a decision is copied into several places, one is always missed when it changes. Decisions are only appended, with numbers; rules, the to-do list, and handoffs point there by number, without copying the content; changing an old one means a new entry, saying "which places were also changed". For the cost of append-only, see 3.8. [`dev-docs/DECISIONS.md` Sections 1 and 2]
 
 ### 2.12 Count with scripts, not by memory
 
@@ -115,7 +115,7 @@ Adding a check or a rule every time something goes wrong, and never removing any
 
 ### 3.7 Things came in and never went out
 
-Installers, logs, screenshots and the like gain one more copy each time; cleared only by checkups, they soon pile up again. Set "how much to keep", and let the step that produces them clear them itself, without waiting for checkups. [`dev-docs/MAINTENANCE.md` Section 10]
+Installers, logs, screenshots, and the like gain one more copy each time; cleared only by checkups, they soon pile up again. Set "how much to keep", and let the step that produces them clear them itself, without waiting for checkups. [`dev-docs/MAINTENANCE.md` Section 10]
 
 ### 3.8 The append-only log grew too fast
 
@@ -127,7 +127,7 @@ Some names are written into the project on the first day (for example the softwa
 
 ### 3.10 Treating the official version as "the development version with a new version number"
 
-Shipping the development version with a new version number as the official one sends out the development tools, internal numbers, the development repository's name and the changelog entries that belong only to development versions with it; checking only "matches what was tested" and "no personal information" finds none of these, nor links that lead to the wrong place. From the first day, keep a list of "what to take out of the official version" (Section 4 item 4); check everything pushed, including the commit messages and every link. [`dev-docs/MAINTENANCE.md` Section 9; Phase 3 Sections 2 and 4]
+Shipping the development version with a new version number as the official one sends out the development tools, internal numbers, the development repository's name, and the changelog entries that belong only to development versions with it; checking only "matches what was tested" and "no personal information" finds none of these, nor links that lead to the wrong place. From the first day, keep a list of "what to take out of the official version" (Section 4 item 4); check everything pushed, including the commit messages and every link. [`dev-docs/MAINTENANCE.md` Section 9; Phase 3 Sections 2 and 4]
 
 ### 3.11 Tests and examples used real data that shouldn't be public
 
@@ -194,11 +194,11 @@ When only some things are counted, the ones not counted keep piling up (for exam
 
 7. One entry rule file; rule files other tools recognize hold only one line pointing to it; the tool's memory holds only pointers. (2.1) [Kit: `AGENTS.md` Sections 3 and 8; `HANDOFF` Section 4]
 8. Status in two files: the must-read "where things stand" (only the present, each entry with a limit) and the to-do list, read only when needed; one total limit for the two must-read files. (3.4) [Kit: `dev-docs/STATUS.md`; `dev-docs/MAINTENANCE.md` Section 4]
-9. The decision log: append only, numbered; record only what the owner agreed to, one entry per matter; write what was decided, why, who decided and which places were also changed, with a set length; plans and one-time permissions aren't recorded; decide first how big a volume gets. (3.8, 3.18) [Kit: `dev-docs/DECISIONS.md` Sections 1 and 2]
+9. The decision log: append only, numbered; record only what the owner agreed to, one entry per matter; write what was decided, why, who decided, and which places were also changed, with a set length; plans and one-time permissions aren't recorded; decide first how big a volume gets. (3.8, 3.18) [Kit: `dev-docs/DECISIONS.md` Sections 1 and 2]
 10. Two small read-only scripts, one counting sizes and numbers and one checking the rule files, hooked into the step that runs every time. (3.5) [Kit: `dev-docs/MAINTENANCE.md` Section 5]
-11. The source folder holds only files that will be released; plans, audits, handoffs and drafts go outside it. [Kit: `AGENTS.md` 6.2]
+11. The source folder holds only files that will be released; plans, audits, handoffs, and drafts go outside it. [Kit: `AGENTS.md` 6.2]
 12. Rule tests from the first day: words of personal information, internal numbers, tool names, the only languages allowed. Added late, everything already written has to be gone back over and changed. [Kit: `dev-docs/PRIVACY.md` Section 3; `dev-docs/DESIGN_RULES.md` 1.10]
-13. Three small tables: how much each place where things pile up keeps; dated items, each with a calendar reminder for the owner; in how many places each important thing exists. (3.7) [Kit: `dev-docs/MAINTENANCE.md` Sections 6, 8 and 10]
+13. Three small tables: how much each place where things pile up keeps; dated items, each with a calendar reminder for the owner; in how many places each important thing exists. (3.7) [Kit: `dev-docs/MAINTENANCE.md` Sections 6, 8, and 10]
 14. A folder of lesson records, written on the spot. [Kit: `dev-docs/WORKFLOW.md` Section 12]
 
 **Practices settled on day one**
@@ -227,7 +227,7 @@ When only some things are counted, the ones not counted keep piling up (for exam
 
 - Split by which files are changed (2.14); keep the number of tasks working at once small, since more of them wait on and overwrite each other.
 - Hand off when it gets long, showing the handoff file to the owner first.
-- Read-only assessments, checkups and checks, and things to be done on another computer, each get a task of their own.
+- Read-only assessments, checkups, and checks, and things to be done on another computer, each get a task of their own.
 - Passing messages on: before recording a relayed "the owner said" as a rule, go back to the original words; what needs the owner to act is said in the task the owner is using, since when it is said in another task, the owner often doesn't see it.
 
 [`dev-docs/TASKS.md` Sections 4 and 5; `dev-docs/MAINTENANCE.md` Section 4; `AGENTS.md` 6.1]
@@ -236,7 +236,7 @@ When only some things are counted, the ones not counted keep piling up (for exam
 
 - Before measuring, write down the passing number and how it is judged, and don't change it after measuring (2.9).
 - Each check has three results: passed, failed, skipped (with the reason); what wasn't tried is listed separately, not written as "should be fine".
-- Without really running it, don't say "passed"; what a tool clicks isn't the same as what a person clicks, so dragging, gestures and places that need a password are left to people.
+- Without really running it, don't say "passed"; what a tool clicks isn't the same as what a person clicks, so dragging, gestures, and places that need a password are left to people.
 - What the owner has to see with their own eyes is listed only a few at a time, saying clearly where to look and what to look at.
 
 [`dev-docs/WORKFLOW.md` Sections 3 and 5; Phase 3 Sections 2 and 5]
@@ -255,7 +255,7 @@ Replies follow the level and habits written in the owner profile: the conclusion
 
 ### 5.6 Context
 
-- When a task goes on long, the conversation gets compacted, leaving only a summary, and numbers, times and exact words are easily misremembered. So after compaction, first tell the owner, then check against the files.
+- When a task goes on long, the conversation gets compacted, leaving only a summary, and numbers, times, and exact words are easily misremembered. So after compaction, first tell the owner, then check against the files.
 - Rereading the rules and files after compaction takes a lot of context. So don't hand off halfway through one thing; if most of the context is already used before starting the next, suggest a handoff, and the owner decides.
 - Rules the owner sets for one task are easily lost at handoffs and compactions, so they are written into the keep-list and carried across handoffs.
 
@@ -263,7 +263,7 @@ Replies follow the level and habits written in the owner profile: the conclusion
 
 ## 6. Why it is this way
 
-Sorted by the template's files and sections. Where only a number is written, the reason is in that item of Section 2, 3 or 5.
+Sorted by the template's files and sections. Where only a number is written, the reason is in that item of Section 2, 3, or 5.
 
 | Which section of the template | Why |
 |---|---|
@@ -293,7 +293,7 @@ Sorted by the template's files and sections. Where only a number is written, the
 | `dev-docs/CHECKUP.md` | Rules and things only ever added (3.5, 3.6, 3.7); before clearing, check who still points to it (2.13) |
 | `dev-docs/MAINTENANCE.md` Section 2 | 3.2 |
 | `dev-docs/MAINTENANCE.md` Sections 4 and 5 | Numbers taken from sentences get taken wrong (3.17); everything that grows needs counting (3.21); relying on memory misses things (3.5) |
-| `dev-docs/MAINTENANCE.md` Sections 6, 8 and 10 | 3.7; dated items pass if nobody is reminded. For example: in December 2018, an expired certificate in a telecom equipment company's software left phones in several countries without mobile internet for a while |
+| `dev-docs/MAINTENANCE.md` Sections 6, 8, and 10 | 3.7; dated items pass if nobody is reminded. For example: in December 2018, an expired certificate in a telecom equipment company's software left phones in several countries without mobile internet for a while |
 | `dev-docs/MAINTENANCE.md` Section 9 | 3.10 |
 | `dev-docs/MAINTENANCE.md` Section 12, Phase 5 | 2.16 |
 | `dev-docs/PRIVACY.md` Sections 1 and 3 | Checking only user names and paths often misses things like the full name registered on the account; reports don't copy the words found (3.16); what can be checked automatically is written as tests (2.5) |

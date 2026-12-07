@@ -21,8 +21,8 @@ Sorted in this order: people and tools; the parts of the kit; files in the proje
 | context | What the agent can keep in mind within one conversation. It has a limit; the longer it gets, the more easily the earlier parts are forgotten, and the more quota it uses. |
 | compaction | When a conversation gets too long, the tool shortens the earlier parts; details may be lost. |
 | quota | How much of the tool you can use. Opening more tasks, having another agent review, and deep research all use more. |
-| programming level | Whether the owner can write code, and how much. The agent asks the owner, writes it in the owner's words and updates it later; how detailed replies are follows it. |
-| kit | This whole set of things: the kit handoff file, the template, the phase guides, the owner's five files, the lessons, the generator prompt and the changelog. |
+| programming level | Whether the owner can write code, and how much. The agent asks the owner, writes it in the owner's words, and updates it later; how detailed replies are follows it. |
+| kit | This whole set of things: the kit handoff file, the template, the phase guides, the owner's five files, the lessons, the generator prompt, and the changelog. |
 | package for existing projects, package for new projects | The two packages the kit is split into, with the same template; the package for existing projects also has Phase 2. |
 | kit handoff file (`HANDOFF`) | The file to read first on getting the kit: what is in the package, how to use the template, how to start. |
 | template | The set of files in the kit that projects build their files from. |
@@ -48,7 +48,7 @@ Sorted in this order: people and tools; the parts of the kit; files in the proje
 | volumes | When an append-only file gets too long, the old entries move unchanged into the earlier volume, with their numbers unchanged. |
 | dev log | `notes/DEV_LOG.md`: one line for each thing done. |
 | to-do list, route | The to-do list is `dev-docs/TODO.md`, the things still to do. The route is what the first version does and nothing more, and what may be added step by step later. |
-| project profile | What kind of project this is: who uses it, how it goes out, the privacy baseline and so on. |
+| project profile | What kind of project this is: who uses it, how it goes out, the privacy baseline, and so on. |
 | delegation table | Which things the agent asks about before doing, does and then tells, or doesn't need to mention. |
 | keep-list | The things a task must keep in mind all along, written as a file; after compaction, the task re-reads by it. |
 | conversation archive | A file written before a task ends: what was done, what was decided, what is still unfinished. |
@@ -64,14 +64,14 @@ Sorted in this order: people and tools; the parts of the kit; files in the proje
 | looking for the old wording | Before changing a practice, searching out every place that mentions it, and changing them all in the same round. |
 | limit | How long a file or an entry may be at most. When it is over, ask the owner on the spot: check now, ask again later, or leave it for now. |
 | today's numbers, tool-dependent | Numbers set by today's tools and quota, listed in the table in `MAINTENANCE.md` Section 4 with "yes" in the "Tool-dependent" column; look at them again when the tool or the quota changes. With the minimal set there is no such table, and they are marked [today's number] in place. |
-| hard-coding | Lists, branches, defaults and limits that should come from data but are written straight into code or documents. |
+| hard-coding | Lists, branches, defaults, and limits that should come from data but are written straight into code or documents. |
 | rule test that only allows going down | Existing problems are listed, and their count may only go down; add one more and the test fails. |
 | the two questions | Asked before adding a rule or a check: can this mistake be blocked by how the work is done? Is the cost high when it goes wrong? |
 | key | The string of characters used to log in to outside services; keep it hidden like a password. |
-| privacy baseline | Which information others must not see, and whether screen names, emails and the like may appear. Asked of the owner at kickoff. |
+| privacy baseline | Which information others must not see, and whether screen names, emails, and the like may appear. Asked of the owner at kickoff. |
 | privacy scan, clean | Before handing something out, checking the files for personal information. Only when every category has 0 hits is it called "clean". |
 | hard-to-change choice, the five things to explain | A choice that can't be changed once made, or that carries the owner's information out. Before deciding, explain five things to the owner (`dev-docs/PRIVACY.md` Section 2). |
-| hard-to-change names and accounts | Names, identifiers and accounts that can't be changed once set, or that make every user start over when changed, recorded in a table. |
+| hard-to-change names and accounts | Names, identifiers, and accounts that can't be changed once set, or that make every user start over when changed, recorded in a table. |
 | a real look before handing things out | Before handing something to anyone else, open it and look: signatures, release pages, commit authorship; the scan can't catch these. |
 | migration | After the storage format changes, converting the old data to the new format without losing anything. |
 | real test, recorded answers | A real test asks the outside service once for real with a real key; recorded answers are what it answered, saved for use in tests. |
@@ -103,13 +103,13 @@ Sorted in this order: people and tools; the parts of the kit; files in the proje
 | clear, merge, archive, keep | The four destinations for each item in the checkup list: delete it; combine several into one; move it into the archive; leave it this round. |
 | checks that keep things safe | Backups, privacy scans, not deleting files, users' data unchanged, keys: these aren't removed just because they have never caught a problem. |
 | dated items, calendar file | Things to do on a given day, recorded in a table, plus a file the owner can import into a calendar; the agent doesn't wake up by itself on that day. |
-| things that expire | Outside data, certificates, domains, services that need renewing and the like, each with an expiry date. |
+| things that expire | Outside data, certificates, domains, services that need renewing, and the like, each with an expiry date. |
 | backup table | In how many places each important thing exists, and whether any exists in only one copy. |
 | working repository, public repository, official version | A repository holds the project's files and the record of every change. The working repository is for commits and testing; the public repository holds only the official versions that were released. |
 | places where things pile up | Places that keep growing and need clearing regularly; each of the owner's computers and each task's conversation also counts as one. |
 | recalibration records, baseline | The row recorded at the end of each recalibration; the next recalibration compares from this row. |
 | check entry point | An entry point that can be checked without opening the interface: give it input and see whether what it works out is right. |
-| count, don't read | Looking only at file names, sizes, dates and numbers, without opening the content. |
+| count, don't read | Looking only at file names, sizes, dates, and numbers, without opening the content. |
 | kickoff (Phase 0) | The 9 steps taken before writing code: settling what is hard to change later and what is needed on day one, creating the files, doing the load check, and stopping to wait for the owner to confirm. |
 | tier | Several ways of doing something, from light to heavy. The tiers in different places are separate: how much a project creates, verification, final verification, recalibration. |
 | three tiers: nothing, the minimal set, the full set | How much to create, by project: a one-off small script creates nothing; a small tool for your own use gets the minimal set (the two must-read files; `owner/` is copied as usual); a project that will go to others creates the full set. |
@@ -121,41 +121,42 @@ Sorted in this order: people and tools; the parts of the kit; files in the proje
 | problem list, P1, P2, P3 | One row per problem in the audit report, with evidence. P1 must be fixed before anything goes out; P2 is worth fixing; P3 can be fixed or left. |
 | candidate rules (R1, R2…) | Rules proposed in the audit but not yet decided. They first go through the two questions; only those the owner accepts are written into rule files. |
 | Phase 1 decisions, decisions this round | The owner's answers to the audit report and the recalibration report, recorded as they are at the end of the report; what follows goes by them. |
-| consolidation (Phase 2), 2A to 2D | Bringing the rules scattered across conversations, the tool's memory and old documents into the template's set of files, then fixing the problems chosen in the audit; four steps, 2A to 2D. |
+| consolidation (Phase 2), 2A to 2D | Bringing the rules scattered across conversations, the tool's memory, and old documents into the template's set of files, then fixing the problems chosen in the audit; four steps, 2A to 2D. |
 | old-to-new table | `notes/OLD_TO_NEW.md`: a table made when reworking an existing project: where each old file's content goes, and what happens to the old file. |
 | final verification (Phase 3), light, medium, full | Checking each version before it is released. How thorough depends on who it is for: only the owner, light; a few people you know, medium; a public release, full. |
 | version freeze | Once final verification has started, only problems found by the checks that the owner says to fix are fixed; no new features. |
-| check results | Results written down one row per item: passed, failed or skipped, with evidence. |
-| the list the owner checks by hand | Checks that need human eyes or ears, or the owner's accounts, keys or real data, combined into one list for the owner to follow. |
+| check results | Results written down one row per item: passed, failed, or skipped, with evidence. |
+| the list the owner checks by hand | Checks that need human eyes or ears, or the owner's accounts, keys, or real data, combined into one list for the owner to follow. |
 | the small set done every time, how to run it next time | After the first full check, the few things to check for every later version, written as one page, `dev-docs/RELEASE.md`. |
 | platform-specific table | Checks only this kind of platform has, for example signing and store requirements; the agent adds them from the project profile, and the owner confirms. |
 | changelog (the project's) | A file in the repository with an entry added at the top for each release: version number, date, main changes. |
 | release notes | A few sentences for users with each version: what was added, what was fixed, how to install; released only once the owner confirms. |
 | known problems for users | The few problems fixed only after release that users really will hit, one sentence each plus "what to do"; crossed off one by one as they are fixed. |
-| the last package | The package to be released, settled with the owner before release. After it, things are recorded without fixing, except crashes, data loss, privacy problems and failing to install. |
+| the last package | The package to be released, settled with the owner before release. After it, things are recorded without fixing, except crashes, data loss, privacy problems, and failing to install. |
 | a machine that has never had it, can go back | A machine that has never had it: a computer that has never had this program installed; install it once following the instructions, and open it once. Can go back: if the new version has problems, users can install the previous one again; really try it once before releasing. |
-| must fix before release, can ship with it | Problems are split into two groups: crashes, data loss, privacy or keys exposed and the like must be fixed before release; the others go onto the to-do list and ship with it. |
+| must fix before release, can ship with it | Problems are split into two groups: crashes, data loss, privacy or keys exposed, and the like must be fixed before release; the others go onto the to-do list and ship with it. |
 | recheck | After fixing, rechecking only the categories that were changed, and updating the check results. |
 | cleaning commit history | Removing personal information or keys that were committed from the repository's history; it can't be taken back, so it is a separate task, done only after the owner confirms. |
 | arrangements after release | The four things settled after the first release: where feedback comes from, how urgent fixes go, who writes the release notes, which dates to record. |
 | wrap-up (Phase 4), maintenance documents | Moving to maintenance once the first version is out: writing the documents that let whoever takes over carry on just by reading them, gathering lessons to bring back to the kit, and clearing away what the process left behind. |
 | bringing back to the kit, list to bring back to the kit | Writing general new lessons back into the kit and making its next version. If the kit's original can't be reached, what the owner decided is written as a list and handed to whoever changes the kit. |
 | carry-over list | A list the owner asks the current project's agent to write when a new project is about to start: the owner profile, the lines the owner added or changed in the standing instructions, where useful things are. It is used once, as material at the new project's kickoff; it is neither a handoff file nor a rule (`owner/CARRY_OVER.md`). |
-| recalibration (Phase 5), light tier, full tier | After the project has become messy or been left for a long time, going through it all against the guide. The light tier changes only documents and process; the full tier does the audit, the corrections and the fixes. |
+| recalibration (Phase 5), light tier, full tier | After the project has become messy or been left for a long time, going through it all against the guide. The light tier changes only documents and process; the full tier does the audit, the corrections, and the fixes. |
 | new features paused | No new features during the recalibration; new requests go onto the to-do list, to be done after the recalibration. |
 | inventory | The first step of a recalibration: only count and list, compare with the last baseline, then ask the owner for the three messiest things right now. |
 | drift audit, drift list, S1 to S3 | Checking read-only where things have drifted from the rules since the baseline, one row each in the drift list (`DRIFT-1`, `DRIFT-2`). Severity: S1 must be fixed now; S2 is worth fixing this round; S3 goes onto the to-do list. |
 | R+1, R~1, R-1 | The rule changes proposed in a recalibration: R+ is new, R~ is changed, R- is deleted; changed only after the owner answers. |
-| preventing recurrence | After a recurring problem is fixed, checking that the matching rules, tests or automatic checks are really in place, so it doesn't happen again. |
-| user interface, layout check, accessibility | A project with a user interface has windows and buttons for people to click. The layout check looks at whether the layout breaks at various window sizes, text sizes and languages; accessibility means that people who can't tell colors apart or can't see the screen can use it too. |
+| text audit, comparison experiment | An extra step a recalibration can add: going through all the text the agent reads; doing the same tasks several times each with more rule text and with less, to see whether the work differs. The owner is asked first each time. |
+| preventing recurrence | After a recurring problem is fixed, checking that the matching rules, tests, or automatic checks are really in place, so it doesn't happen again. |
+| user interface, layout check, accessibility | A project with a user interface has windows and buttons for people to click. The layout check looks at whether the layout breaks at various window sizes, text sizes, and languages; accessibility means that people who can't tell colors apart or can't see the screen can use it too. |
 | source code, build | Source code is the files the program is written in; building turns source code into a program that runs. |
 | packaging, installer | Packaging is turning the program into an installer that others can install. |
-| dependencies | Libraries, packages and tools written by others that the project uses. |
+| dependencies | Libraries, packages, and tools written by others that the project uses. |
 | license | How others may use a project's things, written in its `LICENSE` file. Check the license before using someone else's things. |
 | log | The record a program writes as it runs, used to find the cause when something goes wrong. |
 | screen reader | A feature that reads out the text on the screen; people who can't see the screen use the computer with it. |
 | zip file | A set of files packed into one file for easy passing around; the kit's two packages are two zip files. |
-| md, Word | md is a plain-text file that marks headings, lists and tables with a few symbols; the kit's originals are all md. Word is a laid-out document; the files meant for people are converted from md. |
+| md, Word | md is a plain-text file that marks headings, lists, and tables with a few symbols; the kit's originals are all md. Word is a laid-out document; the files meant for people are converted from md. |
 | checksum | A string worked out from a file's content; if the content differs by one character, it changes; used to see whether two copies are exactly the same. |
 | encoding | The rules used when text is saved as a file; the same character saved in another encoding looks different on disk. |
 | contrast | How different the colors of text and background are; with too little, it is hard to read. |

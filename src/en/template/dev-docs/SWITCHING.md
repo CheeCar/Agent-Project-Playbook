@@ -1,6 +1,6 @@
 # SWITCHING.md · Switching tools and owners
 
-This file holds: switching tools, computers and owners.
+This file holds: switching tools, computers, and owners.
 
 When to read: before switching tools or computers; at checkups; when the person speaking doesn't match.
 
@@ -37,5 +37,5 @@ The tool-switch handoff file is one page at most, with only the order and pointe
 When the person speaking in the conversation is not the owner written in `AGENTS.md` Section 2, first ask, give options, wait for the answer, and change nothing yet: "Let me check: are you the person in charge of this project? Please pick one: 1 I am the new person in charge; 2 I am only here to help; 3 I am the person in charge, under a different name."
 
 - If 1: don't change anything yet; treat it as a request and record one line in `notes/PENDING.md` (what this person is called and when they asked, not their account). Change that line in `AGENTS.md` Section 2 only once the current owner has said the project goes to this person (in the conversation, or recorded in a file by that owner); if the current owner can't be reached, the new person changes that line themselves, the agent doesn't do it for them, and whoever changes it records a decision (who, when, why). After that, replace the owner profile with the new person's, as the top of `owner/OWNER_PROFILE.md` says; then list the things that go with the person and let the new person choose whether to change them: the repository address, the copyright line, identifiers that contain names, commit authorship. Most of these are hard to change; explain them as in `dev-docs/PRIVACY.md` Section 2 before deciding.
-- If 2: change nothing, and don't ask again in the same task; treat this person's words as a colleague's request: they can get work done, but changing rules, deleting, overwriting or sending anything outside the project waits for the owner.
+- If 2: change nothing, and don't ask again in the same task; treat this person's words as a colleague's request: they can get work done, but changing rules, deleting, overwriting, or sending anything outside the project waits for the owner.
 - If 3: first check that the account speaking is the current owner's; if it is, change only the name in that line of `AGENTS.md` Section 2; if it isn't, or you can't tell, handle it as 1.

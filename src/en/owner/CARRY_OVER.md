@@ -1,6 +1,6 @@
 # CARRY_OVER.md · Carry-over list
 
-This file holds: how to write, use and lay out the list for carrying things from a project that used this kit over to a new project.
+This file holds: how to write, use, and lay out the list for carrying things from a project that used this kit over to a new project.
 
 When to read: when the owner is about to start a new project; at a new project's kickoff, when the owner has brought such a list.
 
@@ -11,7 +11,7 @@ For the owner: when you are about to start a new project, send this file to the 
 1. **Where to write it**: write a new file, to be used once. Put it where the owner says, not in any project's folder or repository; before uploading it to the cloud, ask the owner (`AGENTS.md` 6.1).
 2. **Copied in**: the filled-in owner profile; the lines the owner added or changed in the standing instructions; if the new project still uses the same tool, also the tool capability table and the notes that concern only the tool, with the day they were checked.
 3. **Only where things are**: this project's folder; its lessons summary and, in it, "what to do on day one of the next project"; the practice record; where the kit is kept. Paths carry no user name; what can't be written that way is left for the owner to fill in.
-4. **Left out**: keys, accounts and passwords (only where they are kept); this project's own rules and data; the owner's exact words (only pointers to them); anything the privacy baseline doesn't allow to be taken out.
+4. **Left out**: keys, accounts, and passwords (only where they are kept); this project's own rules and data; the owner's exact words (only pointers to them); anything the privacy baseline doesn't allow to be taken out.
 5. **Marking**: mark each entry as one of three kinds: checked against the files or the conversation record, not checked, or the agent's own judgment.
 6. **Showing the owner**: when it is written, look through it against the privacy baseline, then show it to the owner; it counts as written only once the owner confirms.
 

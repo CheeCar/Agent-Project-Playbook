@@ -2,7 +2,7 @@
 
 > **Send to**: the agent doing the wrap-up. If the work is split into several tasks, send it to the main task.
 >
-> **When to use**: when the first version is done, released or in use by the owner, and the project moves to maintenance. If Phase 3 was done, it ends by saying "ready for Phase 4".
+> **When to use**: when the first version is done, released, or in use by the owner, and the project moves to maintenance. If Phase 3 was done, it ends by saying "ready for Phase 4".
 >
 > **Goal**:
 >
@@ -18,21 +18,21 @@
 
 1. The shared rules are in `dev-docs/WORKFLOW.md` Sections 3 and 5; only what is particular to this guide is written here.
 2. Four parts, in this order: the maintenance documents (Section 1) and the lessons summary (Section 2) write different files, and can be done by two tasks at the same time; bringing things back to the kit (Section 3) waits until the lessons summary is confirmed; clean-up (Section 4) comes last.
-3. Before deleting files, forgetting the tool's memory or marking tasks as done, first list them for the owner to confirm; normally move things into the archive instead of deleting them directly (`dev-docs/CHECKUP.md` Section 5).
-4. **Before starting**, the main task first lists for the owner: each file this phase will write or change, where it is and who writes it (the documentation for users is in the repository, and is written by the task that can change it, `dev-docs/WORKFLOW.md` Section 1); and whether to split into tasks. Once the owner has decided, wait for "start".
+3. Before deleting files, forgetting the tool's memory, or marking tasks as done, first list them for the owner to confirm; normally move things into the archive instead of deleting them directly (`dev-docs/CHECKUP.md` Section 5).
+4. **Before starting**, the main task first lists for the owner: each file this phase will write or change, where it is, and who writes it (the documentation for users is in the repository, and is written by the task that can change it, `dev-docs/WORKFLOW.md` Section 1); and whether to split into tasks. Once the owner has decided, wait for "start".
 
 ## 1. Maintenance documents
 
 One task does it, changing only documents. The aim: someone who has never been here, person or agent, can carry on just by reading the files.
 
-1. **Documentation** (for example the repository's README and the few pages it points to), written for someone coming for the first time: what it is, who it is for, the main features; what system and tools it needs; from scratch, how to get the code, install the dependencies, apply for keys and put them in place (only how to get them, never real keys), build, run and test; roughly what the folders look like (details in `dev-docs/ARCHITECTURE.md`); common questions. Follow it once to make sure it works, and fill in what is missing.
+1. **Documentation** (for example the repository's README and the few pages it points to), written for someone coming for the first time: what it is, who it is for, the main features; what system and tools it needs; from scratch, how to get the code, install the dependencies, apply for keys and put them in place (only how to get them, never real keys), build, run, and test; roughly what the folders look like (details in `dev-docs/ARCHITECTURE.md`); common questions. Follow it once to make sure it works, and fill in what is missing.
 2. **Structure description** (`dev-docs/ARCHITECTURE.md`): check it against the current code, and change what is out of date.
 3. **Changelog**: for a public release, every version has an entry (Phase 3 Section 3); fill in any that are missing. If it isn't public, ask the owner whether one is wanted.
 4. **To-do list and STATUS**: the to-do list has the known problems (including those shipped with in Phase 3), ideas for later, and debts owed; STATUS has nothing in progress, and one sentence "where to pick up from".
 5. **The maintenance tables** (`dev-docs/MAINTENANCE.md`): fill each one in as things are now; for anything still marked "provisional", ask the owner row by row whether to settle it.
 6. **How to run it next time** (`dev-docs/RELEASE.md`, Phase 3 Sections 1 and 6): both the small set done every time and the arrangements after release are written down.
 7. **Release records**: in `notes/releases/`, each version keeps only the check conclusion and the release notes, with the process merged into the conclusion. Keep the "Checks that caught problems this time" line in the conclusion: it is used next time for picking checks, and for trimming lists at checkups.
-8. **The first row of the recalibration records** (`dev-docs/MAINTENANCE.md` Section 12): date, version, commit, size of the two must-read files; the "Main drift", "Rule changes" and "Packages built" columns say "baseline". This row is the baseline for the first recalibration (Phase 5).
+8. **The first row of the recalibration records** (`dev-docs/MAINTENANCE.md` Section 12): date, version, commit, size of the two must-read files; the "Main drift", "Rule changes", and "Packages built" columns say "baseline". This row is the baseline for the first recalibration (Phase 5).
 9. **Standing instructions**: remove what applied only to the development stage, and keep what day-to-day work needs; show the owner old and new side by side. Who changes them and how to swap them: the beginning of `STANDING_INSTRUCTIONS.md`.
 10. **Notes**: list what is out of date in `notes/` the way checkups do (`dev-docs/CHECKUP.md` Section 5), merged into the list of Section 4 to be decided together; the index in `notes/README.md` matches what is actually there.
 11. **Owner profile**: update the one in the project (`owner/OWNER_PROFILE.md`) to match how this project went; at the next project's kickoff, the owner takes it along, or brings a carry-over list as in `owner/CARRY_OVER.md`.
@@ -45,8 +45,8 @@ One task does it, only creating new files.
 
 - Gather from `notes/lessons/` (`dev-docs/WORKFLOW.md` Section 12) into this project's lessons: `notes/lessons/SUMMARY.md`. Five parts; the kit's lessons (`LESSONS.md`) has the same five parts, so when bringing them back, part matches part:
   1. What this project is, how long it took, which phases it went through (one paragraph).
-  2. Practices that worked: which rules, processes and wordings cut down rework, with examples.
-  3. Costly practices and things that went wrong: which ones brought rework, rollbacks or repeated packaging, and why. The evidence comes from the audit reports (`notes/audits/`), the dev log and the release records.
+  2. Practices that worked: which rules, processes, and wordings cut down rework, with examples.
+  3. Costly practices and things that went wrong: which ones brought rework, rollbacks, or repeated packaging, and why. The evidence comes from the audit reports (`notes/audits/`), the dev log and the release records.
   4. What to do on day one of the next project: a list.
   5. Working with agents: what kind of request is clear; when to open a new task or hand off; how to say "what counts as finished"; when to stop and check first.
 - Mark each item as applying to every kind of project, or only to this one; give evidence (file, decision number, which line of the dev log); say so where it is a guess.

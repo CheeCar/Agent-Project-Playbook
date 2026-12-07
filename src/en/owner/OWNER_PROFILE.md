@@ -2,7 +2,7 @@
 
 This file holds: the owner's own habits and requirements. It goes with the owner, not with the project; no identity information.
 
-When to read: when starting a new project or switching tools; when filling in the project profile, asking about the privacy baseline or writing the standing instructions, use it as the suggestion, and the owner only says whether to change it.
+When to read: when starting a new project or switching tools; when filling in the project profile, asking about the privacy baseline, or writing the standing instructions, use it as the suggestion, and the owner only says whether to change it.
 
 > Fill-in note: in the kit, this file is a blank template that describes no particular owner. Whether there is a filled-in one from an earlier project is asked at kickoff step 1 (`HANDOFF` 6.1). If there is: fill in the "Now" column from it, keep the rows only it has, ask about the rows that are here but not in it, and write "Used where" as in this file. If there isn't: fill it in at kickoff step 2 by asking about the items below.
 

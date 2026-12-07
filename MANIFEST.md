@@ -2,7 +2,7 @@
 
 This file holds: the list the export script builds the two packages from.
 
-When to read: when a kit file is added, removed or renamed; before exporting.
+When to read: when a kit file is added, removed, or renamed; before exporting.
 
 Name: `agent-project-playbook`. The two zip files are `<name>-existing-v<version>.zip` and `<name>-new-v<version>.zip`; the version and its date are the top entry of `kit/CHANGELOG.md`.
 

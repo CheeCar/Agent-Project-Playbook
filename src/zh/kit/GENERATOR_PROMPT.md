@@ -131,7 +131,7 @@
 |---|---|---|
 | 1 | 三档各建什么 | `MAINTENANCE.md` 第 1 节；`existing/HANDOFF.md` 第 2 节 |
 | 2 | 文件各放什么 | `AGENTS.md` 第 3、6、8 节；`notes/README.md` 第 1 节；`existing/HANDOFF.md` 第 4、6 节 |
-| 3 | 写文件的规矩 | `AGENTS.md` 第 3、4 节；`CHECKUP.md` 第 3 节；`DECISIONS.md` 第 1、2 节；`MAINTENANCE.md` 第 4、5 节；`STATUS.md` 开头；`TODO.md` 第 2 节；`WORKFLOW.md` 第 12 节；`notes/DEV_LOG.md` 开头 |
+| 3 | 写文件的规矩 | `AGENTS.md` 第 3、4 节；`ARCHITECTURE.md` 第 1 节；`CHECKUP.md` 第 3 节；`DECISIONS.md` 第 1、2 节；`MAINTENANCE.md` 第 4、5 节；`STATUS.md` 开头；`TODO.md` 第 2 节；`WORKFLOW.md` 第 12 节；`notes/DEV_LOG.md` 开头 |
 | 4 | 一直开着的五条 | `AGENTS.md` 第 6 节；`PRIVACY.md` 第 1 节；`existing/HANDOFF.md` 第 4 节 |
 | 5 | 项目档案和开关表 | `MAINTENANCE.md` 第 1 节；`PRIVACY.md` 第 1 节；`WORKFLOW.md` 第 10 节；`existing/HANDOFF.md` 第 6 节 |
 | 6 | 工具能力表 | `AGENTS.md` 第 7 节；`MAINTENANCE.md` 第 2 节；`existing/HANDOFF.md` 第 6 节 |
