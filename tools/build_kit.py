@@ -1,240 +1,88 @@
-#!/usr/bin/env python3
-# Build the two packages of the kit: copy the md files the manifest lists, make the Word files, add LICENSE,
-# zip each package, then open the zip files again and check them, and scan everything for personal information.
-# It only reads the sources. Everything is made in a temporary folder first and moved into the output folder only
-# when every check passed, so a failed run leaves nothing there; the temporary folder is removed even when the run
-# stops on an error. The output folder must not exist yet.
+if not __import__("pathlib").Path(__file__).read_bytes().rstrip().endswith(b"sys.exit(main(_cli=True))"): (print("stopped: incomplete script; copy the whole tools folder again; nothing written", file=__import__("sys").stderr), __import__("sys").exit(2))   # a copy cut off partway would run part of the file and could end with 0: it is refused before anything else; one bracketed expression, and the file is read with pathlib, which closes it
+# Build the two packages of the kit: run the two self-checks (self_check.py and check_en.py, with the same word list and
+# personal items; when one of them has something to fix or to judge, nothing is built), copy the md files the manifest lists, make the Word files, add LICENSE,
+# zip each package, then open the zip files again and check them, and scan everything for personal information, the
+# manifest too (every line of it; what is found there is told with the name MANIFEST.md, and nothing is written).
+# It only reads the sources. Everything is made in a private folder first (.kit-building- and a few letters, in the
+# nearest folder on the way to the output folder that is there, so on the same disk) and put in place, with one rename,
+# only when every check passed, so a failed run leaves nothing there; the private folder is removed even when the run
+# stops on an error, on Ctrl-C, or on a TERM or HUP signal (a KILL signal leaves it). A TERM or HUP (its terminal
+# closed) ends the run with 2 until the output folder is being put in place; from then on the run finishes. So does
+# output that can no longer be shown (its terminal closed, or what read it stopped). Started with HUP ignored (nohup),
+# it goes on when its terminal closes. The output folder must not exist yet (a link to
+# nowhere counts as there); one that appears while the kit is being built is left as it is, and nothing is put in
+# place (exit 2); so it is when the way to it leads into the sources by then, or when the private folder was taken
+# away or replaced meanwhile. Folders above it that aren't there yet are made only at that last step, and taken away
+# again when it can't be put in place.
+# These count as a problem too, and nothing is written: two rows of the manifest that put a file in the same place of a
+# package (the second would replace the first unnoticed; places that differ only in the case of their letters are one
+# place on many computers); a place that is a file in one row and a folder in another; two folders that differ only in
+# the case of their letters; and a package that LICENSE is not put into.
+# The manifest's table is found by what it holds (see _kitcheck/manifest.py); another table in that file is left alone.
 # Usage (from the top of the repository, after export LC_ALL=C.UTF-8):
-#   python3 -B tools/build_kit.py <src> <MANIFEST.md> <LICENSE> <reference.docx> <out> [--words <file>]
+#   python3 -B tools/build_kit.py <src> <MANIFEST.md> <LICENSE> <reference.docx> <out> [--words <file>] [--no-personal-check]
+#     (the output folder must not be inside <src>; the sources must be plain UTF-8 files, no links)
 #     <src>    the folder with zh/ and en/ (src/ in the repository)
 #     <out>    a new folder for the two unpacked packages, word/ (each Word file once), and the two zip files
 #     --words  optional list of words that must not appear: one per line, "re:" for a regular expression;
-#              lines starting with "#" are skipped; lines starting with "提醒 " are reminders only, not scanned for
+#              lines starting with "#" are skipped; lines starting with "提醒 " are reminders: the self-checks
+#              list what they match, and the packages aren't searched for them. "--words -" reads the list from the standard input
+# Use ASCII | and = as personal-item separators. In word lists use LF, CRLF or CR, and at
+# most one initial BOM. Spaces around the re: colon, invisible separators and 提醒: stop the run.
+# Write re:\x20word for a leading space. Mixed-case or full-width re: variants check both
+# the pattern and the legacy literal. Use lowercase ASCII re: for a pattern alone.
+# A silent exit is not proof of completion. Verify the final totals or build result, too.
 # Personal items to scan for come from the environment variable SELF_CHECK_PERSONAL ("category=word|category=word").
-# They are never written into any file. Neither they nor the words of the word list are printed: the scan gives
-# only the category, or the line number in the word list, and counts. In everything else the run prints, error
-# messages and what pandoc says too, each word of the word list (reminders too) and each personal item of 3
-# characters or more becomes [private]. Both are read first: a line of the word list that is not a valid regular
-# expression stops the run before anything is built, naming the line.
+# Without them the run stops before anything is built; so it does when a part is written in a way that could never be
+# found: no "=", no category before it or no word after it (a variable left empty), a second "=" or a line break in
+# the word (parts joined with something other than "|"), a quote at the start or the end of the category or of the
+# word (quotes around the whole value, or around one part), or text that isn't UTF-8. Every word
+# given is scanned for, the short ones too. Only when the owner has said, for this one run, that they need not be
+# checked, add --no-personal-check: that run builds without that part of the scan and says so at the end; it holds
+# for that run only, and the next run asks the owner again.
+# They are never written into any file. Neither they nor the words of the word list are printed: the scan of the finished
+# packages gives only the category, or the line number in the word list, and counts. A path given on the command line, a
+# category, and what pandoc or the system says are printed with [private] in place of such a word. Two searches that are
+# written differently go through each text; what one of them finds is enough. Personal items are looked for over the whole
+# text, the word list on each line and over the whole text; a letter with a mark is found whether it is stored as one
+# character or as the letter and the mark (NFC or NFD), and plain words and personal items are looked for as UTF-16 and
+# Latin-1 too. What only looks suspicious was judged in the sources; here it fails the build when it is in a Word file and
+# not in the sources. The two lists are read first; one byte order mark at the start
+# of the word list is not part of its first line. A word list given an empty file name, or with a line that is not
+# a valid regular expression (a repeat count too large too), stops the run before anything is built, naming the
+# line and the kind of error, never the line itself.
+# Exit code: 0 built, every check passed; 1 problems found (by the self-checks too), nothing written to the output folder; 2 stopped before
+# building or checking everything, saying why: a folder or file that isn't there or can't be read (a folder among the
+# sources that can't be listed too), a source that isn't UTF-8 text, a link (<src>, zh/ or en/ being one too), a pipe,
+# or anything else that isn't a plain file among the sources, an output folder inside the sources (also under another
+# name: a link, a bind mount, capitals on a volume that ignores case), one that is there already or can't be made or
+# put in place (a "." or ".." below a folder that isn't there yet, a name too long for the disk, a path longer than the
+# system takes), a word list given an empty file name, without words, or with a line that isn't a valid regular expression, no personal items or one written wrong, a line of the manifest's table that
+# can't be read as a row or that names a place outside the package, a line written as a row that doesn't start with
+# "|", a made-up sample, text, or package that one of the two searches gets wrong (all are tried
+# before every run), the two reading what was given differently, a self-check that couldn't check everything, pandoc missing, or the build itself failing.
+# Line endings: a copy whose files have Windows line endings (CRLF) is read the same; the packages get LF.
 # Needs pandoc. Word files, every part inside them, and zip entries get the date of the version (SOURCE_DATE_EPOCH),
 # so the same content gives the same bytes when built again. The time in the Word properties is noon (UTC) of that
 # day, so most time zones show the same date. Each Word file is marked with its language: the English ones en-US;
 # in the Chinese ones the East Asian text is marked zh-CN and the rest stays en-US.
-import atexit, calendar, collections, hashlib, io, os, re, shutil, subprocess, sys, tempfile, traceback, zipfile
-
-HIDE = []   # patterns of the word list (reminders too) and of the personal items; read below
-def hide(s):   # in what is printed, every match of HIDE becomes [private]
-    s = str(s); cut = []
-    for rx in HIDE: cut += [m.span() for m in rx.finditer(s) if m.end() > m.start()]
-    out, pos = [], 0
-    for a, b in sorted(cut):
-        if b <= pos: continue
-        if a >= pos: out += [s[pos:a], "[private]"]
-        pos = b
-    return "".join(out) + s[pos:]
-_print = print
-def print(*a, **k): _print(*(hide(x) for x in a), **k)
-sys.excepthook = lambda t, v, tb: sys.stderr.write(hide("".join(traceback.format_exception(t, v, tb))))
-def die(msg): sys.exit(hide("stopped: " + msg))
-args = sys.argv[1:]; words_file = None
-if "--words" in args:
-    k = args.index("--words"); words_file = args[k + 1]; del args[k:k + 2]
-if len(args) != 5: die("usage: see the top of this file")
-SRC, MANIFEST, LICENSE, REF, OUT = args
-WORDS = []   # (label, pattern, plain word or None) for the privacy scan; read first, so that a bad line stops the run here
-if words_file:
-    for k, l in enumerate(io.open(words_file, encoding="utf-8").read().split("\n"), 1):
-        l = l.strip()
-        if not l or l.startswith("#"): continue
-        warn = l.startswith("提醒 "); w = l[3:] if warn else l
-        try: rx = re.compile(w[3:]) if w.startswith("re:") else re.compile(re.escape(w), re.I)
-        except re.error: die("word list line %d is not a valid regular expression" % k)
-        HIDE.append(rx)
-        if not warn: WORDS.append(("word list line %d" % k, rx, None if w.startswith("re:") else w))
-items = [p for p in os.environ.get("SELF_CHECK_PERSONAL", "").split("|") if "=" in p and p.split("=", 1)[1].strip()]   # "category=word" with a word
-PERSONAL = []
-for part in items:
-    cat, word = part.split("=", 1); word = word.strip(); core = re.sub(r"[\s._-]+", "", word)
-    pats = [re.escape(word)] + ([r"[\s._-]*".join(re.escape(c) for c in core)] if len(core) >= 6 else [])
-    rx = re.compile("|".join(pats), re.I); PERSONAL.append(("personal: %s" % cat, rx, word))
-    if len(word) >= 3: HIDE.append(rx)
-HERE = os.path.dirname(os.path.abspath(__file__)); COMPARE = os.path.join(HERE, "compare_md_docx.py")
-LANGS = ("zh", "en"); FAIL = []
-def fail(msg): FAIL.append(msg); print("  FAIL: " + msg)
-def sha(b): return hashlib.sha256(b).hexdigest()
-def text(p):   # md files and LICENSE go in with LF line ends, also from a copy whose line ends were turned into CRLF
-    return open(p, "rb").read().replace(b"\r\n", b"\n")
-
-# ---------- manifest and version ----------
-man = io.open(MANIFEST, encoding="utf-8").read()
-m = re.search(r"^Name: `([a-z0-9-]+)`", man, re.M)
-if not m: die("no Name line in the manifest")
-NAME = m.group(1); ROWS = []   # (source path, path in the package, in existing, in new, Word)
-for l in man.split("\n"):
-    m = re.match(r"^\| `([^`]+)` \| (.+?) \| (yes|no) \| (yes|no) \| (yes|no) \|$", l)
-    if not m: continue
-    dest = m.group(1) if m.group(2) == "the same path" else re.match(r"`([^`]+)`", m.group(2)).group(1)
-    ROWS.append((m.group(1), dest, m.group(3) == "yes", m.group(4) == "yes", m.group(5) == "yes"))
-if not ROWS: die("no rows in the manifest")
-def top_entry(lang):
-    t = io.open(os.path.join(SRC, lang, "kit", "CHANGELOG.md"), encoding="utf-8").read()
-    m = re.search(r"^## (\d+\.\d+\.\d+) · (\d{4})-(\d\d)-(\d\d)$", t, re.M)
-    if not m: die("no version entry in %s/kit/CHANGELOG.md" % lang)
-    return m.group(1), tuple(int(x) for x in m.group(2, 3, 4))
-VER, DATE = top_entry("zh")
-if top_entry("en") != (VER, DATE): die("the top entries of the two changelogs differ")
-os.environ["SOURCE_DATE_EPOCH"] = str(calendar.timegm(DATE + (12, 0, 0)))   # pandoc puts this time in the Word properties
-print("Manifest: %d rows. Version %s, %04d-%02d-%02d" % ((len(ROWS), VER) + DATE))
-listed = {r[0] for r in ROWS if r[0] != "LICENSE"}
-for lang in LANGS:
-    base = os.path.join(SRC, lang); have = set()
-    for d, _, fs in os.walk(base):
-        for f in fs: have.add(os.path.relpath(os.path.join(d, f), base).replace(os.sep, "/"))
-    for f in sorted(have - listed): fail("%s/%s is not in the manifest" % (lang, f))
-    for f in sorted(listed - have): fail("%s/%s is in the manifest, not in the sources" % (lang, f))
-if FAIL: die("the sources and the manifest don't match")
-if os.path.exists(OUT): die("the output folder already exists; move it away first: " + OUT)
-tmp = tempfile.mkdtemp(prefix="kit-build-")
-atexit.register(shutil.rmtree, tmp, True)   # the temporary folder goes even when the run stops on an error midway
-FINAL, OUT = OUT, os.path.join(tmp, "result")   # everything is made here and moved to FINAL only if every check passed
-os.makedirs(OUT)
-ref = os.path.join(tmp, "reference.docx"); shutil.copyfile(REF, ref)
-
-# ---------- Word files: made once per language, the same bytes go into both packages ----------
-COUNTS = re.compile(rb"\s*<(Pages|Words|Characters|CharactersWithSpaces|Lines|Paragraphs|TotalTime)>[^<]*</\1>")
-def same_date(docx):
-    # pandoc copies a few parts from the reference file with that file's own date and mode: give every part the
-    # version's date and the mode the zip files use. docProps/app.xml also comes from the reference file, with that
-    # file's own numbers (83 words, 1 page, ...): take them out; Word counts again when it saves the file
-    old = zipfile.ZipFile(io.BytesIO(docx)); new = io.BytesIO()
-    with zipfile.ZipFile(new, "w") as z:
-        for i in old.infolist():
-            n = zipfile.ZipInfo(i.filename, DATE + (0, 0, 0)); n.create_system = 3; n.external_attr = 0o100644 << 16
-            b = old.read(i.filename)
-            if i.filename == "docProps/app.xml": b = COUNTS.sub(b"", b)
-            z.writestr(n, b, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
-    return new.getvalue()
-print("\nWord files (converted with pandoc; text taken out of the Word file and compared with the md)")
-WORD = {}
-for lang in LANGS:
-    for src, dest, ex, nw, word in ROWS:
-        if not word: continue
-        a, b = os.path.join(tmp, "in.md"), os.path.join(tmp, "out.docx")
-        open(a, "wb").write(text(os.path.join(SRC, lang, src)))
-        r = subprocess.run(["pandoc", a, "-f", "gfm", "-o", b, "--reference-doc=" + ref,
-                            "-V", "lang=" + {"zh": "zh-CN", "en": "en-US"}[lang]], capture_output=True, text=True)
-        if r.stderr.strip(): print("  pandoc, %s/%s: %s" % (lang, src, r.stderr.strip().replace("\n", "; ")))
-        if r.returncode: die("pandoc failed on %s/%s" % (lang, src))
-        d = same_date(open(b, "rb").read()); open(b, "wb").write(d)
-        r = subprocess.run([sys.executable, "-B", COMPARE, a, b], capture_output=True, text=True)
-        print("  %s/%s: %s" % (lang, src[:-3] + ".docx", "the same as the md (both checks)" if r.returncode == 0 else "DIFFERENT"))
-        if r.returncode: fail("%s/%s: %s" % (lang, src, r.stdout.strip().replace("\n", "; ")))
-        WORD[(lang, src)] = open(b, "rb").read()
-        p = os.path.join(OUT, "word", lang, src[:-3] + ".docx"); os.makedirs(os.path.dirname(p), exist_ok=True)
-        open(p, "wb").write(WORD[(lang, src)])
-print("  %d Word files" % len(WORD))
-print("\nWord metadata: every value found, with how many files have it")
-meta = collections.OrderedDict()
-for (lang, src), b in WORD.items():
-    z = zipfile.ZipFile(io.BytesIO(b))
-    for part in ("docProps/core.xml", "docProps/app.xml", "docProps/custom.xml"):
-        if part not in z.namelist(): continue
-        x = z.read(part).decode("utf-8")
-        for tag, val in re.findall(r"<([\w:]+)(?: [^>]*)?>([^<]*)</\1>", x):
-            meta.setdefault("%s <%s>" % (part.split("/")[1], tag), collections.Counter())[val] += 1
-        if part.endswith("custom.xml"):
-            meta.setdefault("custom.xml properties", collections.Counter())[str(len(re.findall(r"<property ", x)))] += 1
-    for i in z.infolist():
-        meta.setdefault("entry dates inside the Word files", collections.Counter())["%04d-%02d-%02d %02d:%02d:%02d" % i.date_time] += 1
-        if i.date_time != DATE + (0, 0, 0) or i.external_attr >> 16 != 0o100644:
-            fail("%s/%s: %s has another date or mode" % (lang, src[:-3] + ".docx", i.filename))
-for k, c in meta.items(): print("  %s: %s" % (k, "; ".join("%r x%d" % kv for kv in c.items())))
-
-# ---------- the two packages ----------
-PKGS = collections.OrderedDict(); FROM = {}
-for kind, col in (("existing", 2), ("new", 3)):
-    pname = "%s-%s-v%s" % (NAME, kind, VER); files = collections.OrderedDict(); src_of = {}
-    for src, dest, *flags in ROWS:
-        if not flags[col - 2]: continue
-        if src == "LICENSE": files[dest] = text(LICENSE); src_of[dest] = src; continue
-        for lang in LANGS:
-            files["%s/%s" % (lang, dest)] = text(os.path.join(SRC, lang, src)); src_of["%s/%s" % (lang, dest)] = src
-            if flags[2]:
-                files["%s/%s" % (lang, dest[:-3] + ".docx")] = WORD[(lang, src)]; src_of["%s/%s" % (lang, dest[:-3] + ".docx")] = src
-    for rel, b in files.items():
-        p = os.path.join(OUT, pname, rel); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "wb").write(b)
-    PKGS[pname] = files; FROM[pname] = src_of
-    print("\n%s: %d files, %d bytes" % (pname, len(files), sum(len(b) for b in files.values())))
-
-def write_zip(path, files):
-    dirs = {"/".join(r.split("/")[:k]) + "/" for r in files for k in range(1, r.count("/") + 1)}
-    with zipfile.ZipFile(path, "w") as z:
-        for n in sorted(set(files) | dirs):
-            i = zipfile.ZipInfo(n, DATE + (0, 0, 0)); i.create_system = 3
-            if n.endswith("/"): i.external_attr = (0o40755 << 16) | 0x10; z.writestr(i, b"")
-            else:
-                i.external_attr = 0o100644 << 16; i.compress_type = zipfile.ZIP_DEFLATED
-                z.writestr(i, files[n], compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
-
-print("\nZip files (made, then opened again and unpacked into a new folder)")
-for pname, files in PKGS.items():
-    zp = os.path.join(OUT, pname + ".zip"); write_zip(zp, files); raw = open(zp, "rb").read()
-    print("  %s.zip: %d bytes, sha256 %s" % (pname, len(raw), sha(raw)))
-    z = zipfile.ZipFile(zp); infos = z.infolist()
-    if z.comment: fail("%s: the zip has a comment" % pname)
-    if sorted(i.filename for i in infos if not i.filename.endswith("/")) != sorted(files): fail("%s: zip entries differ from the package" % pname)
-    for i in infos:
-        parts = i.filename.rstrip("/").split("/")
-        if any(p.startswith(".") or p in ("__MACOSX", "Thumbs.db", "desktop.ini") for p in parts): fail("%s: hidden or system entry %s" % (pname, i.filename))
-        if i.extra or i.comment: fail("%s: extra field or comment on %s" % (pname, i.filename))
-        if not re.fullmatch(r"[A-Za-z0-9_./-]+", i.filename): fail("%s: name not allowed: %s" % (pname, i.filename))
-    unpack = tempfile.mkdtemp(prefix="unzip-", dir=tmp); z.extractall(unpack); got = {}
-    for d, _, fs in os.walk(unpack):
-        for f in fs: got[os.path.relpath(os.path.join(d, f), unpack).replace(os.sep, "/")] = open(os.path.join(d, f), "rb").read()
-    diff = sorted(set(got) ^ set(files)) + [r for r in files if r in got and got[r] != files[r]]
-    if diff: fail("%s: unpacked files differ: %s" % (pname, diff[:5]))
-    n_dir = sum(1 for i in infos if i.filename.endswith("/"))
-    print("    %d files and %d folders; unpacked again: %s" % (len(infos) - n_dir, n_dir, "every file there, every byte the same" if not diff else "DIFFERENT"))
-    vals = collections.Counter(("folder" if i.filename.endswith("/") else "file", i.create_system, oct(i.external_attr >> 16), "%04d-%02d-%02d %02d:%02d" % i.date_time[:5], i.flag_bits, i.compress_type) for i in infos)
-    for k, n in vals.items(): print("    %s entries: system %s, mode %s, date %s, flag bits %s, method %s: %d" % (k + (n,)))
-
-(pa, fa), (pb, fb) = PKGS.items(); common = sorted(set(fa) & set(fb))
-same_row = [r for r in common if FROM[pa][r] == FROM[pb][r]]; other_row = [r for r in common if FROM[pa][r] != FROM[pb][r]]
-bad = [r for r in same_row if fa[r] != fb[r]]
-if bad: fail("files from the same row differ between the packages: %s" % bad)
-print("\nBoth packages: %d files in common; %d from the same row, all with the same checksum%s; %d from different rows: %s"
-      % (len(common), len(same_row), "" if not bad else " EXCEPT %d" % len(bad), len(other_row), ", ".join(other_row)))
-print("  only in %s: %s" % (pa, ", ".join(sorted(set(fa) - set(fb))) or "none"))
-print("  only in %s: %s" % (pb, ", ".join(sorted(set(fb) - set(fa))) or "none"))
-
-# ---------- privacy scan ----------
-print("\nPrivacy scan: every file in both packages, the XML inside each Word file, zip entry names, comments, and extra fields")
-blobs = []
-for pname, files in PKGS.items():
-    for r, b in files.items():
-        blobs.append(r.encode())
-        if not r.endswith(".docx"): blobs.append(b)   # a Word file is compressed: its parts are scanned instead
-        else:
-            zz = zipfile.ZipFile(io.BytesIO(b))
-            for i in zz.infolist(): blobs += [zz.read(i.filename), i.filename.encode(), i.comment, i.extra]
-    z = zipfile.ZipFile(os.path.join(OUT, pname + ".zip")); blobs.append(z.comment)
-    for i in z.infolist(): blobs += [i.filename.encode(), i.comment, i.extra]
-texts = [b.decode("utf-8", "ignore") for b in blobs]
-def count(rx, plain=None):
-    n = sum(len(rx.findall(t)) for t in texts)
-    if plain: n += sum(b.lower().count(plain.lower().encode("utf-16-le")) for b in blobs)
-    return n
-cats = [("fixed word %s" % w, re.compile(re.escape(w), re.I), w) for w in ("/Users/", "/home/", "C:\\Users", "gmail", "c2pa", "ghp_", "github_pat_", "BEGIN PRIVATE")]
-cats.append(("anything shaped like an email address", re.compile(r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}"), None))
-cats += WORDS + PERSONAL   # read at the start
-if not items: print("  no personal items given (SELF_CHECK_PERSONAL): that part was not scanned")
-for cat, rx, plain in cats:
-    n = count(rx, plain)
-    if n: fail("%s: %d times" % (cat, n))
-    else: print("  %s: 0" % cat)
-if not FAIL:   # every check passed: only now does the output folder appear
-    os.makedirs(os.path.dirname(os.path.abspath(FINAL)), exist_ok=True); shutil.move(OUT, FINAL)
-print("\nResult: %s%s" % ("everything passed; written to the output folder" if not FAIL else "%d problems; nothing written to the output folder" % len(FAIL),
-                          "" if items else "; personal items were not scanned (none given in SELF_CHECK_PERSONAL)"))
-shutil.rmtree(tmp)
-sys.exit(1 if FAIL else 0)
+# The checks themselves are in _kitcheck/build_kit_body.py. This file reads _kitcheck/entry.py from its own folder,
+# which loads them with the other parts of _kitcheck, from this folder only; it stops with 2 when one is missing,
+# cut off, or broken. The code here is kept to a few lines, so that a copy cut off is told (the first line).
+import os, sys
+def main(argv=None, *, _cli=False):   # run with the arguments after the script name; return 0, 1, or 2
+    try: e = {"__name__": "_kitcheck_entry"}; exec(compile(__import__("pathlib").Path(os.path.dirname(os.path.realpath(__file__)), "_kitcheck", "entry.py").read_bytes(), "entry.py", "exec"), e); why = None if e.get("WHOLE") is True and callable(e.get("dispatch")) else "entry.py incomplete"
+    except KeyboardInterrupt: sys.stderr.write("stopped: interrupted (Ctrl-C); nothing written to the output folder\n"); return 2
+    except OSError as x: why = "%s in entry.py: %s" % (type(x).__name__, os.strerror(x.errno) if x.errno in __import__("errno").errorcode else "I/O error")
+    except BaseException as x: why = "%s in entry.py" % type(x).__name__   # a file broken, or one that can't be read: its kind only
+    if why:
+        try: sys.stderr.write("stopped: tools/_kitcheck is missing or incomplete (%s); copy the whole tools folder. Nothing was built\n" % why)
+        except (OSError, ValueError, AttributeError): pass   # a screen that is closed or gone: the exit code says it all the same
+        return 2
+    try: return e["dispatch"](__file__, 'build_kit_body', argv, _cli)
+    except KeyboardInterrupt:
+        if not _cli: raise
+        sys.stderr.write("stopped: interrupted (Ctrl-C)\n"); return 2
+    return 2   # reached only when the exit code got lost above
+if __name__ == "__main__":
+    sys.exit(main(_cli=True))

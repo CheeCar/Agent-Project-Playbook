@@ -1,0 +1,245 @@
+# What the two self-checks list for people to look at, and why each of them may stay as it is. One line for each:
+#   the key | the tool and the item | the file | why: the reason
+# The key is made of the line it is about, so a line that is changed has to be judged again. How it works: _kitcheck/result.py.
+d7bb34d11c9e | self_check, item 4 | owner/GLOSSARY.md | why: the line is about this way of writing a sign and shows it as an example; it hides nothing
+f2b05c4ed681 | self_check, item 5 | phases/01_Project_Audit.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+3342401ed666 | self_check, item 5 | phases/01_Project_Audit.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+9719112f0ca8 | self_check, item 5 | phases/02_Optimization_and_Consolidation.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+9974c05b643d | self_check, item 5 | phases/02_Optimization_and_Consolidation.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+e3cae6d75a19 | self_check, item 5 | new/HANDOFF.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+acbd45b18bb2 | self_check, item 5 | new/HANDOFF.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+c9b038d45330 | self_check, item 5 | phases/05_Recalibration.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+6c8cb1ffb78b | self_check, item 5 | phases/04_Handover_and_Reuse.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+6c4eab98fa0f | self_check, item 5 | template/dev-docs/WORKFLOW.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+de1b84ef8278 | self_check, item 5 | new/HANDOFF.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+f95b147a8efa | self_check, item 5 | new/HANDOFF.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+6e94789f7adc | self_check, item 5 | phases/05_Recalibration.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+070188beb894 | self_check, item 5 | new/HANDOFF.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+897f6f684db6 | self_check, item 5 | phases/05_Recalibration.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+2b8c718b5f8b | self_check, item 5 | new/HANDOFF.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+1f7674af78d3 | self_check, item 5 | new/HANDOFF.md | why: an ordinary phrase used as a label of a paragraph or a step; it needs no entry in the glossary
+a9d06ec3ba36 | self_check, item 7 | phases/01_Project_Audit.md | why: made in the project when it is needed; it is not a file of the kit
+84d37ac9ee72 | self_check, item 7 | phases/01_Project_Audit.md | why: made in the project when it is needed; it is not a file of the kit
+b6c2f0f05a77 | self_check, item 7 | phases/02_Optimization_and_Consolidation.md | why: made in the project when it is needed; it is not a file of the kit
+a37f4e32f464 | self_check, item 7 | phases/02_Optimization_and_Consolidation.md | why: made in the project when it is needed; it is not a file of the kit
+9368808ff938 | self_check, item 7 | phases/03_Final_Verification.md | why: the example of a name for the changelog of the project's own repository
+fbaa7f750049 | self_check, item 7 | template/notes/README.md | why: made in the project when it is needed; the row says in which folder and when
+b28412cee564 | self_check, item 7 | kit/CHANGELOG.md | why: the list of files at the top of the kit's own repository, outside the packages
+b9f1cae5d357 | self_check, item 7 | phases/03_Final_Verification.md | why: made in the project when it is needed; it is not a file of the kit
+3a1baaeabe59 | self_check, item 7 | phases/05_Recalibration.md | why: made in the project when it is needed; it is not a file of the kit
+0503e6488bdb | self_check, item 7 | phases/05_Recalibration.md | why: made in the project when it is needed; it is not a file of the kit
+71d6f478a24f | self_check, item 7 | kit/GENERATOR_PROMPT.md | why: the home pages of the kit's own repository, which the generator prompt says how to write
+a18259fbac7c | self_check, item 7 | kit/GENERATOR_PROMPT.md | why: the home pages of the kit's own repository, which the generator prompt says how to write
+05d3f2e33be2 | self_check, item 7 | phases/05_Recalibration.md | why: made in the project when it is needed; it is not a file of the kit
+f13604af8aa8 | self_check, item 7 | phases/03_Final_Verification.md | why: made in the project when it is needed; it is not a file of the kit
+04e677610c46 | self_check, item 7 | phases/03_Final_Verification.md | why: made in the project when it is needed; it is not a file of the kit
+8d522cd6db69 | self_check, item 7 | template/notes/README.md | why: made in the project when it is needed; the row says in which folder and when
+494e0b3f6749 | self_check, item 7 | template/dev-docs/SWITCHING.md | why: made in the project when it is needed; it is not a file of the kit
+8c03b3c47d9b | self_check, item 7 | kit/CHANGELOG.md | why: a file of the kit's own repository, outside the packages; the changelog says at its top that such files are not in them
+76d890bd9fc2 | self_check, item 7 | kit/CHANGELOG.md | why: a file of the kit's own repository, outside the packages; the changelog says at its top that such files are not in them
+5e8aff50c33c | self_check, item 7 | kit/CHANGELOG.md | why: a file of the kit's own repository, outside the packages; the changelog says at its top that such files are not in them
+0d043df52bf4 | self_check, item 7 | owner/GLOSSARY.md | why: made in the project when it is needed; it is not a file of the kit
+bb94d7e87b58 | self_check, item 7 | template/dev-docs/TASKS.md | why: made in the project when it is needed; it is not a file of the kit
+c0703db7ff79 | self_check, item 7 | phases/04_Handover_and_Reuse.md | why: made in the project when it is needed; it is not a file of the kit
+cbb90736a0e0 | self_check, item 7 | kit/CHANGELOG.md | why: a file of the kit's own repository, outside the packages; the changelog says at its top that such files are not in them
+6cace663fb68 | self_check, item 10 | kit/GENERATOR_PROMPT.md | why: this line forbids the word or the use it names, so it has to name it
+faa1a700fbc6 | self_check, item 10 | template/dev-docs/DESIGN_RULES.md | why: this line forbids the word or the use it names, so it has to name it
+ec3669b61f3d | self_check, item 10 | template/dev-docs/DESIGN_RULES.md | why: this line forbids the word or the use it names, so it has to name it
+ee4ac1beedc9 | self_check, item 10 | template/dev-docs/DESIGN_RULES.md | why: this line forbids the word or the use it names, so it has to name it
+6023cf0cad36 | self_check, item 10 | template/dev-docs/DESIGN_RULES.md | why: this line forbids the word or the use it names, so it has to name it
+4678ed97cc19 | self_check, item 11 | kit/GENERATOR_PROMPT.md | why: this line says what the mark means or that it is not used; the kit itself does not mark a practice so
+069134143543 | self_check, item 11 | kit/GENERATOR_PROMPT.md | why: this line says what the mark means or that it is not used; the kit itself does not mark a practice so
+e24d1eb8223f | self_check, item 11 | owner/GLOSSARY.md | why: this line says what the mark means or that it is not used; the kit itself does not mark a practice so
+53c7979d5a76 | self_check, item 11 | owner/QUICK_REFERENCE.md | why: this line says what the mark means or that it is not used; the kit itself does not mark a practice so
+e0b0da8af8bf | self_check, item 11 | template/dev-docs/CHECKUP.md | why: tells the project to write down that its setting was not tried; it says nothing of the kit
+ed28daa3a4f6 | self_check, item 11 | template/dev-docs/CHECKUP.md | why: tells the project to write down that its setting was not tried; it says nothing of the kit
+a099fde93a41 | self_check, item 12 | template/dev-docs/DESIGN_RULES.md | why: right as it is: the section stays, and the switch decides how much of it is done
+c2a6b5b5a543 | self_check, item 12 | - | why: right as it is: the switch is about a whole phase, which it names
+4bf432b8e57c | self_check, item 12 | - | why: right as it is: the switch is about a whole phase, which it names
+5f4fd95a2f44 | self_check, item 12 | template/dev-docs/DESIGN_RULES.md | why: a rule for the project on values passed in for tests; nothing for the users of the kit to delete
+00abd1689744 | self_check, item 4, reminder | owner/GLOSSARY.md | why: a reminder word; named as a general example of what a platform, a repository, or a release may involve; no project's own setup is described
+4381019c66d0 | self_check, item 4, reminder | owner/GLOSSARY.md | why: a reminder word; named as a general example of what a platform, a repository, or a release may involve; no project's own setup is described
+7d6179f2809e | self_check, item 4, reminder | owner/GLOSSARY.md | why: a reminder word; here it is the general word for what runs an agent's task, used in the kit's own rules; no product is named
+1a4ecbc48e2e | self_check, item 4, reminder | owner/GLOSSARY.md | why: a reminder word; a general accessibility feature, in the kit's own rules; no feature of a particular project
+bb56365e9ae3 | self_check, item 4, reminder | owner/OWNER_PROFILE.md | why: a reminder word; here it is the general word for what runs an agent's task, used in the kit's own rules; no product is named
+e557aa162fa7 | self_check, item 4, reminder | owner/OWNER_PROFILE.md | why: a reminder word; here it is the general word for what runs an agent's task, used in the kit's own rules; no product is named
+27e59a96b8d4 | self_check, item 4, reminder | owner/OWNER_PROFILE.md | why: a reminder word; here it is the general word for what runs an agent's task, used in the kit's own rules; no product is named
+6785071b4e0c | self_check, item 4, reminder | owner/PRACTICE_RECORD.md | why: a reminder word; here it is the general word for what runs an agent's task, used in the kit's own rules; no product is named
+a0667e761880 | self_check, item 4, reminder | owner/PRACTICE_RECORD.md | why: a reminder word; here it is the general word for what runs an agent's task, used in the kit's own rules; no product is named
+cd6d6ee0d4d6 | self_check, item 4, reminder | owner/PRACTICE_RECORD.md | why: a reminder word; here it is the general word for what runs an agent's task, used in the kit's own rules; no product is named
+38eb7b33e6c0 | self_check, item 4, reminder | phases/00_Kickoff.md | why: a reminder word; named as a general example of what a platform, a repository, or a release may involve; no project's own setup is described
+0e5eda00cfd2 | self_check, item 4, reminder | phases/01_Project_Audit.md | why: a reminder word; a general accessibility feature, in the kit's own rules; no feature of a particular project
+e08262523ac6 | self_check, item 4, reminder | phases/03_Final_Verification.md | why: a reminder word; a general accessibility feature, in the kit's own rules; no feature of a particular project
+031d0ed0fcda | self_check, item 4, reminder | phases/03_Final_Verification.md | why: a reminder word; named as a general example of what a platform, a repository, or a release may involve; no project's own setup is described
+288c42294da1 | self_check, item 4, reminder | phases/05_Recalibration.md | why: a reminder word; here it is the general word for what runs an agent's task, used in the kit's own rules; no product is named
+7a26773bf0e4 | self_check, item 4, reminder | template/dev-docs/DESIGN_RULES.md | why: a reminder word; general here, in the kit's own rule on borders and disputed places; no feature of a particular project
+17b522132516 | self_check, item 4, reminder | template/dev-docs/MAINTENANCE.md | why: a reminder word; a general accessibility feature, in the kit's own rules; no feature of a particular project
+0a94738d33a5 | self_check, item 4, reminder | template/dev-docs/PRIVACY.md | why: a reminder word; named as a general example of what a platform, a repository, or a release may involve; no project's own setup is described
+b9dc474b90ed | self_check, item 4, reminder | template/dev-docs/PRIVACY.md | why: a reminder word; named as a general example of what a platform, a repository, or a release may involve; no project's own setup is described
+e33dbff4f52d | self_check, item 4, reminder | template/dev-docs/PRIVACY.md | why: a reminder word; named as a general example of what a platform, a repository, or a release may involve; no project's own setup is described
+edfb35213a90 | self_check, item 4, reminder | template/dev-docs/PRIVACY.md | why: a reminder word; named as a general example of what a platform, a repository, or a release may involve; no project's own setup is described
+1b258c458f42 | self_check, item 4, reminder | template/dev-docs/TASKS.md | why: a reminder word; here it is the general word for what runs an agent's task, used in the kit's own rules; no product is named
+3c9d4ac589f0 | self_check, item 7 | kit/GENERATOR_PROMPT.md | why: the record of judgments, a file of the kit's own repository beside its tools, outside the packages
+e67dc59bc922 | check_en, item 2c | LESSONS.md | why: a month: a number in Chinese, a name in English
+e8e2dd689650 | check_en, item 2c | LESSONS.md | why: a month (a number in Chinese, a name in English), and the same amount in units of ten thousand and in millions
+12f26b030a9c | check_en, item 2c | LESSONS.md | why: the same amount in both languages; Chinese counts in units of ten thousand or a hundred million, or writes the number in words
+7c3164274f79 | check_en, item 2c | LESSONS.md | why: the same amount in both languages; Chinese counts in units of ten thousand or a hundred million, or writes the number in words
+d783f0a0f771 | check_en, item 2c | template/AGENTS.md | why: the limit for the English text is higher on purpose: English takes more bytes than Chinese for the same content
+ee3281b9aa26 | check_en, item 2c | template/dev-docs/MAINTENANCE.md | why: the same rule: 1 KB is 1000 bytes; the Chinese sentence leaves the 1 out
+eb7df3ef7762 | check_en, item 2c | template/dev-docs/MAINTENANCE.md | why: the limit for the English text is higher on purpose: English takes more bytes than Chinese for the same content
+e8f7a162990a | check_en, item 2c | template/dev-docs/MAINTENANCE.md | why: the limit for the English text is higher on purpose: English takes more bytes than Chinese for the same content
+6cd866528396 | check_en, item 2c | template/dev-docs/MAINTENANCE.md | why: the limit for the English text is higher on purpose: English takes more bytes than Chinese for the same content
+b7c137223934 | check_en, item 2c | template/dev-docs/MAINTENANCE.md | why: the limit for the English text is higher on purpose: English takes more bytes than Chinese for the same content
+a7259ae7a8a0 | check_en, item 2c | template/dev-docs/MAINTENANCE.md | why: the limit for the English text is higher on purpose: English takes more bytes than Chinese for the same content
+53a15fb2ade4 | check_en, item 2c | template/dev-docs/MAINTENANCE.md | why: the limit for the English text is higher on purpose: English takes more bytes than Chinese for the same content
+197fd8160b72 | check_en, item 2c | template/dev-docs/MAINTENANCE.md | why: the limit for the English text is higher on purpose: English takes more bytes than Chinese for the same content
+3124a49bdf7e | check_en, item 2d | LESSONS.md | why: the same content; only one of the two languages puts these words in quotation marks
+e7f72d310c1e | check_en, item 2d | kit/GENERATOR_PROMPT.md | why: the same content; only one of the two languages puts these words in quotation marks
+db0d2251a008 | check_en, item 2d | owner/GLOSSARY.md | why: the same content; only one of the two languages puts these words in quotation marks
+16433817d7d6 | check_en, item 2d | owner/PRACTICE_RECORD.md | why: the same content; only one of the two languages puts these words in quotation marks
+deaf5e5cd3dc | check_en, item 2d | owner/PRACTICE_RECORD.md | why: the same content; only one of the two languages puts these words in quotation marks
+f931fa89936f | check_en, item 2d | owner/PRACTICE_RECORD.md | why: the same content; only one of the two languages puts these words in quotation marks
+06e0893c43ca | check_en, item 2d | owner/QUICK_REFERENCE.md | why: the same content; only one of the two languages puts these words in quotation marks
+bce6201be828 | check_en, item 2d | phases/01_Project_Audit.md | why: the same content; only one of the two languages puts these words in quotation marks
+0d065c1d0f71 | check_en, item 2d | template/AGENTS.md | why: the same content; only one of the two languages puts these words in quotation marks
+0da9c6ad7501 | check_en, item 2d | template/dev-docs/DESIGN_RULES.md | why: the same content; only one of the two languages puts these words in quotation marks
+5b16b6fd1959 | check_en, item 2d | template/dev-docs/DESIGN_RULES.md | why: the same content; only one of the two languages puts these words in quotation marks
+597fb0585eb0 | check_en, item 2d | template/dev-docs/MAINTENANCE.md | why: the same content; only one of the two languages puts these words in quotation marks
+a1b6708626ea | check_en, item 2d | template/dev-docs/WORKFLOW.md | why: the same content; only one of the two languages puts these words in quotation marks
+18646cf7a4af | check_en, item 2d | template/dev-docs/WORKFLOW.md | why: the same content; only one of the two languages puts these words in quotation marks
+3679c1f3f9c9 | check_en, item 4 | owner/GLOSSARY.md | why: the line is about this way of writing a sign and shows it as an example; it hides nothing
+4f649d0440ec | check_en, item 7 | phases/01_Project_Audit.md | why: made in the project when it is needed; it is not a file of the kit
+ac4556951a2d | check_en, item 7 | phases/01_Project_Audit.md | why: made in the project when it is needed; it is not a file of the kit
+24a103131f32 | check_en, item 7 | phases/02_Optimization_and_Consolidation.md | why: made in the project when it is needed; it is not a file of the kit
+ba21c5caee2b | check_en, item 7 | phases/02_Optimization_and_Consolidation.md | why: made in the project when it is needed; it is not a file of the kit
+1c9a6340e74f | check_en, item 7 | phases/03_Final_Verification.md | why: the example of a name for the changelog of the project's own repository
+0f141cccbd35 | check_en, item 7 | template/notes/README.md | why: made in the project when it is needed; the row says in which folder and when
+f328e1e05954 | check_en, item 7 | kit/CHANGELOG.md | why: the list of files at the top of the kit's own repository, outside the packages
+c68fd4fab170 | check_en, item 7 | phases/03_Final_Verification.md | why: made in the project when it is needed; it is not a file of the kit
+1ca23315912b | check_en, item 7 | phases/05_Recalibration.md | why: made in the project when it is needed; it is not a file of the kit
+fd0a20f90be8 | check_en, item 7 | phases/05_Recalibration.md | why: made in the project when it is needed; it is not a file of the kit
+5baef24eb5c9 | check_en, item 7 | kit/GENERATOR_PROMPT.md | why: the home pages of the kit's own repository, which the generator prompt says how to write
+54f7a188c3e2 | check_en, item 7 | kit/GENERATOR_PROMPT.md | why: the home pages of the kit's own repository, which the generator prompt says how to write
+9cd734084417 | check_en, item 7 | phases/05_Recalibration.md | why: made in the project when it is needed; it is not a file of the kit
+4d882dbbb3b3 | check_en, item 7 | phases/03_Final_Verification.md | why: made in the project when it is needed; it is not a file of the kit
+744bbb85ed3b | check_en, item 7 | phases/03_Final_Verification.md | why: made in the project when it is needed; it is not a file of the kit
+ff412848f46b | check_en, item 7 | template/notes/README.md | why: made in the project when it is needed; the row says in which folder and when
+02a92aa2445d | check_en, item 7 | template/dev-docs/SWITCHING.md | why: made in the project when it is needed; it is not a file of the kit
+e45fe0223beb | check_en, item 7 | kit/CHANGELOG.md | why: a file of the kit's own repository, outside the packages; the changelog says at its top that such files are not in them
+d10c9d11c280 | check_en, item 7 | kit/CHANGELOG.md | why: a file of the kit's own repository, outside the packages; the changelog says at its top that such files are not in them
+e2697b3ba64e | check_en, item 7 | kit/CHANGELOG.md | why: a file of the kit's own repository, outside the packages; the changelog says at its top that such files are not in them
+11b649cf4951 | check_en, item 7 | owner/GLOSSARY.md | why: made in the project when it is needed; it is not a file of the kit
+1536a1d06a3c | check_en, item 7 | template/dev-docs/TASKS.md | why: made in the project when it is needed; it is not a file of the kit
+b6185e2a5663 | check_en, item 7 | phases/04_Handover_and_Reuse.md | why: made in the project when it is needed; it is not a file of the kit
+7502f5430651 | check_en, item 7 | kit/CHANGELOG.md | why: a file of the kit's own repository, outside the packages; the changelog says at its top that such files are not in them
+ecb36bb7d707 | check_en, item 12 | template/dev-docs/DESIGN_RULES.md | why: right as it is: the section stays, and the switch decides how much of it is done
+90913af440ce | check_en, item 12 | - | why: right as it is: the switch is about a whole phase, which it names
+ce92679b5ee6 | check_en, item 12 | - | why: right as it is: the switch is about a whole phase, which it names
+20d23daac2c9 | check_en, item 1, 12 | template/dev-docs/DESIGN_RULES.md | why: a rule for the project on values passed in for tests; nothing for the users of the kit to delete
+86f87bfb12b1 | check_en, item 1, 12 | template/dev-docs/MAINTENANCE.md | why: a rule on how a switch is turned off or on later; it stays in the project
+49ee066976bd | check_en, item 1, 12 | template/notes/keep-lists/EXAMPLE.md | why: the title of a file that is an example of a keep-list; it stays as one
+7986ed5445ee | check_en, item 10 | kit/GENERATOR_PROMPT.md | why: this line forbids the word or the use it names, so it has to name it
+c5c6eb275daa | check_en, item 10 | template/dev-docs/DESIGN_RULES.md | why: this line forbids the word or the use it names, so it has to name it
+bf6789a236e3 | check_en, item 10 | template/dev-docs/DESIGN_RULES.md | why: this line forbids the word or the use it names, so it has to name it
+5073e7e1926b | check_en, item 10 | template/dev-docs/DESIGN_RULES.md | why: this line forbids the word or the use it names, so it has to name it
+74c732a048f7 | check_en, item 10 | template/dev-docs/DESIGN_RULES.md | why: this line forbids the word or the use it names, so it has to name it
+aacbb32b5a74 | check_en, item 10 | template/dev-docs/DESIGN_RULES.md | why: this line forbids the word or the use it names, so it has to name it
+62c3564a4c04 | check_en, item 10 | template/dev-docs/DESIGN_RULES.md | why: this line forbids the word or the use it names, so it has to name it
+ce06ef9b768a | check_en, item 10 | template/dev-docs/DESIGN_RULES.md | why: this line forbids the word or the use it names, so it has to name it
+0e98e12e293d | check_en, item 11 | kit/GENERATOR_PROMPT.md | why: this line says what the mark means or that it is not used; the kit itself does not mark a practice so
+27bcc02043df | check_en, item 11 | kit/GENERATOR_PROMPT.md | why: this line says what the mark means or that it is not used; the kit itself does not mark a practice so
+f1e457f2628d | check_en, item 11 | owner/GLOSSARY.md | why: this line says what the mark means or that it is not used; the kit itself does not mark a practice so
+a81ded6c217c | check_en, item 11 | template/dev-docs/CHECKUP.md | why: tells the project to write down that its setting was not tried; it says nothing of the kit
+4edc1b3a9d82 | check_en, item 11 | template/dev-docs/CHECKUP.md | why: tells the project to write down that its setting was not tried; it says nothing of the kit
+2b2afa39332f | check_en, item 4, reminder | LESSONS.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+5d87cda15c2e | check_en, item 4, reminder | LESSONS.md | why: a reminder word; it has another everyday sense here (main, or the label of a row); no secret is meant
+67f830f573d4 | check_en, item 4, reminder | LESSONS.md | why: a reminder word; here it means being logged in to an account, in a general lesson or step; nothing of a particular project
+c3a1d08e1899 | check_en, item 4, reminder | LESSONS.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+5335ed13b217 | check_en, item 4, reminder | LESSONS.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+e4373d755aea | check_en, item 4, reminder | LESSONS.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+f7bc5ba522d4 | check_en, item 4, reminder | LESSONS.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+3c2c80fdcfc6 | check_en, item 4, reminder | kit/GENERATOR_PROMPT.md | why: a reminder word; this line forbids the word in names, so it has to name it
+7cac14532e93 | check_en, item 4, reminder | owner/CARRY_OVER.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+8e86df9f43a1 | check_en, item 4, reminder | owner/GLOSSARY.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+c517ed042712 | check_en, item 4, reminder | owner/GLOSSARY.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+6744ddc7ea3b | check_en, item 4, reminder | owner/GLOSSARY.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+5c004a260d16 | check_en, item 4, reminder | owner/GLOSSARY.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+0dce5c71f22c | check_en, item 4, reminder | owner/GLOSSARY.md | why: a reminder word; named as a general example of what a platform, a repository, or a release may involve; no project's own setup is described
+cba7ea4cf566 | check_en, item 4, reminder | owner/GLOSSARY.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+9d4d3e797385 | check_en, item 4, reminder | owner/GLOSSARY.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+0e8209f7a684 | check_en, item 4, reminder | owner/GLOSSARY.md | why: a reminder word; a general accessibility feature, in the kit's own rules; no feature of a particular project
+36160c7423fd | check_en, item 4, reminder | owner/PRACTICE_RECORD.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+02d75c127cde | check_en, item 4, reminder | phases/00_Kickoff.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+d67035067dca | check_en, item 4, reminder | phases/00_Kickoff.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+2b91fd21ccee | check_en, item 4, reminder | phases/00_Kickoff.md | why: a reminder word; named as a general example of what a platform, a repository, or a release may involve; no project's own setup is described
+d332af80fe55 | check_en, item 4, reminder | phases/01_Project_Audit.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+e7020b640ba2 | check_en, item 4, reminder | phases/01_Project_Audit.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+0c2e1e83dd47 | check_en, item 4, reminder | phases/01_Project_Audit.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+324eb5c8eef5 | check_en, item 4, reminder | phases/01_Project_Audit.md | why: a reminder word; a general accessibility feature, in the kit's own rules; no feature of a particular project
+2b56e9116d2c | check_en, item 4, reminder | phases/01_Project_Audit.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+dd7a6bd34c09 | check_en, item 4, reminder | phases/01_Project_Audit.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+9e3bab5eef07 | check_en, item 4, reminder | phases/02_Optimization_and_Consolidation.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+cbb352d1046e | check_en, item 4, reminder | phases/02_Optimization_and_Consolidation.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+a05533d91e00 | check_en, item 4, reminder | phases/03_Final_Verification.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+7d72bbda697a | check_en, item 4, reminder | phases/03_Final_Verification.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+96e48beb5a7a | check_en, item 4, reminder | phases/03_Final_Verification.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+ac673dd9c827 | check_en, item 4, reminder | phases/03_Final_Verification.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+58ff5a14c941 | check_en, item 4, reminder | phases/03_Final_Verification.md | why: a reminder word; a general accessibility feature, in the kit's own rules; no feature of a particular project
+bed5eaf87719 | check_en, item 4, reminder | phases/03_Final_Verification.md | why: a reminder word; named as a general example of what a platform, a repository, or a release may involve; no project's own setup is described
+024e772ef737 | check_en, item 4, reminder | phases/03_Final_Verification.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+a51110fca495 | check_en, item 4, reminder | phases/03_Final_Verification.md | why: a reminder word; here it means being logged in to an account, in a general lesson or step; nothing of a particular project
+6d40fb5bbbbf | check_en, item 4, reminder | phases/03_Final_Verification.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+2de515ef4fae | check_en, item 4, reminder | phases/04_Handover_and_Reuse.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+d80e7e1ca041 | check_en, item 4, reminder | phases/05_Recalibration.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+40f7c5a7a699 | check_en, item 4, reminder | template/AGENTS.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+8bf50d67b6e2 | check_en, item 4, reminder | template/dev-docs/ARCHITECTURE.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+682912f659c1 | check_en, item 4, reminder | template/dev-docs/CHECKUP.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+7fce1b1ad3be | check_en, item 4, reminder | template/dev-docs/DESIGN_RULES.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+e9e532087b9d | check_en, item 4, reminder | template/dev-docs/DESIGN_RULES.md | why: a reminder word; general here, in the kit's own rule on borders and disputed places; no feature of a particular project
+fecb58f21838 | check_en, item 4, reminder | template/dev-docs/DESIGN_RULES.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+8d2049323c89 | check_en, item 4, reminder | template/dev-docs/DESIGN_RULES.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+e57eff7eafd0 | check_en, item 4, reminder | template/dev-docs/DESIGN_RULES.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+1f66b9b3bc79 | check_en, item 4, reminder | template/dev-docs/DESIGN_RULES.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+c34efbcfe292 | check_en, item 4, reminder | template/dev-docs/DESIGN_RULES.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+0ba17e193b8b | check_en, item 4, reminder | template/dev-docs/DESIGN_RULES.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+cb2448f9968a | check_en, item 4, reminder | template/dev-docs/DESIGN_RULES.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+34741ceb7356 | check_en, item 4, reminder | template/dev-docs/DESIGN_RULES.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+4a8d8815d70f | check_en, item 4, reminder | template/dev-docs/DESIGN_RULES.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+4408a1e6ba25 | check_en, item 4, reminder | template/dev-docs/MAINTENANCE.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+38b62e5607b2 | check_en, item 4, reminder | template/dev-docs/MAINTENANCE.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+db47fa55dfe4 | check_en, item 4, reminder | template/dev-docs/MAINTENANCE.md | why: a reminder word; a general accessibility feature, in the kit's own rules; no feature of a particular project
+c2d14e6f0ac9 | check_en, item 4, reminder | template/dev-docs/MAINTENANCE.md | why: a reminder word; it has another everyday sense here (main, or the label of a row); no secret is meant
+5eb4ecae668f | check_en, item 4, reminder | template/dev-docs/MAINTENANCE.md | why: a reminder word; this line forbids the word in names, so it has to name it
+09cb7d09ea98 | check_en, item 4, reminder | template/dev-docs/MAINTENANCE.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+5f85777e4bb3 | check_en, item 4, reminder | template/dev-docs/PRIVACY.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+5ad3ccd9e739 | check_en, item 4, reminder | template/dev-docs/PRIVACY.md | why: a reminder word; named as a general example of what a platform, a repository, or a release may involve; no project's own setup is described
+16bed2339d75 | check_en, item 4, reminder | template/dev-docs/PRIVACY.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+e191c7ec3a61 | check_en, item 4, reminder | template/dev-docs/TASKS.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+7fe16c998691 | check_en, item 4, reminder | template/dev-docs/WORKFLOW.md | why: a reminder word; it has another everyday sense here (main, or the label of a row); no secret is meant
+4919e60c42a3 | check_en, item 7 | kit/GENERATOR_PROMPT.md | why: the record of judgments, a file of the kit's own repository beside its tools, outside the packages
+5341fbe7725b | self_check, item 4, reminder | owner/GLOSSARY.md | why: a reminder word; named as a general example of what a platform, a repository, or a release may involve; no project's own setup is described
+a661fa5be336 | self_check, item 4, reminder | phases/05_Recalibration.md | why: a reminder word; here it is the general word for what runs an agent's task, used in the kit's own rules; no product is named
+3a8ee81e908f | self_check, item 4, reminder | template/dev-docs/DESIGN_RULES.md | why: a reminder word; a general accessibility feature, in the kit's own rules; no feature of a particular project
+f9367fb74b78 | check_en, item 2d | phases/01_Project_Audit.md | why: the same content; only one of the two languages puts these words in quotation marks
+d3cc8252cab9 | check_en, item 2d | template/STANDING_INSTRUCTIONS.md | why: the same content; only one of the two languages puts these words in quotation marks
+0005ce810479 | check_en, item 4, reminder | owner/GLOSSARY.md | why: a reminder word; named as a general example of what a platform, a repository, or a release may involve; no project's own setup is described
+69e8082f00c7 | check_en, item 4, reminder | owner/PRACTICE_RECORD.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+489af49b4680 | check_en, item 4, reminder | phases/03_Final_Verification.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+313d8ef4a7c5 | check_en, item 4, reminder | phases/05_Recalibration.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+9c187b36c7c8 | check_en, item 4, reminder | template/STANDING_INSTRUCTIONS.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+c00a4187b175 | check_en, item 4, reminder | template/dev-docs/DESIGN_RULES.md | why: a reminder word; a general accessibility feature, in the kit's own rules; no feature of a particular project
+af16078da955 | check_en, item 2c | template/dev-docs/MAINTENANCE.md | why: the limit for the English text is higher on purpose: English takes more bytes than Chinese for the same content
+81f35b2ac094 | self_check, item 4, reminder | kit/CHANGELOG.md | why: a reminder word; here it is the general word for what runs an agent's task, used in the kit's own rules; no product is named
+fae367c2fdd5 | self_check, item 4, reminder | kit/CHANGELOG.md | why: a reminder word; here it is the general word for what runs an agent's task, used in the kit's own rules; no product is named
+9f5c69e503dd | self_check, item 4, reminder | kit/CHANGELOG.md | why: a reminder word; general here, in the kit's own rule on borders and disputed places; no feature of a particular project
+cf6d5b4ec827 | self_check, item 7 | phases/03_Final_Verification.md | why: made in the project when it is needed; it is not a file of the kit
+9fbdf13085bd | check_en, item 2c | kit/CHANGELOG.md | why: the same content; the Chinese sentence names the Markdown file twice, the English one once
+218c7fa736b5 | check_en, item 2d | kit/CHANGELOG.md | why: the same content; only one of the two languages puts these words in quotation marks
+ef0eb075808b | check_en, item 2d | kit/CHANGELOG.md | why: the same content; only one of the two languages puts these words in quotation marks
+052e52b9146a | check_en, item 2d | kit/CHANGELOG.md | why: the same content; only one of the two languages puts these words in quotation marks
+c75bf96f8a7f | check_en, item 2d | kit/CHANGELOG.md | why: the same content; only one of the two languages puts these words in quotation marks
+edbda604a6f6 | check_en, item 2d | kit/CHANGELOG.md | why: the Chinese line quotes the new Chinese name of a tier; the English set holds no Chinese characters, so it says in words that the Chinese name changed
+4544c483141b | check_en, item 4, reminder | kit/CHANGELOG.md | why: a reminder word; the kit's own English word for a secret credential, used in its rules about them; no real one is shown
+feb0fabf29b4 | check_en, item 4, reminder | kit/CHANGELOG.md | why: a reminder word; general here, in the kit's own rule on borders and disputed places; no feature of a particular project
+4cc3b16c5ea3 | check_en, item 7 | phases/03_Final_Verification.md | why: made in the project when it is needed; it is not a file of the kit
+62c7ec7d85fb | check_en, item 11 | kit/CHANGELOG.md | why: the line names the marks an entry of a task handoff file carries; the kit itself does not mark a practice so

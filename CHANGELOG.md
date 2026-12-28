@@ -4,6 +4,131 @@
 
 什么时候读：发布新版本时，或者想确认手上这套文件是哪一版时。
 
+## 1.3.0 · 2026-12-28
+
+- **结构和文件**：
+  - 加了（新文件 `phases/00_Kickoff.md`，两份 `HANDOFF`）：开工 9 步从两份 `HANDOFF` 中抽出，合并为两包共用的 `phases/00_Kickoff.md`（Phase 0）；入口仍只有 `HANDOFF`，读完接着读它，“开工第几步”含义不变。
+  - 加了（仓库新增 `examples/`，不包含在压缩包中）：以一个虚构的小项目为例，展示开工三周后四份文件的样子；仅为示例而非规则，不会复制到项目中。
+  - 改了（`dev-docs/WORKFLOW.md`，`dev-docs/TASKS.md`）：“换一个 agent 来审”和“给来审的写说明”两节移入 `dev-docs/TASKS.md`，原位各留一句指引，节号不变。
+  - 改了（`AGENTS.md`，`dev-docs/DECISIONS.md`，`dev-docs/CHECKUP.md`，`dev-docs/MAINTENANCE.md`）：文件索引从三栏精简为两栏，补上 `tools/` 一行；最长的两份规则文件，“什么时候读”细化到章节；三条细则从必读两份移至按需读取的文件，必读中各留一句话和指针，规则不减。
+  - 改了（两份 `HANDOFF`，Phase 2）：精简版项目日后如何补齐完整版，移入 `HANDOFF`；删去别处已写明的重复句，原意不变。
+- **开工（Phase 0）**：
+  - 加了（`phases/00_Kickoff.md`）：每一步开头告知所有者当前是第几步（共 9 步）及这一步要确定的事项，该写的内容都写完后再往下走；拷完文件后即建立开工任务自己的留着的清单。
+  - 改了（`phases/00_Kickoff.md`，速查页，`dev-docs/WORKFLOW.md`）：
+    - 开关表和放权表各整张展示给所有者看一次；整张表计为一项，各行以字母编号，所有者可回复“全部照建议”，仅说明需要调整的行。
+    - 以后难改的、涉及费用或隐私的事项单独列出并说明难改之处，请所有者逐项作答；未答复前停在对应步骤，不替所有者填“暂定”。
+    - 其余事项按默认处理并标为“暂定”，开工时不单独询问。
+  - 改了（两份 `HANDOFF`，`phases/00_Kickoff.md`，`AGENTS.md`，术语表）：是否在项目顶层 `playbook/` 原样保留一份套件包，两档均在开工第 1 步询问；所有者未答复前不放入项目，同意保留后再放入，到第 7 步不再询问。复制 `owner/` 时仅复制 `.md` 文件。
+  - 改了（`phases/00_Kickoff.md`，`dev-docs/TODO.md`）：
+    - 第一版要做什么，所有者说不清或希望多被追问几句的，先追问一轮，最后列出未问的事项及暂不询问的原因。
+    - 选技术方案时多比一项“选了以后所有者得自己管什么”，将最简单、所有者管得过来的方案排在第一位并说明理由。
+    - 尚未写代码、无法写出验证命令的，填“待定”并注明何时补充。
+  - 加了（`phases/00_Kickoff.md`，`dev-docs/CHECKUP.md`）：公开仓库建好后，请所有者为主分支设置保护；分两个仓库的，给 agent 的权限平时只开工作仓库，发布当天才开放公开仓库。
+  - 加了（两份 `HANDOFF`，`phases/00_Kickoff.md`，`dev-docs/STATUS.md`）：
+    - 搭建完成后做一次终查：确保没有指向已删章节或未复制文件的指针；中断或压缩后如何继续、如何验证、出错后如何退回、待所有者决定的事项记在何处，都能找到。加载检查同步增答这四项。
+    - 第 7 步请所有者将常驻指令贴入工具，贴好后再进行第 8 步；编写统计脚本和规则检查脚本前，先与所有者约定“做到什么算够”。
+    - 确认后，如果带入了带去新项目的清单，询问是否删除。
+- **精简版和已有项目**：
+  - 改了（两份 `HANDOFF`，`STANDING_INSTRUCTIONS.md`，速查页）：精简版的常驻指令贴第 1、2、3、5、6 条（此前为第 1、2、6 条）；第 5 条后一句改为几个确认点，指令含义指向套件包里的样板。
+  - 改了（两份 `HANDOFF`）：选档时多问一句“以后还用不用”；复制 `owner/` 前先询问所有者复制几份；写明精简版中要删的指针如何删、共几处，以及放不下的待办、留着的清单和任务的交接文件各自的存放位置。
+  - 改了（两份 `HANDOFF`，Phase 3，Phase 4，Phase 5）：列全后续补齐完整版需要迁移的内容；写全精简版在发布、收尾、校准三个阶段的做法（项目里没有的规则文件读取套件包 `template/` 中的对应文件，不填表，不运行统计脚本）。
+  - 加了（`existing/HANDOFF.md`，Phase 2，术语表）：已有项目中与样板同名的文件，复制时不覆盖：原件不动、继续生效，样板文件先建在 `notes/` 下并加 `-new` 后缀，到 Phase 2 再合并；用校验值确保合并前原件未被改动；旧到新对照表前增加“出了错怎么退回”一行。直接依据文件填写、未向所有者询问的内容，标明“照文件，没问”。
+  - 加了（两份 `HANDOFF`）：一次性小脚本要改动用户自己的文件时，agent 在改动前先留一份可恢复的备份；做不到就先停下。
+- **常驻指令**：
+  - 改了（`STANDING_INSTRUCTIONS.md`，`dev-docs/MAINTENANCE.md`，`dev-docs/SWITCHING.md`，两份 `HANDOFF`，术语表）：常驻指令的存放位置看作用不看名称，工具每次对话都会自动加载的地方都算（仅管本项目的记忆也算）。识别方式：开一个新任务，不读文件，问它规则文件之外还需遵守哪些规矩、各放在哪。给工具的指针文件不算，里面只放一句指向 `AGENTS.md` 的话。正本放在记忆里的，那一段只有所有者能改。
+  - 加了（`STANDING_INSTRUCTIONS.md`，速查页）：副本新增“最后一次改”一行。新任务开头将当前生效的常驻指令与副本比对，不一致时先告知所有者，经所有者确认后，由负责该文件的任务对照正本更新副本；仅差转义字符的不算不一致。已打开的任务看到该行更新时，重读整个第 1 节（仅重读一次）。
+  - 改了（`STANDING_INSTRUCTIONS.md` 第 1 节，速查页）：
+    - 第 1 条点名始终生效的五条硬性规则；第 2、3 条拆分为带小标题的子条。
+    - 第 3 条明确：压缩或中断后，先重读留着的清单，在继续干活前单独发一条说明，不等所有者发话，即便摘要要求直接继续也照发；若所有者的新消息已到达，则先发“我的理解：”。
+    - 第 6 条明确：工具里另有所有者的全局偏好时两边都照做，无法兼顾时停下询问。用旧版建好的项目若要跟进，请所有者重贴一次常驻指令。
+  - 加了（`dev-docs/SWITCHING.md`，`dev-docs/CHECKUP.md`，Phase 2）：换工具时，列出规则文件之外所有者为本项目定的规矩及存放位置，常驻指令配好后开新任务提问验证；体检核对正本与副本时，以工具中当前生效的为准，有差异时不擅自改副本，先告知所有者。
+- **和所有者说话**：
+  - 改了（`STANDING_INSTRUCTIONS.md`，两份 `HANDOFF`）：所有者每发一条消息，先单独发一条“我的理解：”再动手；任务开头在读文件前即发送，尚未对照文件核对的标“待核”；简单事项写一句，复杂事项按需展开；工具不显示动手前文字的，改用所有者看得到的方式发送；所有者说先讨论、先别动时，发完“我的理解：”即停下，等所有者明确放行后再动手。
+  - 加了（`STANDING_INSTRUCTIONS.md`，`AGENTS.md`，`dev-docs/WORKFLOW.md`，速查页，术语表）：
+    - 六类事项必须照常说明：需要所有者决定的、没做的、出了错的、没把握的、有风险的、别人审查提出来的意见。所有者的水平和“写短一点”等要求只决定怎么说，不决定说不说。
+    - 该做的事打算不做或缩减时，当场询问所有者，并在回复中以粗体标题“⚠️ 没做的（要你定）：”列出。
+    - 做到一半发现出错、有风险或与约定不符时，当场说明；此前给过的建议后来有变时，明说改了哪一条及原因。所有者可随时询问“有什么没说的”。
+  - 改了（`STANDING_INSTRUCTIONS.md`，`notes/PENDING.md`，`dev-docs/CHECKUP.md`，速查页）：问过但所有者未回复的事项，既不算同意也不算放弃，下次回复时再问；有期限的到期再问，写了具体日期的记成一件有日期的事。
+  - 改了（`dev-docs/WORKFLOW.md`，速查页）：明确“开始”“确认”的边界：计划里涉及删除、覆盖或对外发送的，执行前仍单独确认；确认点上的夸奖不算同意；点选选项与紧接着说的话不一致时，以说的话为准；多份结果同时等待确认而所有者只说“确认”时，先问清指哪一份。删减汇报栏目、减少需要所有者查看的环节，不算在“全部照建议”内。
+  - 加了（`AGENTS.md`，`dev-docs/WORKFLOW.md`）：所有者定了要改的当场改，想推到以后先问；提建议先说明完整做法是什么样并据此推荐，额度消耗只用一句话带过；转来的所有者原话，对删除、覆盖、发到项目外面这三类操作不算同意，需由所有者在本任务中亲自说明。
+  - 改了（`owner/OWNER_PROFILE.md`，`STANDING_INSTRUCTIONS.md`，术语表）：“编程的水平”改为由 agent 按经历问两三句、整理成一句话请所有者确认，此后仅在所有者主动提出时修改；新增“哪类活用哪个模型”“仓库里的字”“工具自己会做的事”三行。
+  - 加了（`dev-docs/WORKFLOW.md`）：小改动可简报；自查结果标“自查”；所有者说“慢”“卡”时先问清属于哪一种；汇报变快、变小多少时，前后须在相同条件下测量。
+  - 加了（新文件 `notes/BRING_BACK.md`，`dev-docs/WORKFLOW.md`，Phase 4）：项目里改过的规矩是否带回套件，记入 `notes/BRING_BACK.md`；仅在所有者表示过想带回的项目中询问，未表示过的填“不问”。收尾时带回套件的内容新增一类：“要带回”的规则改动。
+- **agent 自己能定的，和审查的意见**：
+  - 改了（`dev-docs/MAINTENANCE.md`，术语表）：放权表的“不用说”改名为“不用先问”：做完照样在汇报里报结果，查到问题照样说明；这一行默认增加工作仓库本地存档（不推送）、删除自己本次刚生成的中间文件（在所有者电脑上按 `dev-docs/WORKFLOW.md` 执行）。“先问”那一行的事项，问完须等所有者答复，与确认点同等对待。工具做不到的事不问，用一句话告知所有者。
+  - 改了（`AGENTS.md`，`dev-docs/WORKFLOW.md`，`dev-docs/CHECKUP.md`，`dev-docs/DECISIONS.md`）：计划里没有需要所有者选择的事项时，用一句话说明原因；接受某个问题可能复发需经所有者同意；放宽某个需要所有者回复的环节须凭实际记录，不能只凭所有者每次都同意；此前放弃的方案，若当初理由不再成立可重新提出，由所有者决定。
+  - 改了（`dev-docs/TASKS.md`，Phase 1，Phase 5）：无论由谁审查，回复中都须说明总条数、采纳条数、未采纳条数及清单位置，未采纳的每条附一句理由；合并审查清单时标注来源，引用同一份凭据的只计一条；仅核对“这几处改好了没有”的称“复核”，不算独立发现。
+- **任务与交接**：
+  - 加了（`dev-docs/TASKS.md`，术语表）：新增任务读写权限表（只是问、只读地查、体检、其他任务）。做加载检查的任务不建留着的清单、不写文件，结果在回复中交回，照常将当前生效的常驻指令与副本比对。未拆分多任务的项目，所有者平常用的任务即为主任务。
+  - 改了（`dev-docs/TASKS.md`）：留着的清单：agent 自己理清且后续要用的信息也随想随存；已做但还没验证的须写明；agent 自行补充的做法不记作所有者定的；只读地查的任务，清单写在报告最前面；任务全部完成后才归档，交接出去的由接手任务继续使用。
+  - 改了（`dev-docs/TASKS.md`，`notes/README.md`，`dev-docs/CHECKUP.md`）：临时任务记录存入对话存档下的 `temp/`，四行写得下的记流水；新任务接手后立即归档交接文件；接手任务可沿用交接文件中记录的同意（须原话抄录并注明日期），但删除、覆盖、发到项目外面这三类除外，仍须所有者本次明说。
+  - 改了（`dev-docs/TASKS.md`）：对话太长的迹象改为三项：忘了前面定的事、把问过的问题又问一遍、压缩或中断后有内容无法对照文件补回。写入文件的时间、字节数、条数均从命令输出中照抄，不凭估算。
+  - 加了（`dev-docs/TASKS.md`，`dev-docs/WORKFLOW.md`）：提议另开任务时，说明原因、数量和拆分方式；所做的事牵涉其他任务时，完成该批后即通知对方；需要等待审查完成后才能继续的，先告知所有者大致耗时。
+  - 改了（`dev-docs/SWITCHING.md`，`dev-docs/MAINTENANCE.md`）：换工具时列出未带走的内容，到新工具后先做加载检查；更换负责人时，请新负责人按新档案修改常驻指令第 6 条，再过一遍隐私底线、开关和放权；工具能力表补充谁开新任务、怎么开。
+  - 改了（`notes/PENDING.md`，`dev-docs/DECISIONS.md`）：待所有者决定的事项只在一处登记，并写明两项例外；讨论来回过程中不记决定，待所有者确认或告一段落后再合并记为一条。
+- **改动、测试和验证**：
+  - 加了（`dev-docs/WORKFLOW.md`）：跑过才算：声称验证过、查过、无命中，必须说得出实际跑了、查了多少；本该处理内容却一项未处理（0 个测试、0 份文件）不算验证过。扫描、体检及各类检查同理。
+  - 加了（`dev-docs/ARCHITECTURE.md`，`dev-docs/DESIGN_RULES.md`，`LESSONS.md`）：新写的测试核验两点：破坏其保护的功能时必须失败，仅改内部名称时必须照过；同时补充了可取消、可重试操作的测试方法。需要写文件的测试，写进自己新建的临时文件夹并在跑完后自行删除，连跑两次文件数未增加才算通过。
+  - 改了（`dev-docs/WORKFLOW.md`，`AGENTS.md`，速查页）：同一问题改到第三次就停：复查时发现本次改动新引入的错误也计入三次；同一类问题换个样子反复出现、补过两次又出第三次时，同样停下来重新构思方案，先与所有者商量。
+  - 加了（`AGENTS.md`，`dev-docs/WORKFLOW.md`）：被工具或代码托管网站拦下、拒绝时，不绕过去，停下告知所有者。
+  - 加了（`dev-docs/MAINTENANCE.md`，`dev-docs/DECISIONS.md`，Phase 1，Phase 2）：需先给所有者看的规则改动，先在整套文件的副本里改好，并跑过统计脚本和规则检查脚本；证明别处未改动用校验值，不用修改时间；改做法前搜索旧表述，核心名词也单独搜一次；追加决定前先统计长度。
+- **检查和体检**：
+  - 加了（`dev-docs/CHECKUP.md`）：
+    - 新写或大改一项检查前，先与所有者约定“做到什么算够”。
+    - 新检查须用目标错误实测一遍：放进去必须报，拿掉必须过。脚本类检查保留两三个必报反例，每次运行先试跑；只要有一个没报出，即视为没查成，停下说明，不报 0。
+    - 请其他 agent 审查检查项时，仅会漏出个人信息、会让坏的东西发出去、把原来好的弄坏这三类当场改，其余列出由所有者决定。
+  - 改了（`dev-docs/MAINTENANCE.md`，术语表）：
+    - 规则检查从四项增至五项（新增检查按位置指代的说法），每次报告查了多少份文件、多少处内容；结果分三类：查完没问题、有要看的、没查成。
+    - 统计脚本：换行按一个字节计；新增任务开头读取各处的合计；指向副本运行时不保存结果；列出上次体检后改过的规则文件时，与上次保存的校验值比对。
+  - 改了（`dev-docs/CHECKUP.md`，速查页）：体检发清单前先看体检开始后变动过的内容；成批归档放进带日期的文件夹且路径不变，真删前逐项核对能否找回并请所有者点名到具体条目；到体检时机时按 `dev-docs/CHECKUP.md` 询问所有者；按包数决定是否询问体检的项目，写明计数方式；所有者在别处设的保护，体检时请所有者确认是否仍在生效。
+  - 加了（`dev-docs/CHECKUP.md`，`dev-docs/MAINTENANCE.md`）：工具自带拒绝规则时，由所有者在自己电脑上放一组（内容由 agent 拟定），拦住不该在该电脑上执行的几类动作，并记入规矩由什么兜底的表；原有书面规则照留。
+- **所有者的电脑和用完就清**：
+  - 加了（`notes/LEFTOVERS.md`，两份 `HANDOFF`，`kit/GENERATOR_PROMPT.md`）：新增清单记录所有者的每台电脑及本项目留在上面的东西；每台电脑占一行，不写设备名。在所有者电脑上动手前先查阅。
+  - 改了（`dev-docs/WORKFLOW.md`，`AGENTS.md`，速查页）：
+    - 在 agent 自己的工作区里，自己本次刚生成的中间文件（缓存、临时文件）用完后自行删除并在汇报中说明一句；原本就有的照旧先问。
+    - 在所有者的电脑上，agent 不自行删除：用完就清的文件放进该电脑专供本项目使用的单独文件夹中对应的子文件夹；每完成一项工作，将新增留下的内容当次列入汇报（说明是什么、多大），用完的附上清理命令，由所有者自行执行（移入回收站，无回收站的移入“待删”）。
+    - agent 平时就在所有者电脑上干活的项目，在所有者交给它干活的文件夹内，它自己本次刚生成的中间文件可自行删除并说明一句，该文件夹外照旧一律不删。
+    - 在所有者电脑上动手前、做完后各统计一次（平时就在该电脑干活的，改为任务开头、结束各统计一次），缺任一次结果时写“没核到”。
+  - 改了（`dev-docs/CHECKUP.md`，`dev-docs/MAINTENANCE.md`）：体检统计所有者电脑时逐台计算，单独文件夹之外本项目留下的也计入，并与清单核对；工具能力表“动所有者的电脑”一行，增填工具自身是否有拦截，以及在该电脑上开启的会话是否会带入对话中的其他消息。
+- **审计、整合、发布和校准（Phase 1 到 5）**：
+  - 改了（Phase 1）：审计期间当场要记的内容先记入本次审计文件夹，审计完成后由主任务补回原处；外部审查报告在 1A、1B 写完前不给它们看，到 1C 再逐条对照合并；可预防的错误中，靠流程能堵住的写“改做法”，测试或检查抓得到的才写“加测试或者检查”；补全 1A、1B 分工；报告开头写明依据的项目版本。
+  - 改了（Phase 2）：同名旧文件的原件在 2A 动手合并前不动，证明未被提前改动的三次校验值须用同一算法、同一工具；2A 写的两个脚本算“只改文档和设置”；整理工具记忆时，还要留的先写入文件再忘，真正遗忘前先抄存一份；旧规则、旧笔记移出仓库后仍留在旧提交里，仓库公开或将要公开时，询问所有者是否清理历史。
+  - 改了（Phase 3）：定档位时先问本次是否算正式版；版本自所有者回复“开始”起冻结；查到密钥、个人信息已泄露或可能丢失用户数据时，立即告知所有者，不等到确认点；密钥已泄露的，先请所有者作废并换新，再谈是否清理历史；检查清单增加“仓库里的字”一行（词表不许藏着）；收集他人个人信息的项目和常驻服务各多问一项；无多余机器时，用新建用户账号或干净的虚拟环境试装。
+  - 改了（Phase 4，`dev-docs/MAINTENANCE.md`，`dev-docs/DESIGN_RULES.md`）：发布的过程记录中，需保留的并入结论，其余移入归档，不直接删除；“出下一版”仅由维护套件正本者执行；发布前需清理的事项记入待办并标明发布前完成。
+  - 改了（Phase 5，`dev-docs/CHECKUP.md`，术语表）：对比实验改为三组（全套规则、仅任务相关规则、最少规则），使用相同模型和设置，开跑前先定好评分标准、及格线、各做几次及评分人；校准时可加做对照外部指南的审查，每次先问所有者，只审不改；校准从上次基准比起，仅规则文件从头通读。
+- **隐私和依赖**：
+  - 加了（`dev-docs/PRIVACY.md`，`AGENTS.md`）：除个人信息外，以下几类默认也不进仓库及对外发布内容：提出需求或做决定的人；决定、任务、对话、审查的编号和对话链接；agent 工具及其开发公司的名称；工具在提交说明、合并请求说明末尾自动添加的署名行和链接。所有者允许带出的，记入项目档案的“隐私底线”一格。
+  - 加了（`dev-docs/MAINTENANCE.md`）：工具能力表新增“工具自己会做、所有者可能不要的事”一行（如自动给任务改名、在提交说明末尾加署名和链接），填好后逐项询问所有者。
+  - 改了（`dev-docs/PRIVACY.md`，`dev-docs/DESIGN_RULES.md`）：打包或导出时，隐私扫描没查成（未给词或检查自身报错）同样中止，仅在所有者当次明确免查时放行；汇报照抄脚本最后的结论行；规则测试所用的个人信息词在运行时从电脑读取，不写进测试。
+  - 改了（`dev-docs/ARCHITECTURE.md`，`AGENTS.md`）：引入外部依赖或代码前，核查来源、是否长期维护及使用人数，并逐字核对名称；普通依赖（库、包）按许可要求致谢，许可未要求的无需逐一致谢。
+  - 改了（中文的 `AGENTS.md`、`dev-docs/MAINTENANCE.md`、`dev-docs/WORKFLOW.md`、速查页）：语序改为先说覆盖找不回来的内容、再说删除，避免被读成“删了还找得回来的就不用问”；英文无此歧义，保持不变。
+- **经验总结和术语表**：
+  - 改了（`LESSONS.md`，Phase 4）：经验条目改为按类别存放，合并重复条目，写明新条目归类方式。新增经验：已取消的操作又报成功；检查没查成却报 0 的四种情形；一条数据都未处理的“空跑”测试；藏着的词表；所有者回复“解释一下”时，第二遍换更简单的说法从头讲；建议先试一种做法时，把所有者那一头多花的成本也算进去。其余条目与样板现行做法对齐。
+  - 改了（`dev-docs/WORKFLOW.md`）：经验记录写“以后怎么办”时，写明兜底方式（改做法、具体检查、给所有者看、仅靠记住）；同一问题再次遗漏的，不能再只靠记住；收尾和每次校准均从 `notes/lessons/` 汇总经验。
+  - 改了（`owner/GLOSSARY.md`）：同类词合并为一行（7 处），解释不减；补充别处用到、此前未收的词（全局偏好、拒绝规则、主分支及其保护、合并请求、词表、正例和反例、虚拟环境、流水、兜底、单独的文件夹、远程操作等）；新增一行说明“待核”“没核”等相近标记的区别。
+- **上限**：
+  - 改了（`dev-docs/MAINTENANCE.md`，`dev-docs/CHECKUP.md`，`AGENTS.md`，Phase 2）：必读两份不再设默认 29 KB 上限，改为建好后实测合计、向上取整再加 2 KB，经所有者同意后填入；提高上限须单独询问且只加到够用；必读两份超限时去掉“同意变长”选项。上限表整张视为暂定，第一次回顾时整张过一遍。
+  - 改了（`dev-docs/MAINTENANCE.md`）：常驻指令上限默认从 5 KB 调至 8 KB（英文 10 KB）；新增任务开头读取各处的合计项；按字节设定的默认值，英文版取中文版的 1.2 倍。
+  - 去掉了（`dev-docs/MAINTENANCE.md`，`dev-docs/TASKS.md`，速查页，术语表）：两项无人统计的上限（开发记录每行长度、对话达到多少条消息算长）；速查页“三页以内”及别处按页数写的篇幅要求（现仅要求写短）。
+  - 改了（`kit/GENERATOR_PROMPT.md`）：套件自身各文件的上限随本版内容调整，当前数值见第 3 节。
+- **套件脚本**（`tools/` 仅在套件自身仓库中，不在发布包内）：
+  - 改了（四个脚本）：检查逻辑移入新的 `tools/_kitcheck/` 文件夹，原有命令与参数照常可用；需 Python 3.9 或更高版本。结果分三类并以退出码区分：0 为查完没有要改的，1 为有要改的，2 为没查成；目录不存在或为空、词表为空、文件无法读取、检查自身出错等均算没查成，停下说明原因，不报 0。
+  - 改了（`self_check.py`、`check_en.py`、`build_kit.py`）：
+    - 未提供个人隐私检查项时停止，仅所有者当次明说免查时放行；检查项或词表格式有误时直接停止并说明。
+    - 每次运行先用编好的例子试跑隐私检查，再用两种写法各查一遍并互相核对，认错或对不上均算没查成。
+    - 命中个人隐私检查项或词表中的词即停止，说明位置和类别，不再运行后续各项；词表中标“提醒”的词列出供人工判断；只读普通文件，遇到符号链接或管道文件即停止。
+  - 加了（`self_check.py`、`check_en.py`）：检查按位置指代的说法；检查仓库示例与样板是否同步；检查精简版指向完整版专有文件的处数；“按今天定的数”按“用在哪”一栏核对到具体行；未提供给脚本的邮箱、带用户名的路径、长数字等可疑内容列出供人工判断，已确认可保留的记入 `tools/judged.txt`。
+  - 加了（`check_en.py`）：`--rules-sheet` 导出确认、权限、禁止几类句子的中英对照表，供发版前人工核对。
+  - 改了（`build_kit.py`）：打包前先跑两项自查，有待改项或未判断项时不生成压缩包；两个包在输出位置旁的暂存目录中构建，全部查过后才移至目标位置；`MANIFEST.md` 写得不对（如两行指向同一位置、指到包外等）时不出包；Word 文件里的文字同样检查隐私。
+  - 改了（`compare_md_docx.py`）：新增第三种比对（代码逐字符一致）；第一种比对不再略过正文中的连字符、加号、竖线和等号；报不一致时只给位置，不打印原文。
+- **写法和英文**：
+  - 改了（中文 28 份、英文 30 份文件）：中英文全套从头到尾对照通读一遍。修正了指错的指针、指代不明的表述、中英文意思出入及错字病句，做法不变，此处不逐条列举。
+  - 加了（`AGENTS.md`）：引用未编号的条目或段落时，写其开头几个字，不写“第几条”“上一条”“下一条”“最后一条”；修改条目开头字样后，搜索一次旧开头。其余按位置指代之处同步修改。
+  - 改了（英文全套）：正本的英文从“the original”改为“the main copy”，避免误读为最早的旧稿；待查的英文从“to check”改为“unconfirmed”，与待核的“to be checked”区分；对照中文订正了有出入或易误读的英文，中文不变。
+  - 改了（中文的 Phase 0、Phase 2，`dev-docs/MAINTENANCE.md`，实践记录）：要求所有者照着回复的话，中文统一用「」括起（英文不变）；指对话的词在中英文中均已统一（中文统一为“对话”）。
+  - 改了（`dev-docs/MAINTENANCE.md`，`dev-docs/ARCHITECTURE.md`）：有界面的项目，语言、字号、窗口按 `dev-docs/DESIGN_RULES.md` 抽查；无法写注释的文件不用写文件头；单仓库项目在填写说明中标明需删项。
+- **实践记录**：新增第 137 到 227 行，共 227 行；第 2、3、5、8、9、10、13、16、17、23、33、36、37、38、43、44、46、51、54、55、56、57、59、60、68、73、75、78、80、82、85、88、95 到 105、107、114、116、125、135 行和第 0 节随本版做法更新（英文版另订正了第 84、123、124 行）。
+
 ## 1.2.0 · 2026-12-07
 
 - **上限**：
@@ -117,6 +242,131 @@
 This file tracks what changed in each version of the kit. Whenever a new version comes out, a new entry is added at the top with the version number, date, summary of changes, and any updated rows in the practice record. Changes are grouped under added, changed, and removed so it's easy to compare with the previous version. If a project was built on an older version, its owner and agent can look through this log and decide what's worth adopting.
 
 When to read: when releasing a new version, or when you want to check which version of the kit you're using.
+
+## 1.3.0 · 2026-12-28
+
+- **Structure and files**:
+  - Added (new file `phases/00_Kickoff.md`, both `HANDOFF` files): the 9 kickoff steps moved out of both `HANDOFF` files into `phases/00_Kickoff.md` (Phase 0), shared by both packages; `HANDOFF` is still the only entry point, the agent reads the new file right after it, and "kickoff step N" means what it did before.
+  - Added (new `examples/` folder in the repository, not in the zip files): a small fictional project shows what four of the files look like three weeks after kickoff; it is an example, not a rule, and is not copied into a project.
+  - Changed (`dev-docs/WORKFLOW.md`, `dev-docs/TASKS.md`): "Review by another agent" and "Writing instructions for reviewers" moved into `dev-docs/TASKS.md`, with a one-line pointer left in each old place; section numbers are unchanged.
+  - Changed (`AGENTS.md`, `dev-docs/DECISIONS.md`, `dev-docs/CHECKUP.md`, `dev-docs/MAINTENANCE.md`): the file index went from three columns to two and gained a `tools/` row; for the two longest rule files, "when to read" now goes down to sections; three detailed rules moved from the two must-read files into files read when needed, each leaving one sentence and a pointer behind, with no rule dropped.
+  - Changed (both `HANDOFF` files, Phase 2): how a minimal-set project later fills in the full set moved into `HANDOFF`; sentences already covered elsewhere were cut without changing the meaning.
+- **Kickoff (Phase 0)**:
+  - Added (`phases/00_Kickoff.md`): each step begins by telling the owner which step it is (of 9) and what it settles, and the agent moves on only after everything that step has to write is written; right after copying the files, the kickoff task creates its own keep-list.
+  - Changed (`phases/00_Kickoff.md`, quick reference, `dev-docs/WORKFLOW.md`):
+    - The switch table and the delegation table are each shown to the owner whole, once; each table counts as one item with lettered rows, and the owner can reply "all as suggested" and name only the rows to change.
+    - Items that are hard to change later or that involve money or privacy are listed separately, explaining what makes them hard to change, and the owner answers them one by one; until they are answered, the agent stops at that step instead of filling in "provisional" for the owner.
+    - Everything else takes the default, marked "provisional", and isn't asked separately at kickoff.
+  - Changed (both `HANDOFF` files, `phases/00_Kickoff.md`, `AGENTS.md`, glossary): whether to keep an unchanged copy of the kit package in `playbook/` at the top of the project is asked at kickoff step 1 in both tiers; until the owner answers, the package isn't put into the project; it goes in once the owner says to keep it, and step 7 no longer asks. When copying `owner/`, only the `.md` files are copied.
+  - Changed (`phases/00_Kickoff.md`, `dev-docs/TODO.md`):
+    - When the owner can't say clearly what the first version should do, or wants more follow-up questions, the agent asks one round of questions and ends by listing what it didn't ask and why not now.
+    - Technology choices are compared on one more point: "what the owner will have to look after once it is chosen", with the simplest option the owner can manage ranked first and the reason given.
+    - Where there is no code yet and verification commands can't be written, write "to be decided" and when they will be filled in.
+  - Added (`phases/00_Kickoff.md`, `dev-docs/CHECKUP.md`): once the public repository exists, the owner is asked to protect its main branch; with two repositories, the agent's access normally covers only the working repository and is opened for the public one only on release day.
+  - Added (both `HANDOFF` files, `phases/00_Kickoff.md`, `dev-docs/STATUS.md`):
+    - A final check after setup verifies that no pointer leads to a deleted section or an uncopied file, and that these can all be found: how to pick up after an interruption or compaction, how to verify, how to roll back after a mistake, and where things waiting for the owner are written. The load check answers these four as well.
+    - At step 7, the owner is asked to paste the standing instructions into the tool, and step 8 starts only after that; before writing the counting script and the rule-check script, agree with the owner on "what counts as enough".
+    - After the owner confirms, if a carry-over list was brought in, ask whether to delete it.
+- **The minimal set and existing projects**:
+  - Changed (both `HANDOFF` files, `STANDING_INSTRUCTIONS.md`, quick reference): minimal-set standing instructions now include items 1, 2, 3, 5, and 6 (previously 1, 2, and 6); the second sentence of item 5 is replaced by the confirmation points, with a pointer to the template in the kit package for what the commands mean.
+  - Changed (both `HANDOFF` files): choosing a tier includes one more question, "will it be used again later?"; before copying `owner/`, ask the owner how many files to copy; it now specifies how the pointers to delete in the minimal set are removed and how many there are, and where to put overflow to-dos, the keep-list, and the task handoff file.
+  - Changed (both `HANDOFF` files, Phase 3, Phase 4, Phase 5): what to move when filling in the full set later is listed in full; how a minimal-set project handles release, wrap-up, and recalibration is spelled out (rule files the project doesn't have are read from `template/` in the kit package, the tables aren't filled in, and the counting script isn't run).
+  - Added (`existing/HANDOFF.md`, Phase 2, glossary): in an existing project, a file with the same name as a template file is not overwritten when copying—the original stays untouched and in force, the template's file is created under `notes/` with a `-new` suffix, and the two are merged in Phase 2; checksums verify that the original wasn't changed before the merge; a line "how to roll back if something goes wrong" is added above the old-to-new table. Anything filled in from the files without asking the owner is marked "from the files, not asked".
+  - Added (both `HANDOFF` files): before a one-off script changes the user's own files, the agent makes a backup that can be restored; if that isn't possible, it stops.
+- **Standing instructions**:
+  - Changed (`STANDING_INSTRUCTIONS.md`, `dev-docs/MAINTENANCE.md`, `dev-docs/SWITCHING.md`, both `HANDOFF` files, glossary): where the standing instructions live is defined by function, not by label—anywhere the tool automatically loads into every conversation counts (memory that covers only this project counts too). How to tell: open a new task and, without reading any files, ask which rules it must follow beyond the rule files and where each is kept. Tool pointer files don't count; they hold only one line pointing to `AGENTS.md`. When the main copy lives in memory, only the owner may edit that part.
+  - Added (`STANDING_INSTRUCTIONS.md`, quick reference): the copy gains a "Last changed" line. At its start, a new task compares the standing instructions it carries with the copy; if they differ, it tells the owner first, and once the owner confirms, the task in charge of that file updates the copy against the main copy (differences only in escaping don't count). An already open task rereads all of Section 1 when it sees that line updated, once only.
+  - Changed (`STANDING_INSTRUCTIONS.md` Section 1, quick reference):
+    - Item 1 names the five hard rules that are always on; items 2 and 3 are split into sub-items with short labels.
+    - Item 3 specifies that after a compaction or an interruption, the agent first rereads the keep-list, then sends a note as a separate message before resuming work—without waiting for the owner to write, even if the summary says to resume directly; if a new message from the owner has already arrived, "My understanding:" comes first.
+    - Item 6 specifies that when the tool also holds the owner's global preferences, both are followed, and the agent stops and asks if it can't follow both. In a project set up with an older version, the owner needs to paste the standing instructions again for these changes to take effect.
+  - Added (`dev-docs/SWITCHING.md`, `dev-docs/CHECKUP.md`, Phase 2): when switching tools, list the rules the owner set for this project outside the rule files and where each is kept, and once the standing instructions are in place, open a new task and ask it, to verify; when a checkup compares the main copy with the copy, the version currently in force in the tool is authoritative, and when they differ the agent doesn't change the copy on its own but tells the owner.
+- **Talking with the owner**:
+  - Changed (`STANDING_INSTRUCTIONS.md`, both `HANDOFF` files): for every owner message, the agent sends a separate "My understanding:" before acting; at the start of a task it is sent before reading any files, with anything not yet checked against the files marked "to be checked"; one sentence for something simple, more as needed for something complex; if the tool doesn't show text written before acting, it is sent in a way the owner can see; when the owner says to discuss first and not act yet, the agent stops right after sending "My understanding:" and waits for the owner's go-ahead.
+  - Added (`STANDING_INSTRUCTIONS.md`, `AGENTS.md`, `dev-docs/WORKFLOW.md`, quick reference, glossary):
+    - Six kinds of things must always be said: what the owner must decide, what wasn't done, what went wrong, what the agent isn't certain of, what is risky, and what others raised in reviews. The owner's level and requests like "keep it short" govern only how things are said, not whether they are said.
+    - When something that should be done is about to be skipped or scaled back, the agent asks the owner right away and lists it in the reply under a bold "⚠️ NOT DONE (YOU DECIDE):".
+    - When the agent finds midway that something went wrong, is risky, or differs from what was agreed, it says so at once. When earlier advice has changed, it states which point changed and why. The owner can ask "what haven't you said?".
+  - Changed (`STANDING_INSTRUCTIONS.md`, `notes/PENDING.md`, `dev-docs/CHECKUP.md`, quick reference): a question the owner hasn't answered counts as neither yes nor no and is asked again in the next reply; one with a deadline is asked again when due, and one with a specific date is recorded as a dated item.
+  - Changed (`dev-docs/WORKFLOW.md`, quick reference): the scope of "start" and "confirm" is spelled out—anything in the plan that deletes, overwrites, or sends something out is still confirmed separately before it is done; praise at a confirmation point isn't agreement; when the option the owner picked and the words that follow differ, the words count; when several results are waiting and the owner says only "confirm", the agent asks which one. Cutting report columns or places where the owner has to look isn't covered by "all as suggested".
+  - Added (`AGENTS.md`, `dev-docs/WORKFLOW.md`): what the owner has decided to change is changed right away, and the agent asks first before postponing it. Advice first says what the complete version looks like and recommends that, with one sentence on how much quota it costs. The owner's words relayed from elsewhere don't count as agreement to deleting, overwriting, or sending outside the project; the owner must say it in this task.
+  - Changed (`owner/OWNER_PROFILE.md`, `STANDING_INSTRUCTIONS.md`, glossary): "Programming level" is filled in by asking two or three questions about experience and writing one sentence for the owner to confirm, and after that it changes only when the owner says so; three new rows: "Which model for which kind of work", "Text in the repository", and "What the tool does by itself".
+  - Added (`dev-docs/WORKFLOW.md`): small changes can use a short report; checking one's own work is labeled "self-check"; when the owner says "slow" or "stuck", first ask which kind it is; a claim of how much faster or smaller something got is measured before and after under the same conditions.
+  - Added (new file `notes/BRING_BACK.md`, `dev-docs/WORKFLOW.md`, Phase 4): whether rules changed in the project are to be brought back to the kit is recorded in `notes/BRING_BACK.md`; the owner is asked only in a project whose owner has said they want to bring changes back, and otherwise the file says "don't ask". At wrap-up, what is brought back to the kit gains one kind: rule changes marked "Bring back".
+- **What the agent can decide on its own, and what others raise in reviews**:
+  - Changed (`dev-docs/MAINTENANCE.md`, glossary): "No need to tell" in the delegation table is renamed "No need to ask first"—results still go into the report, and any problem found is still reported; by default this row now includes local commits in the working repository (not pushed) and deleting intermediate files the agent itself just generated (on the owner's computer, as `dev-docs/WORKFLOW.md` says). For anything in the "Ask first" row, the agent waits for the owner's answer after asking, as at a confirmation point. What the tool can't do isn't asked about; the owner is told in one sentence.
+  - Changed (`AGENTS.md`, `dev-docs/WORKFLOW.md`, `dev-docs/CHECKUP.md`, `dev-docs/DECISIONS.md`): when a plan has nothing for the owner to choose, one sentence says why; accepting that a problem may recur needs the owner's agreement; relaxing a step that requires the owner's reply rests on actual records, not on the owner having agreed every time; a dropped option can be raised again when its original reason no longer holds, and the owner decides.
+  - Changed (`dev-docs/TASKS.md`, Phase 1, Phase 5): whoever ran a review, the reply states how many items there are in total, how many were adopted, how many weren't, and where the list is, with a one-sentence reason for each item not adopted; when review lists are merged, sources are marked and items citing the same evidence count as one; a pass that only checks "have these places been fixed?" is called a "re-check" and doesn't count as an independent finding.
+- **Tasks and handoffs**:
+  - Added (`dev-docs/TASKS.md`, glossary): a table of what each kind of task may read and write (just asking, read-only checking, checkup, other tasks). A load-check task creates no keep-list and writes no files; it gives its results in its replies, and still compares the standing instructions it carries with the copy. In a project that isn't split into several tasks, the task the owner normally uses is the main task.
+  - Changed (`dev-docs/TASKS.md`): the keep-list—what the agent itself has worked out and will need later is also saved as soon as it is clear; what was done but not yet verified is marked; practices the agent added itself aren't recorded as the owner's decisions; a read-only task puts its keep-list at the top of its report; the list is archived only when the whole task is done, and after a handoff the receiving task continues using it.
+  - Changed (`dev-docs/TASKS.md`, `notes/README.md`, `dev-docs/CHECKUP.md`): temporary task records go into `temp/` under the conversation archives folder, or as a log entry when four lines are enough; a new task archives the handoff file as soon as it takes over; the receiving task goes by the owner's consents recorded in the handoff file (the owner's words copied as written, with dates), except for deleting, overwriting, or sending anything outside the project, which the owner must still approve explicitly this time.
+  - Changed (`dev-docs/TASKS.md`): the signs that a conversation is too long are now three—forgetting what was decided earlier; asking again what was already asked; something that can't be recovered from the files after a compaction or an interruption. Times, byte counts, and item counts written into files are copied from command output, not estimated.
+  - Added (`dev-docs/TASKS.md`, `dev-docs/WORKFLOW.md`): a proposal to open separate tasks states why, how many, and how the work is split; when what a task did concerns another task, it tells that task once that batch is done; when work has to wait for a review to finish, the owner is first told roughly how long.
+  - Changed (`dev-docs/SWITCHING.md`, `dev-docs/MAINTENANCE.md`): when switching tools, everything that isn't carried over is listed, and the load check comes first in the new tool; when the person in charge changes, the new one is asked to revise item 6 of the standing instructions from the new profile and then go through the privacy baseline, the switches, and the delegation; the tool capability table states who opens a new task and how.
+  - Changed (`notes/PENDING.md`, `dev-docs/DECISIONS.md`): things waiting for the owner are registered in one place only, with the two exceptions stated; a decision isn't recorded while still going back and forth, and is merged into one entry once the owner confirms or the matter reaches a stopping point.
+- **Changes, tests, and verification**:
+  - Added (`dev-docs/WORKFLOW.md`): only what actually ran counts—to say something was verified, checked, or had no hits, the agent must be able to state how much actually ran or was checked; processing nothing when something was expected (0 tests, 0 files) doesn't count as verified. The same goes for scans, checkups, and every kind of check.
+  - Added (`dev-docs/ARCHITECTURE.md`, `dev-docs/DESIGN_RULES.md`, `LESSONS.md`): a new test is verified two ways—it must fail when the feature it protects is broken, and still pass when only internal names change. It also covers how to test operations that can be canceled or retried. A test that writes files writes into a temporary folder it creates itself and deletes after the run; it counts only when two runs in a row leave no more files than before.
+  - Changed (`dev-docs/WORKFLOW.md`, `AGENTS.md`, quick reference): stopping at the third try on the same problem—new errors introduced by the change and found during a review count toward the three; when the same kind of problem keeps coming back in a different form and turns up a third time after being patched twice, the agent stops as well, rethinks the approach, and talks with the owner first.
+  - Added (`AGENTS.md`, `dev-docs/WORKFLOW.md`): when the tool or a code hosting site blocks or refuses a step, the agent doesn't work around it; it stops and tells the owner.
+  - Added (`dev-docs/MAINTENANCE.md`, `dev-docs/DECISIONS.md`, Phase 1, Phase 2): a rule change to be shown to the owner is first made in a copy of the whole set of files and run through the counting script and the rule-check script; checksums, not modification times, prove nothing else was changed; before a practice is changed, the old wording is searched for, with the core noun also searched once by itself; a decision's length is counted before it is appended.
+- **Checks and checkups**:
+  - Added (`dev-docs/CHECKUP.md`):
+    - Before writing a new check or making a major change to one, agree with the owner on "what counts as enough".
+    - A new check is tested on the mistake it is meant to catch: with the mistake in, it must report it; with the mistake out, it must pass. Where a check is a script, two or three bad examples that must be reported are kept inside it and tested first on every run; if one isn't reported, the run counts as not checked, and the script stops and says so instead of reporting 0.
+    - When another agent reviews a check, only three kinds of issues are fixed right away (what lets personal information out, lets something broken go out, or breaks what used to work); the rest is listed for the owner to decide.
+  - Changed (`dev-docs/MAINTENANCE.md`, glossary):
+    - The rule check goes from four items to five (it now also looks for pointers by position) and reports on every run how many files and places it checked; results fall into three states: checked with nothing found, something to look at, or not checked.
+    - The counting script: a line break counts as one byte; there is a new total for everything a task reads at its start; when pointed at a copy, it doesn't save its result; when listing rule files changed since the last checkup, it compares against the checksums saved last time.
+  - Changed (`dev-docs/CHECKUP.md`, quick reference): before sending its list, a checkup looks at what has changed since it began; batches are archived into a dated folder with paths preserved, and before anything is really deleted, each item is checked for recoverability and the owner names the specific items; when a checkup is due, the owner is asked as `dev-docs/CHECKUP.md` says; for projects where the number of packages decides when to ask about a checkup, it now says how to keep that count; for protections the owner set elsewhere, a checkup asks the owner to verify that they are still in place.
+  - Added (`dev-docs/CHECKUP.md`, `dev-docs/MAINTENANCE.md`): where the tool has deny rules of its own, the owner places a set (written by the agent) on the owner's own computer to block actions that shouldn't happen there, and it is recorded in the table of what backs each rule; the written rules stay.
+- **The owner's computer and things to clear after use**:
+  - Added (`notes/LEFTOVERS.md`, both `HANDOFF` files, `kit/GENERATOR_PROMPT.md`): a list of each of the owner's computers and what this project has left on it; one row per computer, without device names. The agent reads it before doing anything on the owner's computer.
+  - Changed (`dev-docs/WORKFLOW.md`, `AGENTS.md`, quick reference):
+    - In the agent's own workspace, it deletes intermediate files it just generated (caches, temporary files) after use and notes this in its report; what was already there is still asked about first.
+    - On the owner's computer, the agent doesn't delete anything on its own: things to clear after use go into their own subfolder of the separate folder kept for this project on that computer; after a piece of work, anything extra it left is listed in that report (what it is and how big), with a command to clear what is no longer needed, which the owner runs (moving items to the trash, or into a "to delete" folder on a computer with no trash).
+    - In a project where the agent normally works on the owner's computer, inside the folder the owner gave it to work in, it deletes what it has just generated itself and notes this; outside that folder it still deletes nothing.
+    - Counts are taken before and after a piece of work on the owner's computer (once at the start and once at the end of a task where the agent normally works on that computer), and "not counted" is written when either result is missing.
+  - Changed (`dev-docs/CHECKUP.md`, `dev-docs/MAINTENANCE.md`): a checkup counts the owner's computers one by one, including what this project left outside the separate folder, and compares the count with the list; the "Using the owner's computer" row in the tool capability table also asks whether the tool has blocks of its own, and whether a session opened on that computer receives other messages from the conversation.
+- **Audit, consolidation, release, and recalibration (Phases 1 to 5)**:
+  - Changed (Phase 1): what would normally be recorded on the spot is kept in the audit's own folder during the audit and moved to its proper place by the main task afterward. A report from an outside reviewer isn't shown to 1A or 1B until they have finished writing, and is compared item by item and merged in only at 1C. For preventable mistakes, those a workflow change would stop are written as "change the way of working", and only those a test or check can catch are written as "add a test or a check". The split of work between 1A and 1B is stated in full. The report states at the top which version of the project it is based on.
+  - Changed (Phase 2): the original of an old file with the same name stays untouched until 2A starts merging, and the three checksums proving it wasn't touched early use the same algorithm and the same tool; the two scripts written in 2A count as "only documents and settings"; when sorting out the tool's memory, what is still needed is written into a file first and then forgotten, and a copy is saved before anything is removed; old rules and notes moved out of the repository remain in earlier commits, so for a repository that is or will be public, the owner is asked whether to clean the history.
+  - Changed (Phase 3): choosing the tier starts by asking whether this release counts as an official one, and the version is frozen from the moment the owner answers "start". When a key or personal information is found to have already leaked, or users' data could be lost, the agent tells the owner right away instead of waiting for the confirmation point; when a key is already exposed, the owner is first asked to revoke it and issue a new one, and only then is cleaning the history discussed. The checklist gains a "Text in the repository" row (word lists must not be hidden). A project that collects other people's personal information and a service that is always running each get one more question. With no spare machine, install under a newly created user account or in a clean virtual environment.
+  - Changed (Phase 4, `dev-docs/MAINTENANCE.md`, `dev-docs/DESIGN_RULES.md`): of the working records of a release, what must be kept goes into the conclusion and the rest is moved to the archive, not deleted directly; "make the next version" is done only by someone who maintains the kit's main copy; what must be cleaned before a release goes on the to-do list, marked as due before the release.
+  - Changed (Phase 5, `dev-docs/CHECKUP.md`, glossary): the comparison experiment now has three groups (full rules, task-relevant rules only, minimal rules) using the same model and settings, with the scoring standard, passing bar, number of runs, and scorer all set before it starts; a recalibration can add a review against an external guide, asked about first each time, which only reviews and changes nothing; a recalibration starts from the previous baseline, with only the rule files read in full.
+- **Privacy and dependencies**:
+  - Added (`dev-docs/PRIVACY.md`, `AGENTS.md`): in addition to personal information, the following stay out of the repository and anything sent out by default—who requested or decided something; the numbers of decisions, tasks, conversations, and reviews, and conversation links; the names of agent tools and the companies that make them; the sign-off lines and links a tool appends to commit messages and pull request descriptions. What the owner allows to go out is recorded in the "Privacy baseline" cell of the project profile.
+  - Added (`dev-docs/MAINTENANCE.md`): a new "What the tool does by itself that the owner may not want" row in the tool capability table (for example, auto-renaming tasks or appending sign-off lines and links to commit messages); once filled in, the owner is asked about each item.
+  - Changed (`dev-docs/PRIVACY.md`, `dev-docs/DESIGN_RULES.md`): packaging and export also halt when the privacy scan couldn't run (no keywords given, or the check itself failed), and go ahead only if the owner explicitly waives it for that run; the report copies the script's final result line as is; the personal-information words a rule test looks for are read from the computer at run time, not written into the test.
+  - Changed (`dev-docs/ARCHITECTURE.md`, `AGENTS.md`): before adopting an external dependency or code, check its source, whether it is actively maintained, and how widely it is used, and verify its name letter by letter; ordinary dependencies (libraries, packages) are credited as their licenses require, and don't need to be credited one by one where the license doesn't ask for it.
+  - Changed (the Chinese `AGENTS.md`, `dev-docs/MAINTENANCE.md`, `dev-docs/WORKFLOW.md`, and quick reference): the wording now puts overwriting what can't be recovered before deleting, so that it can't be read as "deleting something that can be recovered doesn't need permission"; the English can't be read that way and is unchanged.
+- **Lessons and the glossary**:
+  - Changed (`LESSONS.md`, Phase 4): lessons are now organized by category, duplicate items are merged, and how to file a new item is stated. New lessons: a canceled operation still reported success; four cases where a check that couldn't run reports 0; the "empty run" test that processed nothing; hidden word lists; when the owner answers "explain", the second telling starts over in simpler words; when suggesting trying something out first, count what it costs on the owner's side too. The other items now match the template's current practice.
+  - Changed (`dev-docs/WORKFLOW.md`): when a lesson records "what to do from now on", it states what backs it (changing the way of working, a specific check, showing the owner, or memory alone); when the same issue is missed again, memory alone is no longer enough; both wrap-up and every recalibration gather lessons from `notes/lessons/`.
+  - Changed (`owner/GLOSSARY.md`): closely related terms are merged into single rows in 7 places, with nothing explained less; words used elsewhere and not yet listed are added (global preferences, deny rules, the main branch and its protection, pull request, word list, good and bad examples, virtual environment, log, backstop, separate folder, remote operation, and others); one new row explains how closely related marks, such as "to be checked" and "unchecked", differ.
+- **Limits**:
+  - Changed (`dev-docs/MAINTENANCE.md`, `dev-docs/CHECKUP.md`, `AGENTS.md`, Phase 2): the two must-read files no longer have a default 29 KB limit; the limit is the measured total after setup, rounded up, plus 2 KB, filled in once the owner agrees; raising a limit is asked about separately, and it is raised only as far as needed; "allow them to grow" is removed from the choices offered when the two must-read files are over their limit. The whole limits table counts as provisional and is reviewed in full at the first review.
+  - Changed (`dev-docs/MAINTENANCE.md`): the default standing-instructions limit goes from 5 KB to 8 KB (10 KB in English); a new number counts everything a task reads at its start; defaults set in bytes are 1.2 times the Chinese value in the English set.
+  - Removed (`dev-docs/MAINTENANCE.md`, `dev-docs/TASKS.md`, quick reference, glossary): two limits nobody counted (each line of the dev log, and how many messages make a conversation long); "three pages at most" for the quick reference and page counts used for length elsewhere (these places now only say to keep it short).
+  - Changed (`kit/GENERATOR_PROMPT.md`): the limits on the kit's own files were adjusted to this version's content; the current numbers are in Section 3.
+- **Kit scripts** (`tools/` is only in the kit's own repository, not included in the release packages):
+  - Changed (the four scripts): the checks moved into a new folder, `tools/_kitcheck/`, and the commands and options work as before; Python 3.9 or later is required. Outcomes fall into three categories distinguished by exit code: 0 for checked with nothing to fix, 1 for something to fix, and 2 for not checked; a missing or empty folder, an empty word list, an unreadable file, and an error in the check itself all count as not checked, and the script stops and says why instead of reporting 0.
+  - Changed (`self_check.py`, `check_en.py`, `build_kit.py`):
+    - The scripts stop when no personal privacy items are given, and go ahead only if the owner explicitly waives the check for that run; they stop and say so when an item or the word list has format errors.
+    - Each run first tests the privacy checks on made-up examples, then searches twice with two separately written searches and compares them; a wrong answer or a mismatch counts as not checked.
+    - When a personal item or a word from the word list turns up, the run stops, reports where and which kind, and checks nothing else; words marked "reminder" in the word list are listed for a person to judge; only regular files are read, and the scripts stop at a symlink or a named pipe.
+  - Added (`self_check.py`, `check_en.py`): checks for pointers by position, whether the repository's examples match the template, and how many pointers in the minimal set lead to full-set-only files. "Today's numbers" are checked against the exact row whose "Used in" column names that place. Email addresses, paths with a username, long numbers, and the like that weren't given to the scripts are listed for a person to judge, and what was judged and may stay is recorded in `tools/judged.txt`.
+  - Added (`check_en.py`): `--rules-sheet` exports the Chinese and English sentences about confirmation, permission, and prohibition side by side for a person to check before a release.
+  - Changed (`build_kit.py`): the two self-checks run before the build, and no zip files are written when either has something to fix or something not judged; the two packages are built in a staging folder next to the output location and moved into place only once every check has passed; nothing is built when `MANIFEST.md` is written wrongly (two rows putting a file in the same place, a path outside the package, and so on); the text inside Word files is also checked for privacy.
+  - Changed (`compare_md_docx.py`): a third check is added (code must match character for character); the first check no longer skips hyphens, plus signs, bars, and equals signs in the text; a difference is reported by its position only, and the text itself is not printed.
+- **Wording and English**:
+  - Changed (28 files in the Chinese set and 30 in the English set): both sets were read side by side from start to finish. Pointers that led to the wrong place, vague references, sentences where the two languages differed in meaning, and typos and faulty sentences were corrected to the original meaning; no practice changed, and they aren't listed one by one here.
+  - Added (`AGENTS.md`): unnumbered items and paragraphs are referenced by quoting their opening words, not by position ("item N", "the item above", "the next item", "the last item"); after an item's opening words change, search once for the old ones. Places that pointed by position were updated to match.
+  - Changed (the English set): "the original" became "the main copy" for the authoritative copy, so it isn't misread as the earliest draft; the mark "to check" became "unconfirmed", to keep it apart from "to be checked"; English wording that differed from the Chinese or was easy to misread was corrected against the Chinese. The Chinese is unchanged.
+  - Changed (the Chinese Phase 0 and Phase 2, `dev-docs/MAINTENANCE.md`, practice record): in the Chinese set, the quotation marks around words the owner is asked to reply with are now consistent throughout (the English is unchanged); the word for a conversation is now standardized as "conversation" throughout (and similarly in the Chinese set).
+  - Changed (`dev-docs/MAINTENANCE.md`, `dev-docs/ARCHITECTURE.md`): for a project with an interface, languages, text sizes, and window sizes are spot-checked per `dev-docs/DESIGN_RULES.md`; a file that can't hold comments needs no file header; for a project with only one repository, the fill-in note specifies which items to delete.
+- **Practice record**: added rows 137–227 (227 rows total) and updated rows 2, 3, 5, 8, 9, 10, 13, 16, 17, 23, 33, 36, 37, 38, 43, 44, 46, 51, 54, 55, 56, 57, 59, 60, 68, 73, 75, 78, 80, 82, 85, 88, 95–105, 107, 114, 116, 125, and 135, plus Section 0, to match this version's practices (the English version also corrects rows 84, 123, and 124).
 
 ## 1.2.0 · 2026-12-07
 

@@ -28,8 +28,11 @@ Each package has `zh/` and `en/`, laid out the same, and `LICENSE` beside them. 
 | `template/notes/README.md` | the same path | yes | yes | no |
 | `template/notes/DEV_LOG.md` | the same path | yes | yes | no |
 | `template/notes/PENDING.md` | the same path | yes | yes | no |
+| `template/notes/BRING_BACK.md` | the same path | yes | yes | no |
 | `template/notes/RECEIVED_FILES.md` | the same path | yes | yes | no |
+| `template/notes/LEFTOVERS.md` | the same path | yes | yes | no |
 | `template/notes/keep-lists/EXAMPLE.md` | the same path | yes | yes | no |
+| `phases/00_Kickoff.md` | the same path | yes | yes | yes |
 | `phases/01_Project_Audit.md` | the same path | yes | yes | yes |
 | `phases/02_Optimization_and_Consolidation.md` | the same path | yes | no | yes |
 | `phases/03_Final_Verification.md` | the same path | yes | yes | yes |
